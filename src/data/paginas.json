@@ -1,0 +1,516 @@
+[
+  {
+    "slug": "historia",
+    "title": "Desde 2004, respiramos esporte.",
+    "kicker": "Nossa história",
+    "lead": "Uma equipe que nasceu do triathlon e cresceu com os sonhos de cada atleta.",
+    "photo": "equipe-ciclismo",
+    "sections": [
+      {
+        "title": "Teoria, prática e paixão.",
+        "paragraphs": [
+          "A Manocchio Triathlon Team nasceu em 2004, enquanto Guilherme Manocchio cursava Educação Física. A experiência do atleta profissional se encontrou com o aprendizado teórico para construir uma maneira própria de treinar.",
+          "A estrutura de treinamento passou a unir os princípios fisiológicos às exigências e particularidades do triathlon. Dessa combinação nasceu uma equipe que faz do esporte parte da vida."
+        ]
+      },
+      {
+        "title": "Um time. Muitos caminhos.",
+        "paragraphs": [
+          "Hoje, a equipe reúne pessoas de diferentes níveis: de quem busca bem-estar a atletas com resultados nacionais e internacionais.",
+          "Conhecer cada pessoa, entender seus objetivos e apontar um caminho para realizar sonhos através do esporte continua sendo o que nos move."
+        ]
+      }
+    ],
+    "kind": "editorial",
+    "related": [
+      "guilherme-manocchio",
+      "treinamento/metodologia"
+    ],
+    "source": "https://manocchiosports.com/historia/"
+  },
+  {
+    "slug": "guilherme-manocchio",
+    "title": "Uma vida em movimento.",
+    "kicker": "Guilherme Manocchio",
+    "lead": "Atleta, educador físico e Head Coach. Experiência nas provas, propósito em cada treino.",
+    "photo": "guilherme-manocchio",
+    "sections": [
+      {
+        "title": "O começo de tudo.",
+        "paragraphs": [
+          "O atletismo entrou na vida de Guilherme aos 10 anos. Aos 12, veio o triathlon; aos 18, a primeira competição como profissional.",
+          "A paixão pelo esporte o levou a trocar o curso de Direito na UFPR pela Educação Física na Universidade Positivo. A carreira de atleta e a formação como treinador passaram a caminhar juntas."
+        ]
+      },
+      {
+        "title": "Conquistas que viraram experiência.",
+        "paragraphs": [
+          "Bicampeão de Ironman: Fortaleza, em 2014, e Copenhagen, em 2015. Vice-campeão do Ironman Florianópolis, em 2011, e pentacampeão brasileiro de longa distância.",
+          "Essa vivência está na base da metodologia da Manocchio Team, que atende atletas de diferentes modalidades, presencialmente e a distância."
+        ]
+      },
+      {
+        "title": "Mais que performance.",
+        "paragraphs": [
+          "O esporte também é aprendizado, consistência e evolução pessoal. Hoje, Guilherme compartilha sua experiência com professores e atletas, buscando a melhor versão dentro e fora do esporte."
+        ]
+      }
+    ],
+    "kind": "editorial",
+    "related": [
+      "historia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/guilherme-manocchio/"
+  },
+  {
+    "slug": "treinamento",
+    "title": "Seu objetivo. Nosso próximo desafio.",
+    "kicker": "Treinamento",
+    "lead": "Presencial em Curitiba ou a distância. Um planejamento individual para o esporte fazer parte da sua rotina.",
+    "photo": "atleta-capacete-verde",
+    "sections": [
+      {
+        "title": "Do primeiro passo à próxima prova.",
+        "paragraphs": [
+          "Natação, corrida, ciclismo, triathlon, duathlon e aquathlon. A equipe reúne experiências diferentes para acompanhar quem começa e quem busca novos resultados.",
+          "Os treinos são individualizados e podem ser acompanhados pelo TrainingPeaks. Comunicação com o treinador e ajustes ao longo dos ciclos fazem parte do processo."
+        ]
+      }
+    ],
+    "kind": "training",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/adistancia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/treinamento/"
+  },
+  {
+    "slug": "treinamento/metodologia",
+    "title": "Treinar com propósito. Evoluir por inteiro.",
+    "kicker": "Manocchio Training System",
+    "lead": "Conhecimento, tecnologia e experiência prática trabalhando juntos para respeitar o seu momento.",
+    "photo": "treino-natacao",
+    "sections": [
+      {
+        "title": "O atleta no centro.",
+        "paragraphs": [
+          "A metodologia desenvolvida por Guilherme Manocchio combina conhecimentos do treinamento esportivo com a prática do atleta profissional. O objetivo é desenvolver o atleta de forma completa, respeitando a fase e a meta de cada pessoa.",
+          "A variabilidade dos treinos, o fortalecimento e a individualização ajudam a construir um programa mais dinâmico e adequado à rotina."
+        ]
+      },
+      {
+        "title": "Uma planilha feita para você.",
+        "paragraphs": [
+          "Idade, condicionamento físico, experiência, objetivos e provas são considerados no planejamento. Não é necessário ter experiência para começar: o trabalho com iniciantes também é adaptado ao seu momento."
+        ]
+      },
+      {
+        "title": "A evolução é uma conversa.",
+        "paragraphs": [
+          "A anamnese inicia o contato com o treinador. Depois, os dados dos treinos e os seus relatos ajudam a ajustar o planejamento, unindo tecnologia e acompanhamento humano."
+        ]
+      }
+    ],
+    "kind": "editorial",
+    "related": [
+      "treinamento/trainingpeaks",
+      "treinamento"
+    ],
+    "source": "https://manocchiosports.com/treinamento/metodologia/"
+  },
+  {
+    "slug": "treinamento/trainingpeaks",
+    "title": "Cada treino conta uma história.",
+    "kicker": "TrainingPeaks",
+    "lead": "Dados que ajudam a entender seu esforço. Acompanhamento que transforma números em direção.",
+    "photo": "guilherme-manocchio",
+    "sections": [
+      {
+        "title": "Planejar. Registrar. Ajustar.",
+        "paragraphs": [
+          "Após a anamnese, o atleta recebe os treinos na plataforma TrainingPeaks. Testes orientados pelo treinador ajudam a definir zonas e parâmetros de treinamento.",
+          "Potência, fadiga e estresse do treino apoiam a análise dos ciclos. O planejamento é revisto a partir dos resultados e dos objetivos do atleta."
+        ]
+      },
+      {
+        "title": "Basic ou Premium.",
+        "paragraphs": [
+          "No Basic, o atleta recebe a prescrição dos treinos e utiliza o sistema de feedback da plataforma. O treinador acompanha os dados sincronizados pelo atleta.",
+          "No Premium, o acompanhamento inclui uma análise mais detalhada e contato com o coach para alinhar estratégias. Há também a opção de acompanhamento com Guilherme Manocchio. Consulte a equipe sobre disponibilidade e condições atuais."
+        ]
+      },
+      {
+        "title": "Tecnologia com proximidade.",
+        "paragraphs": [
+          "Os gráficos ajudam a orientar decisões, mas a comunicação continua essencial. Conte ao treinador como você se sente e como o esporte está se encaixando na sua vida."
+        ]
+      }
+    ],
+    "kind": "editorial",
+    "related": [
+      "treinamento",
+      "contato"
+    ],
+    "source": "https://manocchiosports.com/treinamento/trainingpeaks/"
+  },
+  {
+    "slug": "treinamento/adistancia",
+    "title": "Onde você estiver. Juntos no treino.",
+    "kicker": "Treinamento a distância",
+    "lead": "Flexibilidade para treinar na sua cidade, com planejamento e orientação da Manocchio Team.",
+    "photo": "equipe-ciclismo",
+    "sections": [
+      {
+        "title": "Sua rotina, seu planejamento.",
+        "paragraphs": [
+          "A equipe acompanha atletas no Brasil e em outros países. Você realiza os treinos onde estiver, com horários compatíveis com sua rotina.",
+          "A planilha individualizada, a comunicação com o treinador e os programas de fortalecimento ajudam a manter a continuidade do trabalho."
+        ]
+      },
+      {
+        "title": "Comece pelo seu objetivo.",
+        "paragraphs": [
+          "Escolha a modalidade e converse com a equipe sobre o atendimento. Após a confirmação da inscrição e o preenchimento da anamnese, o treinador organiza os primeiros treinos."
+        ]
+      }
+    ],
+    "kind": "training",
+    "related": [
+      "treinamento",
+      "contato"
+    ],
+    "source": "https://manocchiosports.com/treinamento/adistancia/"
+  },
+  {
+    "slug": "treinamento/curitiba",
+    "title": "Seu ponto de encontro com o esporte.",
+    "kicker": "Treinos presenciais",
+    "lead": "Estrutura, orientação e a energia de uma equipe para treinar em Curitiba.",
+    "photo": "upx-piscina",
+    "sections": [
+      {
+        "title": "Três lugares. Uma equipe.",
+        "paragraphs": [
+          "UPX Sports, Acquafitness Três Marias e Nado Livre Mercês são os locais de treino apresentados no site da equipe.",
+          "O valor da assessoria e o valor do espaço parceiro são pagos às respectivas empresas. Consulte condições, modalidades e disponibilidade antes da matrícula."
+        ]
+      }
+    ],
+    "kind": "locations",
+    "related": [
+      "upxsports",
+      "treinamento/nadolivre",
+      "treinamento/nadolivre/acquafitness-tres-marias-clube-tres-marias"
+    ],
+    "source": "https://manocchiosports.com/treinamento/curitiba/"
+  },
+  {
+    "slug": "upxsports",
+    "title": "Espaço para ir além.",
+    "kicker": "UPX Sports · Universidade Positivo",
+    "lead": "Piscina, pista de atletismo e musculação em um mesmo lugar.",
+    "photo": "upx-piscina",
+    "sections": [
+      {
+        "title": "Treino completo em Curitiba.",
+        "paragraphs": [
+          "A estrutura da Universidade Positivo reúne piscina de 50 metros, pista oficial de atletismo de 400 metros e área de musculação e treinamento funcional.",
+          "Durante parte do ano, a piscina utiliza raiamento transversal. A configuração depende da programação do espaço."
+        ]
+      },
+      {
+        "title": "Natação, corrida e fortalecimento.",
+        "paragraphs": [
+          "O trabalho inclui treinamento na piscina, técnica e intervalados na pista e preparação física. O planejamento considera os seus objetivos e a integração entre modalidades."
+        ]
+      },
+      {
+        "title": "Organize sua rotina.",
+        "paragraphs": [
+          "Endereço: Rua Professor Pedro Viriato Parigot de Souza, 5300 — Curitiba.",
+          "Os horários publicados no site oficial estão sujeitos a alterações e disponibilidade de vagas. Confirme com a equipe o horário adequado para você."
+        ]
+      }
+    ],
+    "kind": "location",
+    "related": [
+      "treinamento/curitiba",
+      "planospresenciais"
+    ],
+    "source": "https://manocchiosports.com/upxsports/"
+  },
+  {
+    "slug": "treinamento/nadolivre/acquafitness-tres-marias-clube-tres-marias",
+    "title": "Seu próximo mergulho começa aqui.",
+    "kicker": "Acquafitness · Três Marias",
+    "lead": "Uma estrutura de clube para integrar a natação à sua rotina.",
+    "photo": "piscina-tres-marias",
+    "sections": [
+      {
+        "title": "O espaço para sua evolução.",
+        "paragraphs": [
+          "Piscina de 25 metros com oito raias, dentro do Clube Três Marias. O site oficial apresenta sessões de até 1h30 e horários com piscina exclusiva para a equipe."
+        ]
+      },
+      {
+        "title": "Da piscina às águas abertas.",
+        "paragraphs": [
+          "Os treinos de natação têm foco em treinamento e preparação para águas abertas. Também é possível conversar com a equipe sobre a integração com corrida e triathlon."
+        ]
+      },
+      {
+        "title": "Encontre seu horário.",
+        "paragraphs": [
+          "Endereço: Avenida Três Marias, 274 — São Brás, Curitiba.",
+          "O site informa treinos às segundas, quartas e sextas, das 6h às 7h30 e das 12h às 13h30. Horários sujeitos a alterações e disponibilidade; confirme antes de ir."
+        ]
+      }
+    ],
+    "kind": "location",
+    "related": [
+      "treinamento/curitiba",
+      "planospresenciais"
+    ],
+    "source": "https://manocchiosports.com/treinamento/nadolivre/acquafitness-tres-marias-clube-tres-marias/"
+  },
+  {
+    "slug": "treinamento/nadolivre",
+    "title": "Um lugar para nadar. Uma equipe para evoluir.",
+    "kicker": "Nado Livre · Mercês",
+    "lead": "Conheça um dos espaços parceiros de treinamento da Manocchio Team em Curitiba.",
+    "photo": "piscina-nado-livre",
+    "sections": [
+      {
+        "title": "Natação perto de você.",
+        "paragraphs": [
+          "A Nado Livre Mercês faz parte dos locais de treinamento apresentados pela Manocchio Team. Converse com a equipe sobre os treinos e o acompanhamento disponível."
+        ]
+      },
+      {
+        "title": "Planeje sua visita.",
+        "paragraphs": [
+          "Endereço publicado: Rua Antonio Grade, 563 — Vista Alegre, Curitiba. Telefone da academia: (41) 3503-9608.",
+          "Consulte diretamente a equipe sobre horários, vagas e condições de matrícula. A assessoria e a estrutura parceira têm contratações próprias."
+        ]
+      }
+    ],
+    "kind": "location",
+    "related": [
+      "treinamento/curitiba",
+      "natacao"
+    ],
+    "source": "https://manocchiosports.com/treinamento/nadolivre/"
+  },
+  {
+    "slug": "tri-online",
+    "title": "Três esportes. Um novo objetivo.",
+    "kicker": "Triathlon & duathlon · Online",
+    "lead": "Planejamento que integra as modalidades e respeita seu nível, sua rotina e a prova que você quer alcançar.",
+    "photo": "atleta-capacete-verde",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/tri-online/"
+  },
+  {
+    "slug": "corrida-online",
+    "title": "Seu próximo passo, onde você estiver.",
+    "kicker": "Corrida · Online",
+    "lead": "Dos primeiros quilômetros a novos desafios: corra com orientação e um planejamento individual.",
+    "photo": "atleta-corrida",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/corrida-online/"
+  },
+  {
+    "slug": "ciclismo",
+    "title": "Encontre seu ritmo. Vá mais longe.",
+    "kicker": "Ciclismo",
+    "lead": "Estrada ou mountain bike. Treinamento para desenvolver sua prática com acompanhamento da equipe.",
+    "photo": "equipe-ciclismo",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/ciclismo/"
+  },
+  {
+    "slug": "planospresenciais",
+    "title": "Juntos em cada etapa.",
+    "kicker": "Triathlon · Presencial",
+    "lead": "Nade, pedale e corra com planejamento e os pontos de encontro da equipe em Curitiba.",
+    "photo": "treino-natacao",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/planospresenciais/"
+  },
+  {
+    "slug": "corrida",
+    "title": "A cidade é seu ponto de partida.",
+    "kicker": "Corrida · Presencial",
+    "lead": "Treinamento de corrida em Curitiba, com orientação e a energia de quem corre junto.",
+    "photo": "atleta-corrida",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/corrida/"
+  },
+  {
+    "slug": "natacao",
+    "title": "Mergulhe no seu próximo desafio.",
+    "kicker": "Natação",
+    "lead": "Piscina ou águas abertas. Planejamento para dar direção à sua evolução na água.",
+    "photo": "natacao-aguas",
+    "sections": [
+      {
+        "title": "Um plano para o seu momento.",
+        "paragraphs": [
+          "O atendimento Básico oferece a orientação essencial. O Prime é uma opção para quem procura uma atenção diferenciada, está começando ou tem um objetivo específico. Consulte a equipe para escolher o formato e confirmar os valores."
+        ]
+      },
+      {
+        "title": "Como começar.",
+        "paragraphs": [
+          "Escolha o atendimento e conclua sua inscrição no canal oficial. Após a confirmação do pagamento, você recebe a anamnese para apresentar seu histórico e seus objetivos.",
+          "O site informa um prazo de até 48 horas úteis após a confirmação do pagamento para a análise e organização dos primeiros treinos. Para acompanhamento direto com Guilherme Manocchio, consulte uma planilha à parte."
+        ]
+      }
+    ],
+    "kind": "sport",
+    "related": [
+      "treinamento/metodologia",
+      "treinamento/trainingpeaks"
+    ],
+    "source": "https://manocchiosports.com/natacao/"
+  },
+  {
+    "slug": "contato",
+    "title": "Vamos conversar sobre seu próximo desafio.",
+    "kicker": "Fale com a equipe",
+    "lead": "Conte o que você busca no esporte. A equipe ajuda a encontrar o caminho e o atendimento para o seu momento.",
+    "photo": "equipe-ciclismo",
+    "sections": [],
+    "kind": "contact",
+    "related": [
+      "treinamento",
+      "contato"
+    ],
+    "source": "https://manocchiosports.com/contato/"
+  },
+  {
+    "slug": "parceiros",
+    "title": "Uma rede que se move com você.",
+    "kicker": "Parceiros & indicações",
+    "lead": "Espaços de treino, marcas e profissionais apresentados pela Manocchio Team.",
+    "photo": "upx-piscina",
+    "sections": [],
+    "kind": "partners",
+    "related": [
+      "treinamento/curitiba",
+      "contato"
+    ],
+    "source": "https://manocchiosports.com/parceiros/"
+  },
+  {
+    "slug": "videosedicas",
+    "title": "Conhecimento também faz parte do treino.",
+    "kicker": "Dicas & fotos",
+    "lead": "Reflexões, experiências e orientações compartilhadas pela equipe. Explore os artigos e os registros do time.",
+    "photo": "atleta-corrida",
+    "sections": [],
+    "kind": "journal",
+    "related": [
+      "treinamento",
+      "contato"
+    ],
+    "source": "https://manocchiosports.com/videosedicas/"
+  }
+]

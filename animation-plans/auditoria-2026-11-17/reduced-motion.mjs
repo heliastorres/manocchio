@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://localhost:3001/videosedicas');await page.waitForLoadState('networkidle');
+const reduced=await page.evaluate(()=>({requested:matchMedia('(prefers-reduced-motion: reduce)').matches,scroll:getComputedStyle(document.documentElement).scrollBehavior,hidden:Array.from(document.querySelectorAll('[data-revelar],.title-line')).filter(el=>Number(getComputedStyle(el).opacity)<1).length}));
+if(!reduced.requested||reduced.scroll!=='auto'||reduced.hidden)throw new Error(JSON.stringify(reduced));
+await page.getByRole('button',{name:'Abrir menu',exact:true}).click();const animation=await page.locator('dialog.mobile-menu').evaluate(el=>getComputedStyle(el).animationName);if(animation!=='none')throw new Error('Menu ainda animado');await page.keyboard.press('Escape');
+console.log({reduced,animation,errors});if(errors.length)throw new Error(errors.join('\n'));
+await browser.close();

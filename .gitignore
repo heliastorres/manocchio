@@ -1,25 +1,11 @@
-# Arquivos de trabalho do Claude e skills (escolha do usuário)
-.agents/
-.claude/skills/
-
-# Segredos: nunca versionar
-.env
-
-# Dependências e ambientes locais (podem ser recriados)
-.venv/
 node_modules/
-
-# Saída do build e tipos gerados pelo Astro
-dist/
-.astro/
-
-# Logs do npm
-npm-debug.log*
-
-# Arquivos do macOS e do editor
 .DS_Store
-.idea/
-.env.production
-
-# Capturas e relatórios da skill de design (gerados, pesados)
-.taste-skill/
+/docs/origem/DIARIO.md
+/docs/origem/PERGUNTAS-MANOCCHIO.md
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+playwright-report/
+test-results/

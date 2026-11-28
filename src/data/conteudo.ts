@@ -262,7 +262,7 @@ export const conteudo = {
         nome: 'UPX Sports',
         complemento: 'Universidade Positivo',
         href: 'https://manocchiosports.com/upxsports/',
-        imagem: null,
+        imagem: { arquivo: 'upx-piscina', alt: 'Piscina da Universidade Positivo, em fotografia do site da Manocchio' } satisfies Imagem,
       },
       {
         nome: 'Acquafitness Três Marias',
