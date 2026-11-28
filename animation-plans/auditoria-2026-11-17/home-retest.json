@@ -1,0 +1,92 @@
+[
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/",
+    "run": 1,
+    "lcp": 1048,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0012892352905593673,
+    "fcp": 1048,
+    "ttfb": 158.80000000447035,
+    "bytes": 559762,
+    "longTasks": [
+      {
+        "start": 2175.8000000044703,
+        "duration": 102
+      },
+      {
+        "start": 2472.7000000029802,
+        "duration": 103
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.800000000000182,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 120,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/",
+    "run": 2,
+    "lcp": 860,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0012892352905593673,
+    "fcp": 860,
+    "ttfb": 151.70000000298023,
+    "bytes": 559762,
+    "longTasks": [
+      {
+        "start": 2141.39999999851,
+        "duration": 84
+      },
+      {
+        "start": 2435.60000000149,
+        "duration": 79
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 143,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 80,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/",
+    "run": 3,
+    "lcp": 980,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0012892352905593673,
+    "fcp": 980,
+    "ttfb": 151.39999999850988,
+    "bytes": 559762,
+    "longTasks": [
+      {
+        "start": 2111.7999999970198,
+        "duration": 85
+      },
+      {
+        "start": 2432.2000000029802,
+        "duration": 95
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 153,
+      "p95": 16.700000000000728,
+      "over33": 1,
+      "max": 66.69999999999982
+    },
+    "maxObservedInteractionMs": 224,
+    "errors": []
+  }
+]

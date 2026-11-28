@@ -1,0 +1,310 @@
+[
+  {
+    "mode": "desktop-local",
+    "route": "/",
+    "run": 1,
+    "lcp": 632,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.00020760819548932614,
+    "fcp": 632,
+    "ttfb": 121.60000000149012,
+    "bytes": 747686,
+    "longTasks": [
+      {
+        "start": 459.79999999701977,
+        "duration": 50
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 145,
+      "p95": 16.700000000000273,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 0,
+    "errors": []
+  },
+  {
+    "mode": "desktop-local",
+    "route": "/",
+    "run": 2,
+    "lcp": 176,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0006267356422539437,
+    "fcp": 176,
+    "ttfb": 19.399999998509884,
+    "bytes": 747686,
+    "longTasks": [],
+    "overflow": false,
+    "frames": {
+      "count": 158,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 0,
+    "errors": []
+  },
+  {
+    "mode": "desktop-local",
+    "route": "/treinamento",
+    "run": 1,
+    "lcp": 324,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.00918298611111111,
+    "fcp": 288,
+    "ttfb": 22,
+    "bytes": 506375,
+    "longTasks": [],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 0,
+    "errors": []
+  },
+  {
+    "mode": "desktop-local",
+    "route": "/treinamento",
+    "run": 2,
+    "lcp": 104,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.00918298611111111,
+    "fcp": 104,
+    "ttfb": 11.800000004470348,
+    "bytes": 506375,
+    "longTasks": [],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000273,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 0,
+    "errors": []
+  },
+  {
+    "mode": "desktop-local",
+    "route": "/videosedicas",
+    "run": 1,
+    "lcp": 176,
+    "lcpElement": "IMG photo-image",
+    "cls": 0,
+    "fcp": 128,
+    "ttfb": 20.299999997019768,
+    "bytes": 443369,
+    "longTasks": [],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000273,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 120,
+    "errors": []
+  },
+  {
+    "mode": "desktop-local",
+    "route": "/videosedicas",
+    "run": 2,
+    "lcp": 200,
+    "lcpElement": "IMG photo-image",
+    "cls": 0,
+    "fcp": 200,
+    "ttfb": 11.800000004470348,
+    "bytes": 443369,
+    "longTasks": [
+      {
+        "start": 32.5,
+        "duration": 115
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000273,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 112,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/",
+    "run": 1,
+    "lcp": 1056,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0012892352905593673,
+    "fcp": 1056,
+    "ttfb": 151.90000000596046,
+    "bytes": 559762,
+    "longTasks": [
+      {
+        "start": 2151.8000000044703,
+        "duration": 128
+      },
+      {
+        "start": 2501.10000000149,
+        "duration": 141
+      },
+      {
+        "start": 3444.60000000149,
+        "duration": 89
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 155,
+      "p95": 16.800000000000182,
+      "over33": 2,
+      "max": 816.6000000000004
+    },
+    "maxObservedInteractionMs": 336,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/",
+    "run": 2,
+    "lcp": 928,
+    "lcpElement": "SPAN title-line",
+    "cls": 0.0012892352905593673,
+    "fcp": 928,
+    "ttfb": 154.10000000149012,
+    "bytes": 559762,
+    "longTasks": [
+      {
+        "start": 2145.39999999851,
+        "duration": 94
+      },
+      {
+        "start": 2487.7000000029802,
+        "duration": 94
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.800000000000182,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 104,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/treinamento",
+    "run": 1,
+    "lcp": 932,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.024866170837739208,
+    "fcp": 784,
+    "ttfb": 151.60000000149012,
+    "bytes": 405479,
+    "longTasks": [
+      {
+        "start": 2133.3000000044703,
+        "duration": 77
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.799999999999272,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 152,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/treinamento",
+    "run": 2,
+    "lcp": 824,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.024866170837739208,
+    "fcp": 788,
+    "ttfb": 150.79999999701977,
+    "bytes": 405479,
+    "longTasks": [
+      {
+        "start": 2126.5,
+        "duration": 106
+      },
+      {
+        "start": 2365.10000000149,
+        "duration": 75
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 80,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/videosedicas",
+    "run": 1,
+    "lcp": 820,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.025278318729252083,
+    "fcp": 796,
+    "ttfb": 151.19999999552965,
+    "bytes": 402993,
+    "longTasks": [
+      {
+        "start": 2147.6999999955297,
+        "duration": 79
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 72,
+    "errors": []
+  },
+  {
+    "mode": "mobile-4x-1.6Mbps-150ms",
+    "route": "/videosedicas",
+    "run": 2,
+    "lcp": 820,
+    "lcpElement": "IMG photo-image",
+    "cls": 0.025278318729252083,
+    "fcp": 788,
+    "ttfb": 151.30000000447035,
+    "bytes": 402993,
+    "longTasks": [
+      {
+        "start": 2149.5,
+        "duration": 78
+      }
+    ],
+    "overflow": false,
+    "frames": {
+      "count": 144,
+      "p95": 16.799999999999272,
+      "over33": 0,
+      "max": 16.800000000000182
+    },
+    "maxObservedInteractionMs": 72,
+    "errors": []
+  }
+]
