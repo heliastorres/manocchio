@@ -1,3 +1,4 @@
+import {comCaminhoBase} from '../data/caminho-base';
 import {linkInterno} from '../data/link-interno';
 
 import { conteudo } from '../data/conteudo';
@@ -39,7 +40,7 @@ export default function Locais() { return (<>
             </h3>
             <p className="texto-corrido mt-2 pl-[calc(0.7em+1rem)]">{local.complemento}</p>
             <a
-              href={linkInterno(local.href)}
+              href={comCaminhoBase(linkInterno(local.href))}
               target={linkInterno(local.href).startsWith('http')?'_blank':undefined}
               rel="noopener noreferrer"
               className="mt-1 ml-[calc(0.7em+1rem)] inline-flex min-h-11 items-center gap-2 text-lg font-bold text-verde-escuro hover:text-preto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-verde-escuro"
