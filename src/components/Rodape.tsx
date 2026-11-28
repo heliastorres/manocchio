@@ -1,3 +1,4 @@
+import {comCaminhoBase} from '../data/caminho-base';
 
 import {navegacao} from '../data/navegacao';
 import Marca from './Marca';
@@ -61,7 +62,7 @@ export default function Rodape() { return (<>
       </text>
     </svg>
 
-    <nav aria-label="Explorar o site" className="footer-pages">{navegacao.map(n=><a key={n.href} href={n.href}>{n.rotulo}</a>)}</nav>
+    <nav aria-label="Explorar o site" className="footer-pages">{navegacao.map(n=><a key={n.href} href={comCaminhoBase(n.href)}>{n.rotulo}</a>)}</nav>
     <div className="mt-10 flex flex-col gap-2 text-base sm:flex-row sm:justify-between">
       <p>{rodape.copyright}</p>
       <a className={classeLink} href={rodape.politica.href} target="_blank" rel="noopener noreferrer">

@@ -36,7 +36,7 @@ Cabeçalho flutuante com vidro, indicação da seção atual e menu móvel em di
 
 A referência Expo Liquid Glass foi adaptada para CSS. Não usa Expo, SwiftUI nem o material nativo da Apple. O vidro fica apenas na navegação. O blur progressivo decorativo inferior não foi transportado, evitando cobrir conteúdo e renderizar seis camadas fixas. O banner de cookies demonstrativo foi omitido: esta cópia não adiciona analytics nem cookies opcionais e não deve apresentar um aceite fictício.
 
-Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A cópia é local e tem `noindex`; antes de publicar, definir domínio, metadataBase e política de privacidade aplicável.
+Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. O workflow da branch `main` gera a versão estática em `out/` e publica no [GitHub Pages](https://heliastorres.github.io/manocchio/).
 
 ## Verificação no navegador
 
