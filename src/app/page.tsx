@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import Manifesto from '../components/Manifesto';
 import Cabecalho from '../components/Cabecalho';
 import Chamada from '../components/Chamada';
@@ -15,8 +14,6 @@ import Rodape from '../components/Rodape';
 import WhatsappFlutuante from '../components/WhatsappFlutuante';
 import MotionEnhancements from '../components/MotionEnhancements';
 export default function Home() {
-  // QUEBRA PROPOSITAL (PR de teste do CI): a home passa a responder 404.
-  notFound();
   return (
     <>
       <Cabecalho />
