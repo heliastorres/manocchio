@@ -30,10 +30,40 @@ export default function MotionEnhancements() {
         duration: 1.05,
         smoothWheel: true,
         syncTouch: false,
-        anchors: { offset: -120 },
         prevent: (node) => !!node.closest('dialog'),
       });
       lenis.on('scroll', ScrollTrigger.update);
+      const stopInertia = () => {
+        if (lenis.isScrolling !== 'smooth') return;
+        lenis.stop();
+        lenis.start();
+      };
+      const onAnchorClick = (event: MouseEvent) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey
+        )
+          return;
+        const link =
+          event.target instanceof Element
+            ? event.target.closest<HTMLAnchorElement>('a[href]')
+            : null;
+        if (!link || link.target || link.hasAttribute('download')) return;
+        const { origin, pathname, search, hash } = new URL(link.href);
+        if (
+          hash &&
+          origin === location.origin &&
+          pathname === location.pathname &&
+          search === location.search
+        )
+          stopInertia();
+      };
+      window.addEventListener('click', onAnchorClick);
+      window.addEventListener('popstate', stopInertia);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
       const modals = Array.from(document.querySelectorAll('dialog'));
@@ -159,6 +189,8 @@ export default function MotionEnhancements() {
         modalObserver.disconnect();
         document.removeEventListener('visibilitychange', visibility);
         window.removeEventListener('load', refresh);
+        window.removeEventListener('click', onAnchorClick);
+        window.removeEventListener('popstate', stopInertia);
       };
     });
     return () => {

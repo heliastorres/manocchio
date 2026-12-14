@@ -1,52 +1,147 @@
 'use client';
-import { comCaminhoBase } from '../data/caminho-base';
+
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { usePathname } from 'next/navigation';
-import { navegacao } from '../data/navegacao';
+import { comCaminhoBase } from '../data/caminho-base';
+import { navegacaoCabecalho } from '../data/navegacao';
 import { conteudo } from '../data/conteudo';
 import Marca from './Marca';
 import Botao from './Botao';
 import WhatsappFlutuante from './WhatsappFlutuante';
+
+function MenuLinks({
+  pathname,
+  movel = false,
+  aoNavegar,
+}: {
+  pathname: string;
+  movel?: boolean;
+  aoNavegar?: () => void;
+}) {
+  const links = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (movel) return;
+
+    function fecharFora(event: PointerEvent) {
+      links.current?.querySelectorAll('details[open]').forEach((grupo) => {
+        if (event.target instanceof Node && !grupo.contains(event.target)) {
+          grupo.removeAttribute('open');
+        }
+      });
+    }
+
+    document.addEventListener('pointerdown', fecharFora);
+    return () => document.removeEventListener('pointerdown', fecharFora);
+  }, [movel]);
+
+  function fecharGrupo(event: KeyboardEvent<HTMLDetailsElement>) {
+    if (event.key !== 'Escape' || !event.currentTarget.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.open = false;
+    event.currentTarget.querySelector('summary')?.focus();
+  }
+
+  function link(item: { href: string; rotulo: string }) {
+    return (
+      <a
+        href={comCaminhoBase(item.href)}
+        onClick={(event) => {
+          if (aoNavegar) {
+            aoNavegar();
+          } else {
+            event.currentTarget.closest('details')?.removeAttribute('open');
+          }
+        }}
+        aria-current={pathname === item.href ? 'page' : undefined}
+      >
+        {item.rotulo}
+      </a>
+    );
+  }
+
+  return (
+    <ul ref={links} className="nav-links">
+      {navegacaoCabecalho.map((item) => (
+        <li key={item.href}>
+          {item.filhos ? (
+            <details
+              className="nav-group"
+              name={movel ? 'grupos-moveis' : 'grupos-desktop'}
+              onKeyDown={fecharGrupo}
+              data-atual={item.filhos.some((filho) => filho.href === pathname) || undefined}
+              onBlur={(event) => {
+                if (
+                  !movel &&
+                  event.relatedTarget &&
+                  !event.currentTarget.contains(event.relatedTarget)
+                ) {
+                  event.currentTarget.open = false;
+                }
+              }}
+            >
+              <summary>
+                {item.rotulo}
+                <span className="nav-chevron" aria-hidden="true" />
+              </summary>
+              <ul className="nav-submenu">
+                {item.filhos.map((filho) => (
+                  <li key={filho.href}>{link(filho)}</li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            link(item)
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Cabecalho() {
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const [aberto, setAberto] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!aberto) return;
-    const old = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const media = matchMedia('(min-width: 1200px)');
-    const close = () => {
-      if (media.matches) {
-        dialog.current?.close();
-        setAberto(false);
-      }
+    const desktop = matchMedia('(min-width: 1200px)');
+    const fecharNoDesktop = () => {
+      if (desktop.matches) dialog.current?.close();
     };
-    media.addEventListener('change', close);
-    return () => {
-      document.body.style.overflow = old;
-      media.removeEventListener('change', close);
-    };
+    desktop.addEventListener('change', fecharNoDesktop);
+    return () => desktop.removeEventListener('change', fecharNoDesktop);
   }, [aberto]);
+
+  function abrir() {
+    dialog.current?.showModal();
+    setAberto(true);
+  }
+
   function fechar() {
     dialog.current?.close();
-    setAberto(false);
-    toggle.current?.focus();
   }
-  function foco(event: KeyboardEvent<HTMLDialogElement>) {
+
+  function manterFoco(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key !== 'Tab') return;
-    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button,a[href]'));
-    const first = items[0],
-      last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    const itens = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>('button, a[href], summary'),
+    ).filter((item) => item.getClientRects().length > 0);
+    const primeiro = itens[0];
+    const ultimo = itens.at(-1);
+    if (event.shiftKey && document.activeElement === primeiro) {
       event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
+      ultimo?.focus();
+    } else if (!event.shiftKey && document.activeElement === ultimo) {
       event.preventDefault();
-      first?.focus();
+      primeiro?.focus();
     }
   }
+
+  const inscricao = comCaminhoBase('/#inscricao');
+
   return (
     <>
       <header className="site-header">
@@ -59,43 +154,16 @@ export default function Cabecalho() {
             <Marca />
           </a>
           <nav className="desktop-nav" aria-label="Menu principal">
-            {navegacao.map((item) => (
-              <div className="nav-group" key={item.href}>
-                <a
-                  href={comCaminhoBase(item.href)}
-                  aria-current={pathname === item.href ? 'page' : undefined}
-                >
-                  {item.rotulo}
-                  {item.filhos && <span aria-hidden="true"> ⌄</span>}
-                </a>
-                {item.filhos && (
-                  <div className="nav-submenu">
-                    {item.filhos.map((f) => (
-                      <a
-                        href={comCaminhoBase(f.href)}
-                        key={f.href}
-                        aria-current={pathname === f.href ? 'page' : undefined}
-                      >
-                        {f.rotulo}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+            <MenuLinks pathname={pathname} />
           </nav>
           <div className="nav-actions">
             <WhatsappFlutuante noCabecalho />
-            <a className="nav-cta anel-foco" href={comCaminhoBase('/#inscricao')}>
+            <a className="nav-cta anel-foco" href={inscricao}>
               Faça parte <span aria-hidden="true">↗</span>
             </a>
             <button
-              ref={toggle}
-              onClick={() => {
-                dialog.current?.showModal();
-                setAberto(true);
-              }}
+              type="button"
+              onClick={abrir}
               className="menu-toggle anel-foco"
               aria-label="Abrir menu"
               aria-expanded={aberto}
@@ -112,47 +180,32 @@ export default function Cabecalho() {
         id="menu-movel"
         data-lenis-prevent
         className="mobile-menu"
-        onKeyDown={foco}
-        onCancel={() => setAberto(false)}
+        onKeyDown={manterFoco}
         onClose={() => setAberto(false)}
         aria-label="Navegação"
       >
         <div className="mobile-menu-top">
           <Marca />
-          <button onClick={fechar} className="menu-close anel-foco" aria-label="Fechar menu">
+          <button
+            type="button"
+            onClick={fechar}
+            className="menu-close anel-foco"
+            aria-label="Fechar menu"
+          >
             ×
           </button>
         </div>
         <nav aria-label="Menu principal móvel">
-          <a href={comCaminhoBase('/')} onClick={fechar}>
-            <span>00</span>Início<span aria-hidden="true">↗</span>
-          </a>
-          {navegacao.map((item, i) => (
-            <div key={item.href}>
-              <a
-                href={comCaminhoBase(item.href)}
-                onClick={fechar}
-                aria-current={pathname === item.href ? 'page' : undefined}
-                style={{ animationDelay: `${i * 35}ms` }}
-              >
-                <span>0{i + 1}</span>
-                {item.rotulo}
-                <span aria-hidden="true">↗</span>
-              </a>
-              {item.filhos && (
-                <div className="mobile-submenu">
-                  {item.filhos.map((f) => (
-                    <a href={comCaminhoBase(f.href)} key={f.href} onClick={fechar}>
-                      {f.rotulo}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+          <MenuLinks pathname={pathname} movel aoNavegar={fechar} />
         </nav>
-        <Botao href={conteudo.contato.whatsapp.href}>Falar com a equipe</Botao>
-        <p>Esporte que transforma a rotina.</p>
+        <div className="mobile-menu-actions">
+          <a className="botao bg-verde text-preto" href={inscricao} onClick={fechar}>
+            Faça parte <span aria-hidden="true">↗</span>
+          </a>
+          <Botao href={conteudo.contato.whatsapp.href} variante="secundario">
+            Falar com a equipe
+          </Botao>
+        </div>
       </dialog>
     </>
   );

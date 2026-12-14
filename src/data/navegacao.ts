@@ -1,27 +1,35 @@
-export const navegacao = [
-  {
-    rotulo: 'Sobre',
-    href: '/historia',
-    filhos: [
-      { rotulo: 'Nossa história', href: '/historia' },
-      { rotulo: 'Guilherme Manocchio', href: '/guilherme-manocchio' },
-    ],
-  },
-  {
-    rotulo: 'Treinamento',
-    href: '/treinamento',
-    filhos: [
-      { rotulo: 'Todas as modalidades', href: '/treinamento' },
-      { rotulo: 'Metodologia', href: '/treinamento/metodologia' },
-      { rotulo: 'TrainingPeaks', href: '/treinamento/trainingpeaks' },
-      { rotulo: 'A distância', href: '/treinamento/adistancia' },
-      { rotulo: 'Presencial em Curitiba', href: '/treinamento/curitiba' },
-    ],
-  },
+type LinkNavegacao = { rotulo: string; href: string };
+type ItemNavegacao = LinkNavegacao & { filhos?: LinkNavegacao[] };
+
+const inicio = { rotulo: 'Início', href: '/' };
+const sobre = {
+  rotulo: 'Sobre',
+  href: '/historia',
+  filhos: [
+    { rotulo: 'Nossa história', href: '/historia' },
+    { rotulo: 'Guilherme Manocchio', href: '/guilherme-manocchio' },
+  ],
+};
+const treinamento = {
+  rotulo: 'Treinamento',
+  href: '/treinamento',
+  filhos: [
+    { rotulo: 'Modalidades', href: '/treinamento' },
+    { rotulo: 'Planos e valores', href: '/treinamento#planos' },
+    { rotulo: 'A distância', href: '/treinamento/adistancia' },
+    { rotulo: 'Presencial em Curitiba', href: '/treinamento/curitiba' },
+    { rotulo: 'Metodologia', href: '/treinamento/metodologia' },
+    { rotulo: 'TrainingPeaks', href: '/treinamento/trainingpeaks' },
+  ],
+};
+const outrosLinks = [
   { rotulo: 'Dicas & fotos', href: '/videosedicas' },
   { rotulo: 'Parceiros', href: '/parceiros' },
   { rotulo: 'Contato', href: '/contato' },
 ];
+export const navegacao: ItemNavegacao[] = [inicio, sobre, treinamento, ...outrosLinks];
+export const navegacaoCabecalho: ItemNavegacao[] = [inicio, treinamento, sobre, ...outrosLinks];
+
 export const modalidades = [
   {
     rotulo: 'Triathlon & duathlon',
