@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+test-results/
+coverage/
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+# Histórico e documentação: não reformatar
+docs/
+plans/
+animation-plans/
+*.md
+# Fotos e binários
+public/
+src/assets/
