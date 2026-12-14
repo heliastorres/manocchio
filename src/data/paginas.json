@@ -22,10 +22,7 @@
       }
     ],
     "kind": "editorial",
-    "related": [
-      "guilherme-manocchio",
-      "treinamento/metodologia"
-    ],
+    "related": ["guilherme-manocchio", "treinamento/metodologia"],
     "source": "https://manocchiosports.com/historia/"
   },
   {
@@ -57,10 +54,7 @@
       }
     ],
     "kind": "editorial",
-    "related": [
-      "historia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["historia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/guilherme-manocchio/"
   },
   {
@@ -79,11 +73,7 @@
       }
     ],
     "kind": "training",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/adistancia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/adistancia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/treinamento/"
   },
   {
@@ -114,10 +104,7 @@
       }
     ],
     "kind": "editorial",
-    "related": [
-      "treinamento/trainingpeaks",
-      "treinamento"
-    ],
+    "related": ["treinamento/trainingpeaks", "treinamento"],
     "source": "https://manocchiosports.com/treinamento/metodologia/"
   },
   {
@@ -149,10 +136,7 @@
       }
     ],
     "kind": "editorial",
-    "related": [
-      "treinamento",
-      "contato"
-    ],
+    "related": ["treinamento", "contato"],
     "source": "https://manocchiosports.com/treinamento/trainingpeaks/"
   },
   {
@@ -177,10 +161,7 @@
       }
     ],
     "kind": "training",
-    "related": [
-      "treinamento",
-      "contato"
-    ],
+    "related": ["treinamento", "contato"],
     "source": "https://manocchiosports.com/treinamento/adistancia/"
   },
   {
@@ -235,10 +216,7 @@
       }
     ],
     "kind": "location",
-    "related": [
-      "treinamento/curitiba",
-      "planospresenciais"
-    ],
+    "related": ["treinamento/curitiba", "planospresenciais"],
     "source": "https://manocchiosports.com/upxsports/"
   },
   {
@@ -269,10 +247,7 @@
       }
     ],
     "kind": "location",
-    "related": [
-      "treinamento/curitiba",
-      "planospresenciais"
-    ],
+    "related": ["treinamento/curitiba", "planospresenciais"],
     "source": "https://manocchiosports.com/treinamento/nadolivre/acquafitness-tres-marias-clube-tres-marias/"
   },
   {
@@ -297,10 +272,7 @@
       }
     ],
     "kind": "location",
-    "related": [
-      "treinamento/curitiba",
-      "natacao"
-    ],
+    "related": ["treinamento/curitiba", "natacao"],
     "source": "https://manocchiosports.com/treinamento/nadolivre/"
   },
   {
@@ -325,10 +297,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/tri-online/"
   },
   {
@@ -353,10 +322,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/corrida-online/"
   },
   {
@@ -381,10 +347,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/ciclismo/"
   },
   {
@@ -409,10 +372,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/planospresenciais/"
   },
   {
@@ -437,10 +397,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/corrida/"
   },
   {
@@ -465,10 +422,7 @@
       }
     ],
     "kind": "sport",
-    "related": [
-      "treinamento/metodologia",
-      "treinamento/trainingpeaks"
-    ],
+    "related": ["treinamento/metodologia", "treinamento/trainingpeaks"],
     "source": "https://manocchiosports.com/natacao/"
   },
   {
@@ -479,10 +433,7 @@
     "photo": "equipe-ciclismo",
     "sections": [],
     "kind": "contact",
-    "related": [
-      "treinamento",
-      "contato"
-    ],
+    "related": ["treinamento", "contato"],
     "source": "https://manocchiosports.com/contato/"
   },
   {
@@ -493,10 +444,7 @@
     "photo": "upx-piscina",
     "sections": [],
     "kind": "partners",
-    "related": [
-      "treinamento/curitiba",
-      "contato"
-    ],
+    "related": ["treinamento/curitiba", "contato"],
     "source": "https://manocchiosports.com/parceiros/"
   },
   {
@@ -507,10 +455,7 @@
     "photo": "atleta-corrida",
     "sections": [],
     "kind": "journal",
-    "related": [
-      "treinamento",
-      "contato"
-    ],
+    "related": ["treinamento", "contato"],
     "source": "https://manocchiosports.com/videosedicas/"
   }
 ]

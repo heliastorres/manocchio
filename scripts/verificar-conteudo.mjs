@@ -52,7 +52,9 @@ function problemaDoLink(texto) {
     return /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto) ? null : `e-mail inválido (${texto})`;
   }
   if (texto.startsWith('tel:')) {
-    return /^tel:\+\d{10,15}$/.test(texto) ? null : `telefone inválido, falta o + e o código do país (${texto})`;
+    return /^tel:\+\d{10,15}$/.test(texto)
+      ? null
+      : `telefone inválido, falta o + e o código do país (${texto})`;
   }
   try {
     const url = new URL(texto);
@@ -80,7 +82,9 @@ export function verificar(conteudo, pastaFotos) {
     // O campo "texto" tem sempre o mesmo formato: lista de parágrafos.
     if (valor && typeof valor === 'object' && !Array.isArray(valor) && 'texto' in valor) {
       if (!Array.isArray(valor.texto)) {
-        erros.push(`${caminho}.texto: deve ser uma lista de parágrafos, ex.: ['primeiro', 'segundo']`);
+        erros.push(
+          `${caminho}.texto: deve ser uma lista de parágrafos, ex.: ['primeiro', 'segundo']`,
+        );
       }
     }
 
@@ -122,9 +126,13 @@ export function verificar(conteudo, pastaFotos) {
   const whatsapp = conteudo?.contato?.whatsapp;
   if (whatsapp) {
     if (!/^55\d{10,11}$/.test(whatsapp.numero ?? '')) {
-      erros.push(`conteudo.contato.whatsapp.numero: deve ter 55 + DDD + número, só dígitos (${whatsapp.numero})`);
+      erros.push(
+        `conteudo.contato.whatsapp.numero: deve ter 55 + DDD + número, só dígitos (${whatsapp.numero})`,
+      );
     } else if (!String(whatsapp.href).startsWith(`https://wa.me/${whatsapp.numero}`)) {
-      erros.push('conteudo.contato.whatsapp.href: não usa o mesmo número de contato.whatsapp.numero');
+      erros.push(
+        'conteudo.contato.whatsapp.href: não usa o mesmo número de contato.whatsapp.numero',
+      );
     }
   }
 

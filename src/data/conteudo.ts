@@ -69,7 +69,8 @@ export const conteudo = {
     descricao:
       'Assessoria esportiva de triathlon, corrida, natação e ciclismo em Curitiba, a distância ou presencial, com a metodologia do Head Coach Guilherme Manocchio.',
     idioma: 'pt-BR',
-    imagemOgAlt: 'Equipe Manocchio de ciclismo, de uniforme verde, com os braços erguidos na estrada',
+    imagemOgAlt:
+      'Equipe Manocchio de ciclismo, de uniforme verde, com os braços erguidos na estrada',
   },
 
   contato: {
@@ -132,8 +133,16 @@ export const conteudo = {
     } satisfies Imagem,
     numeros: [
       { valor: '2004', rotulo: 'Fundação da equipe' },
-      { valor: '2×', rotulo: 'Títulos de Ironman de Guilherme', detalhe: 'Fortaleza 2014 · Copenhague 2015' },
-      { valor: '5×', rotulo: 'Títulos brasileiros de longa distância', detalhe: 'Guilherme Manocchio' },
+      {
+        valor: '2×',
+        rotulo: 'Títulos de Ironman de Guilherme',
+        detalhe: 'Fortaleza 2014 · Copenhague 2015',
+      },
+      {
+        valor: '5×',
+        rotulo: 'Títulos brasileiros de longa distância',
+        detalhe: 'Guilherme Manocchio',
+      },
     ],
     locais: 'Locais de treino em Curitiba',
   },
@@ -161,10 +170,34 @@ export const conteudo = {
     ],
     rotuloModalidades: 'Modalidades',
     modalidades: [
-      { rotulo: 'Triathlon', href: 'https://manocchiosports.com/tri-online/', foco: 'Treino integrado', descricao: 'Encaixe natação, pedal e corrida na mesma semana e pratique as transições para o dia da prova.' },
-      { rotulo: 'Corrida', href: 'https://manocchiosports.com/corrida-online/', foco: 'Dos 5 km à maratona', descricao: 'Combine rodagens leves, treinos de ritmo e longões de acordo com a distância que quer correr.' },
-      { rotulo: 'Ciclismo', href: 'https://manocchiosports.com/ciclismo/', foco: 'Estrada e mountain bike', descricao: 'Aprenda a dosar o esforço nas subidas e a sustentar o ritmo nos pedais mais longos.' },
-      { rotulo: 'Natação', href: 'https://bit.ly/MTTNAT23', foco: 'Piscina e águas abertas', descricao: 'Trabalhe a respiração e a eficiência da braçada, da primeira sequência de piscinas à travessia.' },
+      {
+        rotulo: 'Triathlon',
+        href: 'https://manocchiosports.com/tri-online/',
+        foco: 'Treino integrado',
+        descricao:
+          'Encaixe natação, pedal e corrida na mesma semana e pratique as transições para o dia da prova.',
+      },
+      {
+        rotulo: 'Corrida',
+        href: 'https://manocchiosports.com/corrida-online/',
+        foco: 'Dos 5 km à maratona',
+        descricao:
+          'Combine rodagens leves, treinos de ritmo e longões de acordo com a distância que quer correr.',
+      },
+      {
+        rotulo: 'Ciclismo',
+        href: 'https://manocchiosports.com/ciclismo/',
+        foco: 'Estrada e mountain bike',
+        descricao:
+          'Aprenda a dosar o esforço nas subidas e a sustentar o ritmo nos pedais mais longos.',
+      },
+      {
+        rotulo: 'Natação',
+        href: 'https://bit.ly/MTTNAT23',
+        foco: 'Piscina e águas abertas',
+        descricao:
+          'Trabalhe a respiração e a eficiência da braçada, da primeira sequência de piscinas à travessia.',
+      },
     ],
     duathlon: { rotulo: 'Duathlon', href: 'https://manocchiosports.com/tri-online/' },
   },
@@ -275,7 +308,10 @@ export const conteudo = {
         nome: 'UPX Sports',
         complemento: 'Universidade Positivo',
         href: 'https://manocchiosports.com/upxsports/',
-        imagem: { arquivo: 'upx-piscina', alt: 'Piscina da Universidade Positivo, em fotografia do site da Manocchio' } satisfies Imagem,
+        imagem: {
+          arquivo: 'upx-piscina',
+          alt: 'Piscina da Universidade Positivo, em fotografia do site da Manocchio',
+        } satisfies Imagem,
       },
       {
         nome: 'Acquafitness Três Marias',
