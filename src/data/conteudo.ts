@@ -112,50 +112,61 @@ export const conteudo = {
   // 1. Chamada principal
   chamada: {
     id: 'inicio',
-    titulo: 'Mais que um esporte, um estilo de vida',
+    formato: 'Presencial em Curitiba e online',
+    titulo: 'Treine com direção.',
+    tituloDestaque: 'Vá mais longe.',
     texto: [
-      'Assessoria esportiva de triathlon, corrida, natação e ciclismo para atletas amadores, a distância ou presencial em Curitiba.',
+      'Treinos individualizados que cabem na sua rotina, do primeiro passo à sua próxima prova.',
     ],
-    botaoPrincipal: { rotulo: 'Tire suas dúvidas e inscreva-se', href: whatsappHref },
-    botaoSecundario: { rotulo: 'Conheça os treinos', href: '#treinos' },
+    botaoPrincipal: { rotulo: 'Comece a treinar', href: whatsappHref },
+    botaoSecundario: { rotulo: 'Conheça as modalidades', href: '#treinos' },
+    explorar: { rotulo: 'Role para descobrir', href: '#apresentacao' },
+    treinador: {
+      nome: 'Guilherme Manocchio',
+      cargo: 'Fundador e Head Coach',
+      href: 'https://manocchiosports.com/guilherme-manocchio/',
+    },
     imagem: {
-      arquivo: 'equipe-ciclismo',
-      alt: 'Equipe Manocchio de ciclismo, de uniforme verde, com os braços erguidos na estrada',
+      arquivo: 'atleta-capacete-verde',
+      alt: 'Guilherme Manocchio pedalando com capacete verde em posição aerodinâmica',
     } satisfies Imagem,
+    numeros: [
+      { valor: '2004', rotulo: 'Fundação da equipe' },
+      { valor: '2×', rotulo: 'Títulos de Ironman de Guilherme', detalhe: 'Fortaleza 2014 · Copenhague 2015' },
+      { valor: '5×', rotulo: 'Títulos brasileiros de longa distância', detalhe: 'Guilherme Manocchio' },
+    ],
+    locais: 'Locais de treino em Curitiba',
   },
 
   // 2. Apresentação
   apresentacao: {
     id: 'apresentacao',
-    titulo: 'Esporte que transforma a rotina',
+    titulo: 'Como o treinador monta sua semana',
     texto: [
-      'São muitos anos de natação, pedal e corrida, sempre com o mesmo propósito: levar o valor transformador do esporte para o dia a dia de atletas amadores.',
-      'Nossa metodologia é exclusiva. Ela une o sistema ATR à periodização em blocos e vem sendo desenvolvida desde 2004 para ajudar você a alcançar seus objetivos, da alta performance ao treino pela qualidade de vida.',
+      'Antes da primeira planilha, o treinador quer saber quando você pode treinar, que experiência já tem e qual objetivo escolheu. Essas respostas orientam a distribuição das sessões na semana.',
+      'Ao longo do ciclo, os registros de treino e a conversa com o atleta ajudam a ajustar o esforço e a recuperação. Assim, o plano acompanha tanto a preparação para uma prova quanto as mudanças na rotina.',
     ],
     imagem: {
-      arquivo: 'atleta-capacete-verde',
-      alt: 'Atleta de capacete verde pedalando em posição aerodinâmica',
+      arquivo: 'atleta-corrida',
+      alt: 'Atleta da Manocchio correndo na pista com uniforme verde',
     } satisfies Imagem,
   },
 
   // 3. Treinos online (RF3: um botão por modalidade)
   treinos: {
     id: 'treinos',
-    titulo: 'Treinos práticos, simples e eficazes',
+    titulo: 'Qual é o seu próximo desafio?',
     texto: [
-      'Escolha a modalidade, preencha a ficha de inscrição e finalize o pagamento por boleto ou cartão. Deixe que a gente ajude você a executar o seu planejamento esportivo com profissionalismo e seriedade.',
+      'Escolha seu esporte para conhecer o acompanhamento, comparar os planos e encontrar um treino que caiba na sua semana.',
     ],
-    rotuloModalidades: 'Treinamento online',
-    // Igual ao site atual: o Duathlon usa a mesma página de inscrição do Triathlon, e a
-    // Natação usa um link encurtado (bit.ly) que leva ao sistema de inscrição.
-    // Se algum deles mudar, é só trocar aqui.
+    rotuloModalidades: 'Modalidades',
     modalidades: [
-      { rotulo: 'Triathlon', href: 'https://manocchiosports.com/tri-online/' },
-      { rotulo: 'Corrida', href: 'https://manocchiosports.com/corrida-online/' },
-      { rotulo: 'Natação', href: 'https://bit.ly/MTTNAT23' },
-      { rotulo: 'Ciclismo', href: 'https://manocchiosports.com/ciclismo/' },
-      { rotulo: 'Duathlon', href: 'https://manocchiosports.com/tri-online/' },
-    ] satisfies Link[],
+      { rotulo: 'Triathlon', href: 'https://manocchiosports.com/tri-online/', foco: 'Treino integrado', descricao: 'Encaixe natação, pedal e corrida na mesma semana e pratique as transições para o dia da prova.' },
+      { rotulo: 'Corrida', href: 'https://manocchiosports.com/corrida-online/', foco: 'Dos 5 km à maratona', descricao: 'Combine rodagens leves, treinos de ritmo e longões de acordo com a distância que quer correr.' },
+      { rotulo: 'Ciclismo', href: 'https://manocchiosports.com/ciclismo/', foco: 'Estrada e mountain bike', descricao: 'Aprenda a dosar o esforço nas subidas e a sustentar o ritmo nos pedais mais longos.' },
+      { rotulo: 'Natação', href: 'https://bit.ly/MTTNAT23', foco: 'Piscina e águas abertas', descricao: 'Trabalhe a respiração e a eficiência da braçada, da primeira sequência de piscinas à travessia.' },
+    ],
+    duathlon: { rotulo: 'Duathlon', href: 'https://manocchiosports.com/tri-online/' },
   },
 
   // 4. Planos Básico e Prime (os valores ficam nas páginas de inscrição de cada modalidade)
@@ -209,14 +220,16 @@ export const conteudo = {
   // 7. Resultados e realização
   resultados: {
     id: 'resultados',
-    titulo: 'Resultado e realização',
+    titulo: 'Fernanda Verniano',
+    prova: 'Mountain bike em dupla',
     texto: [
-      'Coleta e análise eficientes de dados, somadas a um treinamento individualizado dentro da metodologia Manocchio Training System, são um caminho certo para você alcançar seus objetivos esportivos.',
-      'Todo treinamento convida a sair da zona de conforto, e isso é bom, principalmente quando o planejamento respeita o seu objetivo, o seu corpo e a sua rotina. Contar com uma equipe de profissionais diferenciados é a forma mais acertada de chegar a grandes realizações no esporte.',
+      'Em Costa Rica (MS), Fernanda e seu parceiro se revezaram durante 24 horas. Cada volta tinha 29 km. Para atravessar a noite, a dupla escolheu fazer duas voltas por ciclista antes de cada troca.',
     ],
+    colocacao: '2º lugar em duplas',
+    relato: { rotulo: 'Ler o relato de Fernanda', href: 'https://manocchiosports.com/type/quote/' },
     imagem: {
-      arquivo: 'treino-natacao',
-      alt: 'Duas nadadoras treinando com prancha em uma piscina',
+      arquivo: 'fernanda-verniano',
+      alt: 'Fernanda pedalando durante a prova de mountain bike em Costa Rica, Mato Grosso do Sul',
     } satisfies Imagem,
   },
 
