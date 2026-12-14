@@ -1,15 +1,19 @@
 'use client';
 
-import {useEffect, useRef, useState, type KeyboardEvent} from 'react';
-import {usePathname} from 'next/navigation';
-import {comCaminhoBase} from '../data/caminho-base';
-import {navegacaoCabecalho} from '../data/navegacao';
-import {conteudo} from '../data/conteudo';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { usePathname } from 'next/navigation';
+import { comCaminhoBase } from '../data/caminho-base';
+import { navegacaoCabecalho } from '../data/navegacao';
+import { conteudo } from '../data/conteudo';
 import Marca from './Marca';
 import Botao from './Botao';
 import WhatsappFlutuante from './WhatsappFlutuante';
 
-function MenuLinks({pathname, movel = false, aoNavegar}: {
+function MenuLinks({
+  pathname,
+  movel = false,
+  aoNavegar,
+}: {
   pathname: string;
   movel?: boolean;
   aoNavegar?: () => void;
@@ -20,7 +24,7 @@ function MenuLinks({pathname, movel = false, aoNavegar}: {
     if (movel) return;
 
     function fecharFora(event: PointerEvent) {
-      links.current?.querySelectorAll('details[open]').forEach(grupo => {
+      links.current?.querySelectorAll('details[open]').forEach((grupo) => {
         if (event.target instanceof Node && !grupo.contains(event.target)) {
           grupo.removeAttribute('open');
         }
@@ -39,16 +43,19 @@ function MenuLinks({pathname, movel = false, aoNavegar}: {
     event.currentTarget.querySelector('summary')?.focus();
   }
 
-  function link(item: {href: string; rotulo: string}) {
+  function link(item: { href: string; rotulo: string }) {
     return (
-      <a href={comCaminhoBase(item.href)} onClick={event => {
-        if (aoNavegar) {
-          aoNavegar();
-        } else {
-          event.currentTarget.closest('details')?.removeAttribute('open');
-        }
-      }}
-        aria-current={pathname === item.href ? 'page' : undefined}>
+      <a
+        href={comCaminhoBase(item.href)}
+        onClick={(event) => {
+          if (aoNavegar) {
+            aoNavegar();
+          } else {
+            event.currentTarget.closest('details')?.removeAttribute('open');
+          }
+        }}
+        aria-current={pathname === item.href ? 'page' : undefined}
+      >
         {item.rotulo}
       </a>
     );
@@ -56,23 +63,37 @@ function MenuLinks({pathname, movel = false, aoNavegar}: {
 
   return (
     <ul ref={links} className="nav-links">
-      {navegacaoCabecalho.map(item => (
+      {navegacaoCabecalho.map((item) => (
         <li key={item.href}>
           {item.filhos ? (
-            <details className="nav-group" name={movel ? 'grupos-moveis' : 'grupos-desktop'}
+            <details
+              className="nav-group"
+              name={movel ? 'grupos-moveis' : 'grupos-desktop'}
               onKeyDown={fecharGrupo}
-              data-atual={item.filhos.some(filho => filho.href === pathname) || undefined}
-              onBlur={event => {
-                if (!movel && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              data-atual={item.filhos.some((filho) => filho.href === pathname) || undefined}
+              onBlur={(event) => {
+                if (
+                  !movel &&
+                  event.relatedTarget &&
+                  !event.currentTarget.contains(event.relatedTarget)
+                ) {
                   event.currentTarget.open = false;
                 }
-              }}>
-              <summary>{item.rotulo}<span className="nav-chevron" aria-hidden="true" /></summary>
+              }}
+            >
+              <summary>
+                {item.rotulo}
+                <span className="nav-chevron" aria-hidden="true" />
+              </summary>
               <ul className="nav-submenu">
-                {item.filhos.map(filho => <li key={filho.href}>{link(filho)}</li>)}
+                {item.filhos.map((filho) => (
+                  <li key={filho.href}>{link(filho)}</li>
+                ))}
               </ul>
             </details>
-          ) : link(item)}
+          ) : (
+            link(item)
+          )}
         </li>
       ))}
     </ul>
@@ -105,8 +126,9 @@ export default function Cabecalho() {
 
   function manterFoco(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key !== 'Tab') return;
-    const itens = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button, a[href], summary'))
-      .filter(item => item.getClientRects().length > 0);
+    const itens = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>('button, a[href], summary'),
+    ).filter((item) => item.getClientRects().length > 0);
     const primeiro = itens[0];
     const ultimo = itens.at(-1);
     if (event.shiftKey && document.activeElement === primeiro) {
@@ -124,7 +146,11 @@ export default function Cabecalho() {
     <>
       <header className="site-header">
         <div className="nav-shell vidro">
-          <a href={comCaminhoBase('/')} className="brand anel-foco" aria-label="Manocchio Team — início">
+          <a
+            href={comCaminhoBase('/')}
+            className="brand anel-foco"
+            aria-label="Manocchio Team — início"
+          >
             <Marca />
           </a>
           <nav className="desktop-nav" aria-label="Menu principal">
@@ -135,18 +161,39 @@ export default function Cabecalho() {
             <a className="nav-cta anel-foco" href={inscricao}>
               Faça parte <span aria-hidden="true">↗</span>
             </a>
-            <button type="button" onClick={abrir} className="menu-toggle anel-foco"
-              aria-label="Abrir menu" aria-expanded={aberto} aria-controls="menu-movel">
-              <span /><span />
+            <button
+              type="button"
+              onClick={abrir}
+              className="menu-toggle anel-foco"
+              aria-label="Abrir menu"
+              aria-expanded={aberto}
+              aria-controls="menu-movel"
+            >
+              <span />
+              <span />
             </button>
           </div>
         </div>
       </header>
-      <dialog ref={dialog} id="menu-movel" data-lenis-prevent className="mobile-menu"
-        onKeyDown={manterFoco} onClose={() => setAberto(false)} aria-label="Navegação">
+      <dialog
+        ref={dialog}
+        id="menu-movel"
+        data-lenis-prevent
+        className="mobile-menu"
+        onKeyDown={manterFoco}
+        onClose={() => setAberto(false)}
+        aria-label="Navegação"
+      >
         <div className="mobile-menu-top">
           <Marca />
-          <button type="button" onClick={fechar} className="menu-close anel-foco" aria-label="Fechar menu">×</button>
+          <button
+            type="button"
+            onClick={fechar}
+            className="menu-close anel-foco"
+            aria-label="Fechar menu"
+          >
+            ×
+          </button>
         </div>
         <nav aria-label="Menu principal móvel">
           <MenuLinks pathname={pathname} movel aoNavegar={fechar} />
@@ -155,7 +202,9 @@ export default function Cabecalho() {
           <a className="botao bg-verde text-preto" href={inscricao} onClick={fechar}>
             Faça parte <span aria-hidden="true">↗</span>
           </a>
-          <Botao href={conteudo.contato.whatsapp.href} variante="secundario">Falar com a equipe</Botao>
+          <Botao href={conteudo.contato.whatsapp.href} variante="secundario">
+            Falar com a equipe
+          </Botao>
         </div>
       </dialog>
     </>

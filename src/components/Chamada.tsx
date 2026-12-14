@@ -19,8 +19,7 @@ export default function Chamada() {
         <div className={styles.mensagem}>
           <p className={styles.formato}>{chamada.formato}</p>
           <h1 id="chamada-titulo" className={`hero-title ${styles.headline}`}>
-            {chamada.titulo}{' '}
-            <span>{chamada.tituloDestaque}</span>
+            {chamada.titulo} <span>{chamada.tituloDestaque}</span>
           </h1>
         </div>
 
@@ -32,19 +31,26 @@ export default function Chamada() {
             className={styles.foto}
           />
           <figcaption className={styles.legenda}>
-            <a className={`anel-foco ${styles.perfil}`} href={comCaminhoBase(linkInterno(chamada.treinador.href))}>
+            <a
+              className={`anel-foco ${styles.perfil}`}
+              href={comCaminhoBase(linkInterno(chamada.treinador.href))}
+            >
               <span>
                 <span className={styles.cargo}>{chamada.treinador.cargo}</span>
                 <strong>{chamada.treinador.nome}</strong>
               </span>
-              <span className={styles.setaPerfil} aria-hidden="true">↗</span>
+              <span className={styles.setaPerfil} aria-hidden="true">
+                ↗
+              </span>
             </a>
           </figcaption>
         </figure>
 
         <div className={styles.convite}>
-          {chamada.texto.map(paragrafo => (
-            <p key={paragrafo} className={styles.descricao}>{paragrafo}</p>
+          {chamada.texto.map((paragrafo) => (
+            <p key={paragrafo} className={styles.descricao}>
+              {paragrafo}
+            </p>
           ))}
           <div className={styles.acoes}>
             <Botao href={chamada.botaoPrincipal.href} className={styles.principal}>

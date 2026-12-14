@@ -18,9 +18,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   grid-template-areas:
-    "mensagem foto"
-    "convite foto"
-    "explorar foto";
+    'mensagem foto'
+    'convite foto'
+    'explorar foto';
   column-gap: clamp(32px, 5vw, 88px);
   width: min(100%, 1520px);
   margin-inline: auto;
@@ -50,7 +50,7 @@
 }
 
 .formato::before {
-  content: "";
+  content: '';
   flex: none;
   width: 7px;
   aspect-ratio: 1;
@@ -116,7 +116,9 @@
 .secundario {
   border: 1px solid #f6f7ef63;
   color: var(--texto);
-  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
 }
 
 .secundario:hover {
@@ -139,9 +141,8 @@
   width: 100%;
   aspect-ratio: var(--proporcao-retrato);
   border: 1px solid var(--divisor);
-  border-radius:
-    50% 50% var(--raio-base) var(--raio-base) /
-    var(--raio-arco) var(--raio-arco) var(--raio-base) var(--raio-base);
+  border-radius: 50% 50% var(--raio-base) var(--raio-base) / var(--raio-arco) var(--raio-arco)
+    var(--raio-base) var(--raio-base);
   background-color: var(--floresta);
 }
 
@@ -161,7 +162,7 @@
   position: absolute;
   inset: 52% 0 0;
   background: linear-gradient(transparent, #09160fe8);
-  content: "";
+  content: '';
   pointer-events: none;
 }
 
@@ -335,7 +336,7 @@
 @media (max-width: 759px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "mensagem" "foto" "convite" "explorar";
+    grid-template-areas: 'mensagem' 'foto' 'convite' 'explorar';
     padding-top: 102px;
     padding-bottom: 20px;
   }
