@@ -1,36 +1,25 @@
-
 import { conteudo } from '../data/conteudo';
-import Secao from './Secao';
 import Foto from './Foto';
+import IconeAnimado from './IconeAnimado';
+import Secao from './Secao';
 
 const { resultados } = conteudo;
 
-export default function Resultados() { return (<>
-
-
-
-<Secao id={resultados.id} fundo="cinza">
-  <div className="grid items-center gap-12 md:grid-cols-12 md:gap-16">
-    <div className="md:col-span-5">
-      <h2 id="resultados-titulo" data-revelar className="titulo-secao">{resultados.titulo}</h2>
-      <div className="mt-8 space-y-5">
-        {resultados.texto.map((p) => <p key={p} data-revelar className="texto-corrido">{p}</p>)}
-      </div>
-    </div>
-    <div className="md:col-span-7" data-revelar>
-
-      <div data-paralaxe className="folha aspect-[4/3] w-full overflow-hidden">
-        <Foto
-          imagem={resultados.imagem}
-          widths={[640, 1000, 1400]}
-          sizes="(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw"
-          className="h-full w-full object-cover "
-        />
-      </div>
-    </div>
-  </div>
-</Secao>
-
-
-
-</>); }
+export default function Resultados() {
+  return (
+    <Secao id={resultados.id} fundo="verde-escuro">
+      <article className="athlete-story">
+        <Foto imagem={resultados.imagem} sizes="(min-width: 768px) 54vw, 100vw" className="athlete-story-photo" />
+        <div>
+          <p className="athlete-event">{resultados.prova}</p>
+          <h2 id="resultados-titulo" className="titulo-secao">{resultados.titulo}</h2>
+          <p className="athlete-result">{resultados.colocacao}</p>
+          {resultados.texto.map(paragrafo => <p key={paragrafo} className="texto-corrido">{paragrafo}</p>)}
+          <a className="athlete-source" href={resultados.relato.href} target="_blank" rel="noopener noreferrer">
+            {resultados.relato.rotulo} <IconeAnimado nome="seta" size={18} />
+          </a>
+        </div>
+      </article>
+    </Secao>
+  );
+}

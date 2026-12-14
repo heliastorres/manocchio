@@ -13,4 +13,26 @@ import Locais from '../components/Locais';
 import Rodape from '../components/Rodape';
 import WhatsappFlutuante from '../components/WhatsappFlutuante';
 import MotionEnhancements from '../components/MotionEnhancements';
-export default function Home(){return <><Cabecalho/><main id="conteudo" tabIndex={-1}><Chamada/><Manifesto/><Apresentacao/><Treinos/><Planos/><Anamnese/><Comunicacao/><Resultados/><Inscricao/><Parceiros/><Locais/></main><Rodape/><div className="scroll-blur" aria-hidden="true"/><WhatsappFlutuante/><MotionEnhancements/></>}
+export default function Home() {
+  return (
+    <>
+      <Cabecalho />
+      <main id="conteudo" tabIndex={-1}>
+        <Chamada />
+        <Treinos />
+        <Apresentacao />
+        <Resultados />
+        <Manifesto />
+        <Planos />
+        <Anamnese />
+        <Comunicacao />
+        <Inscricao />
+        <Parceiros />
+        <Locais />
+      </main>
+      <Rodape />
+      <WhatsappFlutuante />
+      <MotionEnhancements />
+    </>
+  );
+}
