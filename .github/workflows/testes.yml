@@ -25,3 +25,5 @@ jobs:
       - run: npm test
       # Faz o build, sobe o servidor e confere a home (200) e o 404 (Vitest).
       - run: npm run test:site
+      # Reutiliza o build do Vitest e o Chrome do runner.
+      - run: npm run test:e2e
