@@ -26,7 +26,7 @@ npm run verificar:conteudo
 ```
 
 - `npm test`: testes de conteúdo em `scripts/` (Node test runner).
-- `npm run test:site`: Vitest em `tests/`; faz o build e sobe o servidor.
+- `npm run test:site`: Vitest em `tests/`; faz o build, sobe o servidor e testa as rotas com o banco real. Deixe o PostgreSQL local rodando (veja abaixo).
 - `npm run test:e2e`: Playwright em 390 e 1440 px, usando o Chrome instalado; rode `npm run build` antes.
 - `npm run lint` e `npm run format:check`: ESLint e Prettier. O `npm run format` corrige a formatação.
 
@@ -45,7 +45,13 @@ Na primeira execução, o script cria `.env.development` com uma senha aleatóri
 
 Conecte seu cliente PostgreSQL a `127.0.0.1:5433` usando os campos desse arquivo. Os dados ficam no volume `manocchio-postgres-dados`. As credenciais inicializam o banco quando o volume está vazio. Para mudar a senha depois, altere-a no PostgreSQL e atualize o arquivo local.
 
-O site não usa esse banco: ele serve apenas para estudo e testes locais.
+As páginas do site não usam esse banco. Ele atende as rotas de API, que só existem no servidor Node (`npm run dev` ou `npm start`), não no GitHub Pages.
+
+## API
+
+- `GET /api/v1/status`: data e hora atual, versão do PostgreSQL, máximo de conexões e conexões abertas. Com o `npm run dev` ativo, abra http://localhost:3000/api/v1/status. Se o banco estiver fora do ar, responde 503.
+
+Toda rota tem um teste E2E em `tests/` que acessa o servidor e o banco de verdade (`npm run test:site`).
 
 Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar, use `sh scripts/postgres-local.sh`.
 
