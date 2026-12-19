@@ -14,6 +14,29 @@ jobs:
   testes:
     name: Vitest
     runs-on: ubuntu-latest
+    # Credenciais de um banco descartável, que só existe durante este job.
+    # Não são segredos: o container é apagado ao fim e só aceita conexões do runner.
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5433
+      POSTGRES_USER: manocchio
+      POSTGRES_DB: manocchio
+      POSTGRES_PASSWORD: senha-descartavel-do-ci
+    # PostgreSQL real para os testes E2E das rotas de API (mesma versão do banco local).
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: manocchio
+          POSTGRES_DB: manocchio
+          POSTGRES_PASSWORD: senha-descartavel-do-ci
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U manocchio -d manocchio"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,7 +46,7 @@ jobs:
       - run: npm ci
       # Valida os dados de conteúdo (Node test runner).
       - run: npm test
-      # Faz o build, sobe o servidor e confere a home (200) e o 404 (Vitest).
+      # Faz o build, sobe o servidor e testa as rotas com o banco real (Vitest).
       - run: npm run test:site
       # Reutiliza o build do Vitest e o Chrome do runner.
       - run: npm run test:e2e
