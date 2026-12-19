@@ -50,6 +50,7 @@ As páginas do site não usam esse banco. Ele atende as rotas de API, que só ex
 ## API
 
 - `GET /api/v1/status`: data e hora atual, versão do PostgreSQL, máximo de conexões e conexões abertas. Com o `npm run dev` ativo, abra http://localhost:3000/api/v1/status. Se o banco estiver fora do ar, responde 503.
+- Na Vercel, a rota precisa de um PostgreSQL gerenciado (aba Storage do projeto), que define a variável `DATABASE_URL`.
 
 Toda rota tem um teste E2E em `tests/` que acessa o servidor e o banco de verdade (`npm run test:site`).
 
