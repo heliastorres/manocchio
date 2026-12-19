@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Sobre o projeto
 
-Site institucional da Manocchio (assessoria esportiva: corrida, natação, ciclismo, UPX). É estático, em português do Brasil, sem backend, sem pagamentos e sem envio de formulário. Inscrições, redes sociais e mensagens ficam nos canais externos oficiais; o formulário de contato apenas gera um rascunho `mailto:`.
+Site institucional da Manocchio (assessoria esportiva: corrida, natação, ciclismo, UPX). É estático, em português do Brasil, sem backend, sem pagamentos e sem envio de formulário. Inscrições, redes sociais e mensagens ficam nos canais externos oficiais; o formulário de contato apenas gera um rascunho `mailto:`. O PostgreSQL local (ver "Banco local") é só ambiente de desenvolvimento: o site não o usa e nenhuma página depende dele.
 
 ## Stack
 
@@ -30,13 +30,16 @@ Rode `npm install` na raiz antes de tudo (e `npm install <pacote>` para adiciona
 - `npm run dev`: servidor local em http://localhost:3000.
 - `npm run build` e `npm start`: build de produção e servidor.
 - `npm run typecheck`: checagem de tipos.
+- `npm run lint` e `npm run format:check`: ESLint e Prettier (o CI roda os dois com `--max-warnings=0`). `npm run format` aplica o Prettier.
 - `npm test`: testes em `scripts/*.test.mjs` (Node test runner).
+- `npm run test:site`: Vitest em `tests/*.test.ts`; faz o build e sobe o servidor de produção.
+- `npm run test:e2e`: Playwright em `tests/*.spec.ts`, em 390 e 1440 px, com o Chrome instalado (sobe o servidor na porta 3200; precisa de `npm run build` feito antes).
 - `npm run verificar:conteudo`: valida os dados de conteúdo.
 - `node scripts/verificar-paginas.mjs`: confere todas as rotas, links internos e o 404 (precisa de servidor ativo; use `TEST_BASE_URL` para outra porta).
 - `node scripts/browser-check.mjs` e `node scripts/devtools-check.mjs`: verificações no Chrome via Playwright/CDP (precisam de servidor ativo).
 - `python3 scripts/verificar-exportacao.py`: confere a exportação estática em `out/`.
 
-Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `test` e `build`. Para mudanças visuais ou de movimento, confira também no navegador (celular e desktop).
+Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `test`, `test:site` e `build`. Para mudanças visuais ou de movimento, confira também no navegador (celular e desktop).
 
 ## Estrutura
 
@@ -44,9 +47,18 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `test` e `
 - `src/components/`: seções e componentes React. Conteúdo é renderizado no servidor; só use `'use client'` quando precisar de estado, eventos ou APIs do navegador.
 - `src/data/`: fonte de verdade do conteúdo (`conteudo.ts`, `paginas.json`, `artigos.json`, `parceiros-oficiais.json`, `navegacao.ts`). Para mudar textos, links ou menus, edite aqui, não os componentes.
 - `src/assets/fotos/` e `public/`: imagens. Fontes e créditos das imagens ficam em `docs/fontes-imagens.json`.
-- `scripts/`: verificações e testes.
+- `scripts/`: verificações, testes e o `postgres-local.sh`.
+- `tests/`: testes do Vitest (`*.test.ts`) e do Playwright (`*.spec.ts`).
 - `docs/`: decisões, validações e histórico. `docs/origem/` e `plans/` são histórico do protótipo anterior em Astro; instruções de Astro não se aplicam.
-- `.github/workflows/deploy.yml`: build e publicação no GitHub Pages.
+- `.github/workflows/`: `deploy.yml` (build e publicação no GitHub Pages), `testes.yml` (`npm test`, `test:site` e `test:e2e`) e `lint.yml` (ESLint e Prettier).
+- `.husky/pre-commit`: roda o `lint-staged` (ESLint e Prettier nos arquivos do commit).
+
+## Banco local (PostgreSQL)
+
+- `sh scripts/postgres-local.sh` sobe o container `manocchio-postgres` (Apple Container, imagem `postgres:19.0`) em `127.0.0.1:5433`, com dados no volume `manocchio-postgres-dados`. Antes, rode `container system start`. O passo a passo está no `README.md`.
+- As credenciais ficam em `.env.development` (`POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD`), ignorado pelo Git. O script cria o arquivo com senha aleatória se ele não existir; `.env.example` mostra o formato.
+- Nunca imprima, commite nem cole a senha em documentos, logs ou PRs. Se o volume já existir e o arquivo sumir, o script recusa recriar; recupere o arquivo original.
+- A senha só inicializa o banco com o volume vazio; mudá-la depois exige alterar no PostgreSQL e no arquivo.
 
 ## Publicação (GitHub Pages)
 
