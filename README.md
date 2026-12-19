@@ -17,9 +17,37 @@ Abra http://localhost:3000. Para encerrar, use Ctrl+C no terminal do servidor.
 npm run build
 npm start
 npm run typecheck
+npm run lint
+npm run format:check
 npm test
+npm run test:site
+npm run test:e2e
 npm run verificar:conteudo
 ```
+
+- `npm test`: testes de conteúdo em `scripts/` (Node test runner).
+- `npm run test:site`: Vitest em `tests/`; faz o build e sobe o servidor.
+- `npm run test:e2e`: Playwright em 390 e 1440 px, usando o Chrome instalado; rode `npm run build` antes.
+- `npm run lint` e `npm run format:check`: ESLint e Prettier. O `npm run format` corrige a formatação.
+
+Um hook do Husky roda ESLint e Prettier nos arquivos de cada commit. O GitHub Actions executa os testes e o lint nos PRs e publica a `main` no GitHub Pages.
+
+## PostgreSQL local
+
+Para usar o PostgreSQL 19.0 em um Mac com Apple Container, execute na raiz do projeto:
+
+```sh
+container system start
+sh scripts/postgres-local.sh
+```
+
+Na primeira execução, o script cria `.env.development` com uma senha aleatória se o arquivo estiver ausente (`.env.example` mostra o formato). Em um arquivo existente, configure `POSTGRES_USER`, `POSTGRES_DB` e `POSTGRES_PASSWORD` com o formato `NOME=valor`. O Git ignora esse arquivo.
+
+Conecte seu cliente PostgreSQL a `127.0.0.1:5433` usando os campos desse arquivo. Os dados ficam no volume `manocchio-postgres-dados`. As credenciais inicializam o banco quando o volume está vazio. Para mudar a senha depois, altere-a no PostgreSQL e atualize o arquivo local.
+
+O site não usa esse banco: ele serve apenas para estudo e testes locais.
+
+Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar, use `sh scripts/postgres-local.sh`.
 
 ## Onde editar
 

@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // Gerados localmente (e ignorados pelo Git); lintar essa pasta deixa o `eslint .` travado.
+    'test-results/**',
+    'playwright-report/**',
+    'coverage/**',
   ]),
 ]);
 
