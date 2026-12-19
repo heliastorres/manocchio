@@ -59,6 +59,11 @@ describe('GET /api/v1/status', () => {
     expect(bancoDeDados.conexoesAbertas).toBeLessThanOrEqual(bancoDeDados.maxConexoes);
   });
 
+  // ERRO PROPOSITAL (PR de demonstração): teste sem expect. Não mergear.
+  it('acessa a rota (sem conferir nada)', async () => {
+    await fetch(url);
+  });
+
   it('recusa métodos que não sejam GET (405)', async () => {
     const resposta = await fetch(url, { method: 'POST' });
     expect(resposta.status).toBe(405);

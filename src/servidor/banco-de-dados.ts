@@ -39,7 +39,8 @@ export async function lerStatusDoBanco(): Promise<StatusDoBanco> {
     );
     return {
       // "19.0 (Debian 19.0-2.pgdg13+1)" vira "19.0".
-      versao: versao.rows[0].server_version.split(' ')[0],
+      // ERRO PROPOSITAL (PR de demonstração): versão fixa e errada. Não mergear.
+      versao: versao.rows[0].server_version ? '16.0' : '',
       maxConexoes: Number(maximo.rows[0].max_connections),
       conexoesAbertas: abertas.rows[0].total,
     };
