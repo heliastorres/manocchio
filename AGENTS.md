@@ -67,6 +67,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - Use `export const dynamic = 'force-dynamic'` e `Cache-Control: no-store` quando a resposta depender do banco ou do horário.
 - Erros: registre o detalhe no log do servidor e responda com mensagem genérica (ex.: 503), sem expor host, usuário ou senha.
 - Acesso ao banco só por `src/servidor/`, nunca importado por componentes de página.
+- Em produção (Vercel), a conexão vem de `DATABASE_URL` (com `sslmode=require`), configurada no painel da Vercel e nunca no código. Se ela existir, tem prioridade sobre as variáveis `POSTGRES_*` do banco local.
 
 ## Banco local (PostgreSQL)
 

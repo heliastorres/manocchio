@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { conteudo } from '../data/conteudo';
 import './globals.css';
-const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000/');
+// Endereço público do site, usado no favicon e na imagem de compartilhamento.
+// Ordem: valor explícito > domínio de produção da Vercel (definido por ela no build) > localhost.
+const dominioVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    (dominioVercel ? `https://${dominioVercel}/` : 'http://localhost:3000/'),
+);
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: conteudo.site.titulo,
