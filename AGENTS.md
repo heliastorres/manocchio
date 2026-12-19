@@ -72,10 +72,11 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 ## Banco local (PostgreSQL)
 
-- `sh scripts/postgres-local.sh` sobe o container `manocchio-postgres` (Apple Container, imagem `postgres:19.0`) em `127.0.0.1:5433`, com dados no volume `manocchio-postgres-dados`. Antes, rode `container system start`. O passo a passo está no `README.md`.
+- `sh scripts/postgres-local.sh` sobe o container `manocchio-postgres` (Apple Container, imagem `postgres:19.0`) em `127.0.0.1` na porta `POSTGRES_PORT` do `.env.development` (padrão `5433`), com dados no volume `manocchio-postgres-dados`. Antes, rode `container system start`. O passo a passo está no `README.md`.
 - As credenciais ficam em `.env.development` (`POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD`; `POSTGRES_HOST` e `POSTGRES_PORT` são opcionais, padrão `127.0.0.1:5433`), ignorado pelo Git. O `npm run dev` carrega esse arquivo sozinho; os testes do Vitest também. O script cria o arquivo com senha aleatória se ele não existir; `.env.example` mostra o formato.
 - Nunca imprima, commite nem cole a senha em documentos, logs ou PRs. Se o volume já existir e o arquivo sumir, o script recusa recriar; recupere o arquivo original.
-- A senha só inicializa o banco com o volume vazio; mudá-la depois exige alterar no PostgreSQL e no arquivo.
+- Credenciais e porta só valem quando o container é criado com o volume vazio. Se o `.env.development` mudar, recrie o container e o volume (passos no README), avisando que isso apaga os dados locais.
+- Banco local e de produção são separados: local usa `POSTGRES_*` do `.env.development`; produção e prévias usam só o `DATABASE_URL` do painel da Vercel. Nunca coloque o `DATABASE_URL` de produção no `.env.development`.
 
 ## Publicação (GitHub Pages)
 
