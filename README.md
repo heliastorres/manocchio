@@ -41,9 +41,20 @@ container system start
 sh scripts/postgres-local.sh
 ```
 
-Na primeira execução, o script cria `.env.development` com uma senha aleatória se o arquivo estiver ausente (`.env.example` mostra o formato). Em um arquivo existente, configure `POSTGRES_USER`, `POSTGRES_DB` e `POSTGRES_PASSWORD` com o formato `NOME=valor`. O Git ignora esse arquivo.
+Na primeira execução, o script cria `.env.development` com uma senha aleatória se o arquivo estiver ausente (`.env.example` mostra o formato). Em um arquivo existente, configure `POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD` e, se quiser, `POSTGRES_HOST` e `POSTGRES_PORT` (padrão `127.0.0.1` e `5433`), com o formato `NOME=valor`. O Git ignora esse arquivo.
 
-Conecte seu cliente PostgreSQL a `127.0.0.1:5433` usando os campos desse arquivo. Os dados ficam no volume `manocchio-postgres-dados`. As credenciais inicializam o banco quando o volume está vazio. Para mudar a senha depois, altere-a no PostgreSQL e atualize o arquivo local.
+Conecte seu cliente PostgreSQL ao host e à porta desse arquivo (`POSTGRES_PORT`), usando os mesmos campos. Os dados ficam no volume `manocchio-postgres-dados`.
+
+As credenciais e a porta ficam gravadas quando o container é criado. Editar o `.env.development` depois **não muda o banco que já existe**. Para aplicar um arquivo novo, recrie o banco. Isso **apaga os dados locais**:
+
+```sh
+container stop manocchio-postgres
+container delete manocchio-postgres
+container volume delete manocchio-postgres-dados
+sh scripts/postgres-local.sh
+```
+
+O banco local e o de produção são separados: localmente o projeto usa as variáveis `POSTGRES_*` do `.env.development`; na Vercel, só o `DATABASE_URL` configurado no painel. Não coloque o `DATABASE_URL` de produção no `.env.development`, porque ele tem prioridade e o `npm run dev` passaria a usar o banco de produção.
 
 As páginas do site não usam esse banco. Ele atende as rotas de API, que só existem no servidor Node (`npm run dev` ou `npm start`), não no GitHub Pages.
 

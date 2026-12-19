@@ -1,4 +1,4 @@
-import { Client } from 'pg';
+import { Client, type ClientConfig } from 'pg';
 
 // Só roda no servidor Node (npm run dev / npm start). O build estático do
 // GitHub Pages não inclui as rotas que usam este módulo.
@@ -9,14 +9,23 @@ export type StatusDoBanco = {
   conexoesAbertas: number;
 };
 
-function configuracao() {
-  // Em produção (Vercel), o banco gerenciado fornece uma URL de conexão única,
-  // que já inclui usuário, senha, host e `sslmode=require`.
+/**
+ * Monta a configuração de conexão. Se `DATABASE_URL` existir (banco gerenciado,
+ * como o Neon na Vercel), ela tem prioridade sobre as variáveis `POSTGRES_*`.
+ */
+export function configuracaoDoBanco(): ClientConfig & { database: string } {
   if (process.env.DATABASE_URL) {
     const url = new URL(process.env.DATABASE_URL);
+    // O SSL fica sempre ligado, com verificação do certificado, mesmo que a URL não
+    // peça. Só `sslmode=disable` desliga (para testes com o banco local, sem SSL).
+    // O `sslmode` sai da URL porque, se ficasse, o `pg` o leria por cima do `ssl`
+    // abaixo e mostraria um aviso de segurança para `require`.
+    const sslmode = url.searchParams.get('sslmode');
+    url.searchParams.delete('sslmode');
     return {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: url.toString(),
       database: decodeURIComponent(url.pathname.slice(1)),
+      ssl: sslmode === 'disable' ? false : { rejectUnauthorized: true },
       connectionTimeoutMillis: 5_000,
     };
   }
@@ -39,7 +48,7 @@ function configuracao() {
 
 /** Abre uma conexão, lê versão e conexões do PostgreSQL e fecha a conexão. */
 export async function lerStatusDoBanco(): Promise<StatusDoBanco> {
-  const config = configuracao();
+  const config = configuracaoDoBanco();
   const cliente = new Client(config);
   await cliente.connect();
   try {
