@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Sobre o projeto
 
-Site institucional da Manocchio (assessoria esportiva: corrida, natação, ciclismo, UPX). É estático, em português do Brasil, sem backend, sem pagamentos e sem envio de formulário. Inscrições, redes sociais e mensagens ficam nos canais externos oficiais; o formulário de contato apenas gera um rascunho `mailto:`. As páginas publicadas não usam banco. Há rotas de API (como `/api/v1/status`) que consultam o PostgreSQL, mas elas só existem no servidor Node (`npm run dev` / `npm start`), não no GitHub Pages (ver "Rotas de API").
+Site institucional da Manocchio (assessoria esportiva: corrida, natação, ciclismo, UPX). Em português do Brasil, sem backend próprio de negócio, sem pagamentos e sem envio de formulário. Inscrições, redes sociais e mensagens ficam nos canais externos oficiais; o formulário de contato apenas gera um rascunho `mailto:`. As páginas publicadas não usam banco. Há rotas de API (como `/api/v1/status`) que consultam o PostgreSQL, e rodam no servidor Node (`npm run dev` / `npm start` e na Vercel; ver "Rotas de API").
 
 ## Stack
 
@@ -37,7 +37,6 @@ Rode `npm install` na raiz antes de tudo (e `npm install <pacote>` para adiciona
 - `npm run verificar:conteudo`: valida os dados de conteúdo.
 - `node scripts/verificar-paginas.mjs`: confere todas as rotas, links internos e o 404 (precisa de servidor ativo; use `TEST_BASE_URL` para outra porta).
 - `node scripts/browser-check.mjs` e `node scripts/devtools-check.mjs`: verificações no Chrome via Playwright/CDP (precisam de servidor ativo).
-- `python3 scripts/verificar-exportacao.py`: confere a exportação estática em `out/`.
 
 Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `test`, `test:site` e `build`. Para mudanças visuais ou de movimento, confira também no navegador (celular e desktop).
 
@@ -45,13 +44,13 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 - `src/app/`: rotas, layout, 404 e `globals.css`. `[...slug]/page.tsx` renderiza as páginas internas a partir dos dados.
 - `src/components/`: seções e componentes React. Conteúdo é renderizado no servidor; só use `'use client'` quando precisar de estado, eventos ou APIs do navegador.
-- `src/app/api/`: rotas de API (`route.servidor.ts`); `src/servidor/`: código só de servidor, como o acesso ao banco (`banco-de-dados.ts`).
+- `src/app/api/`: rotas de API (`route.ts`); `src/servidor/`: código só de servidor, como o acesso ao banco (`banco-de-dados.ts`).
 - `src/data/`: fonte de verdade do conteúdo (`conteudo.ts`, `paginas.json`, `artigos.json`, `parceiros-oficiais.json`, `navegacao.ts`). Para mudar textos, links ou menus, edite aqui, não os componentes.
 - `src/assets/fotos/` e `public/`: imagens. Fontes e créditos das imagens ficam em `docs/fontes-imagens.json`.
 - `scripts/`: verificações, testes e o `postgres-local.sh`.
 - `tests/`: testes do Vitest (`*.test.ts`) e do Playwright (`*.spec.ts`).
 - `docs/`: decisões, validações e histórico. `docs/origem/` e `plans/` são histórico do protótipo anterior em Astro; instruções de Astro não se aplicam.
-- `.github/workflows/`: `deploy.yml` (build e publicação no GitHub Pages), `testes.yml` (`npm test`, `test:site` e `test:e2e`, com um PostgreSQL 19.0 descartável como serviço) e `lint.yml` (ESLint e Prettier).
+- `.github/workflows/`: `testes.yml` (`npm test`, `test:site` e `test:e2e`, com um PostgreSQL 19.0 descartável como serviço) e `lint.yml` (ESLint e Prettier).
 - `.husky/pre-commit`: roda o `lint-staged` (ESLint e Prettier nos arquivos do commit).
 
 ## Rotas e testes E2E (regra obrigatória)
@@ -63,7 +62,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 ## Rotas de API
 
-- Ficam em `src/app/api/v<versão>/.../route.servidor.ts`. A extensão `.servidor.ts` (`pageExtensions` em `next.config.ts`) inclui a rota só no servidor Node; a exportação estática do GitHub Pages a ignora, porque lá não há servidor nem banco. Não use `route.ts`: ele quebraria o build do deploy.
+- Ficam em `src/app/api/v<versão>/.../route.ts`, o padrão do App Router.
 - Use `export const dynamic = 'force-dynamic'` e `Cache-Control: no-store` quando a resposta depender do banco ou do horário.
 - Erros: registre o detalhe no log do servidor e responda com mensagem genérica (ex.: 503), sem expor host, usuário ou senha.
 - Acesso ao banco só por `src/servidor/`, nunca importado por componentes de página.
@@ -78,11 +77,11 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - Credenciais e porta só valem quando o container é criado com o volume vazio. Se o `.env.development` mudar, recrie o container e o volume (passos no README), avisando que isso apaga os dados locais.
 - Banco local e de produção são separados: local usa `POSTGRES_*` do `.env.development`; produção e prévias usam só o `DATABASE_URL` do painel da Vercel. Nunca coloque o `DATABASE_URL` de produção no `.env.development`.
 
-## Publicação (GitHub Pages)
+## Publicação (Vercel)
 
-- O push na `main` dispara testes, build estático e deploy. Trate a `main` como produção: trabalhe em branch e abra PR.
-- O build estático usa `GITHUB_PAGES_BUILD=true` (gera `out/`, `trailingSlash`, imagens sem otimização) e o site fica sob um subcaminho definido por `NEXT_PUBLIC_BASE_PATH`.
-- Por causa do subcaminho, links internos escritos à mão e arquivos de `public/` devem passar por `comCaminhoBase` (`src/data/caminho-base.ts`) ou pelos utilitários de `src/data/link-interno.ts`. Nunca use caminhos absolutos fixos como `/fotos/x.webp` direto.
+- A Vercel publica uma prévia para cada PR e coloca a `main` no ar em https://manocchio.vercel.app. Trate a `main` como produção: trabalhe em branch e abra PR; os testes e o lint rodam nos PRs (`testes.yml` e `lint.yml`).
+- O endereço público usado no favicon e na imagem de compartilhamento vem de `VERCEL_PROJECT_PRODUCTION_URL`, definido pela Vercel no build (ou de `NEXT_PUBLIC_SITE_URL`, se configurado).
+- Links internos escritos à mão e arquivos de `public/` continuam passando por `comCaminhoBase` (`src/data/caminho-base.ts`) ou pelos utilitários de `src/data/link-interno.ts`. Sem `NEXT_PUBLIC_BASE_PATH` eles não alteram o caminho, mas mantêm o site pronto para um subcaminho.
 - A prévia pública usa `noindex`; não remova sem pedido explícito.
 
 ## Convenções

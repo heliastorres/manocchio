@@ -30,7 +30,7 @@ npm run verificar:conteudo
 - `npm run test:e2e`: Playwright em 390 e 1440 px, usando o Chrome instalado; rode `npm run build` antes.
 - `npm run lint` e `npm run format:check`: ESLint e Prettier. O `npm run format` corrige a formatação.
 
-Um hook do Husky roda ESLint e Prettier nos arquivos de cada commit. O GitHub Actions executa os testes e o lint nos PRs e publica a `main` no GitHub Pages.
+Um hook do Husky roda ESLint e Prettier nos arquivos de cada commit. O GitHub Actions executa os testes e o lint nos PRs. A Vercel publica uma prévia para cada PR e coloca a `main` no ar em https://manocchio.vercel.app.
 
 ## PostgreSQL local
 
@@ -56,7 +56,7 @@ sh scripts/postgres-local.sh
 
 O banco local e o de produção são separados: localmente o projeto usa as variáveis `POSTGRES_*` do `.env.development`; na Vercel, só o `DATABASE_URL` configurado no painel. Não coloque o `DATABASE_URL` de produção no `.env.development`, porque ele tem prioridade e o `npm run dev` passaria a usar o banco de produção.
 
-As páginas do site não usam esse banco. Ele atende as rotas de API, que só existem no servidor Node (`npm run dev` ou `npm start`), não no GitHub Pages.
+As páginas do site não usam esse banco. Ele atende as rotas de API, que rodam no servidor Node (`npm run dev`, `npm start` e na Vercel).
 
 ## API
 
@@ -82,7 +82,7 @@ Cabeçalho flutuante com vidro, indicação da seção atual e menu móvel em di
 
 A referência Expo Liquid Glass foi adaptada para CSS. Não usa Expo, SwiftUI nem o material nativo da Apple. O vidro fica apenas na navegação. O blur progressivo decorativo inferior não foi transportado, evitando cobrir conteúdo e renderizar seis camadas fixas. O banner de cookies demonstrativo foi omitido: esta cópia não adiciona analytics nem cookies opcionais e não deve apresentar um aceite fictício.
 
-Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. O workflow da branch `main` gera a versão estática em `out/` e publica no [GitHub Pages](https://heliastorres.github.io/manocchio/).
+Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
 
 ## Verificação no navegador
 
