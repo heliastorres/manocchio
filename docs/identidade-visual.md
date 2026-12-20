@@ -144,8 +144,19 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 - O anel de foco genérico de links e botões (`a:focus-visible`) usa o verde, que tem contraste baixo sobre fundo claro. Os botões (`.botao`, `.anel-foco`) já usam o anel de duas cores (branco e preto). Avaliar trocar o genérico pelo mesmo anel.
 - Algumas classes de `globals.css` não são usadas por nenhum componente (por exemplo, `hero-cinematic`, `hero-shade`, `hero-photo-frame`, `photo-caption`). Podem ser removidas numa limpeza futura.
 
+## Próximos passos
+
+Estado em 20/12/2026, para a próxima sessão:
+
+- **Feito:** paleta padronizada aplicada no código (PR #41); Fundamentos e capturas das páginas no Figma.
+- **A fazer no Figma:** página `02 · Componentes` com Botão (`primario`, `secundario`, `escuro`, `claro`, com hover e foco), Marca, Cabeçalho (desktop e menu móvel), Rodapé, cards de modalidade e de plano, campo de formulário e WhatsApp flutuante, todos ligados às variáveis de `Cores` e `Raios` e aos estilos de texto. Use as capturas de `03 · Páginas` como referência de medida. Depende do limite do MCP (ver abaixo): planeje poucas chamadas grandes.
+- **A fazer no código:** anel de foco genérico (ver "Pendências") e limpeza das classes sem uso.
+- **Como validar cores:** siga o passo a passo da seção "Identidade visual e Figma" do `AGENTS.md`.
+
 ## Uso do Figma pelos agentes
 
-- O agente conecta ao Figma pelo plugin oficial do Claude Code (MCP remoto). O plano atual é o Starter, com assento View: o arquivo fica nos Drafts, cada coleção de variáveis tem um modo só e as ferramentas de **leitura** do MCP têm limite de cerca de 20 chamadas por mês. As de escrita e a captura de páginas não entram nesse limite.
+- O agente conecta ao Figma pelo plugin oficial do Claude Code (MCP remoto). O plano atual é o Starter, com assento View: o arquivo fica nos Drafts e cada coleção de variáveis tem um modo só.
+- **Limite de chamadas:** no Starter, o MCP tem um limite mensal baixo, e na prática ele vale também para o `use_figma` (inclusive para escrever). Só a captura de páginas (`generate_figma_design`) ficou de fora. Em dezembro de 2026, montar os Fundamentos e organizar as capturas esgotou o limite do mês. Planeje poucas chamadas grandes em vez de muitas pequenas, e não gaste chamadas só para conferir.
+- Páginas do arquivo: `01 · Fundamentos` (cores, tipografia, raios, vidro, regras) e `03 · Páginas` (capturas do site em 1440 e 390 px: home, uma página interna de modalidade e o 404). A página `02 · Componentes` ainda não existe.
 - Por isso, **leia este documento primeiro**. Abra o Figma só quando precisar ver algo que não está aqui.
 - Ao mudar a identidade no código, atualize este documento e o arquivo Figma na mesma PR.
