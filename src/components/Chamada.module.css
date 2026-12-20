@@ -127,7 +127,7 @@
 
 .secundario:hover {
   border-color: var(--lima);
-  background-color: color-mix(in srgb, var(--color-verde) 8%, transparent);
+  background-color: var(--transparencia-branco-15);
 }
 
 .retrato {

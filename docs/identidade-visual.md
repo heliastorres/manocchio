@@ -28,10 +28,10 @@ Variações com opacidade das cores acima, definidas no `:root` logo depois do `
 | Nome       | Código                            | Uso                                          |
 | ---------- | --------------------------------- | -------------------------------------------- |
 | preto-94   | `var(--transparencia-preto-94)`   | Fundo do cabeçalho de vidro e véus escuros   |
-| branco-15  | `var(--transparencia-branco-15)`  | Bordas sobre escuro e botão secundário (`bg-branco/15`) |
+| branco-15  | `var(--transparencia-branco-15)`  | Bordas sobre escuro, botão secundário (`bg-branco/15`) e hover de itens sobre escuro (submenu, botão contornado da chamada) |
 | preto-15   | `var(--transparencia-preto-15)`   | Bordas e divisórias sobre claro              |
 
-Sombras, brilhos e véus sobre fotos podem usar outras opacidades das mesmas cores com `color-mix(in srgb, var(--color-preto) 60%, transparent)`. Não crie tons novos.
+Sombras, brilhos, véus sobre fotos e a textura de linhas da chamada (branco a 2%) podem usar outras opacidades das mesmas cores com `color-mix(in srgb, var(--color-preto) 60%, transparent)`. Fundos de hover e de estados usam as transparências acima. Não crie tons novos.
 
 ## Cores de uso
 
@@ -136,12 +136,11 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 - Texto sobre o verde é sempre preto.
 - Títulos com no máximo duas linhas. Texto corrido em 18 px.
 - Botões (`src/components/Botao.tsx`): cantos em folha, estilo `Botão` e ícone de seta diagonal no fim. Variantes: `primario` (verde, texto preto), `secundario` (branco-15 sobre escuro, texto branco), `escuro` (preto, texto branco) e `claro` (branco, texto preto).
-- Foco visível: contorno branco de 3 px com filete preto de 2 px, para aparecer em fundo claro e escuro.
+- Foco visível: contorno branco de 3 px com filete preto de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links de Locais (contorno verde-escuro), links do rodapé (branco de 2 px), campos de formulário (verde-escuro de 2 px), submenu do cabeçalho (verde, sobre escuro) e cards de Treinos (contorno por dentro). Nunca use verde como contorno de foco sobre fundo claro.
 - Movimento (GSAP e Lenis) não está no Figma: ver `AGENTS.md` e `docs/REBRANDING.md`.
 
 ## Pendências conhecidas
 
-- O anel de foco genérico de links e botões (`a:focus-visible`) usa o verde, que tem contraste baixo sobre fundo claro. Os botões (`.botao`, `.anel-foco`) já usam o anel de duas cores (branco e preto). Avaliar trocar o genérico pelo mesmo anel.
 - Algumas classes de `globals.css` não são usadas por nenhum componente (por exemplo, `hero-cinematic`, `hero-shade`, `hero-photo-frame`, `photo-caption`). Podem ser removidas numa limpeza futura.
 
 ## Próximos passos
@@ -150,7 +149,7 @@ Estado em 20/12/2026, para a próxima sessão:
 
 - **Feito:** paleta padronizada aplicada no código (PR #41); Fundamentos e capturas das páginas no Figma.
 - **A fazer no Figma:** página `02 · Componentes` com Botão (`primario`, `secundario`, `escuro`, `claro`, com hover e foco), Marca, Cabeçalho (desktop e menu móvel), Rodapé, cards de modalidade e de plano, campo de formulário e WhatsApp flutuante, todos ligados às variáveis de `Cores` e `Raios` e aos estilos de texto. Use as capturas de `03 · Páginas` como referência de medida. Depende do limite do MCP (ver abaixo): planeje poucas chamadas grandes.
-- **A fazer no código:** anel de foco genérico (ver "Pendências") e limpeza das classes sem uso.
+- **A fazer no código:** limpeza das classes sem uso (ver "Pendências").
 - **Como validar cores:** siga o passo a passo da seção "Identidade visual e Figma" do `AGENTS.md`.
 
 ## Uso do Figma pelos agentes

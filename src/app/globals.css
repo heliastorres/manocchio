@@ -54,6 +54,19 @@
     font-family: var(--font-texto);
     color: var(--color-preto);
   }
+
+  /*
+    Anel de foco de duas cores (filete preto de 2px + anel branco de 3px): aparece em fundo
+    claro e escuro. Fica na camada base para que ajustes de componentes e as classes
+    focus-visible:outline-* do Tailwind possam trocar a cor ou o recuo quando precisarem.
+  */
+  a:focus-visible,
+  button:focus-visible,
+  .anel-foco:focus-visible {
+    outline: 3px solid var(--color-branco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-preto);
+  }
 }
 
 /*
@@ -122,21 +135,6 @@
   .botao:active {
     transform: scale(0.97);
   }
-  /* Anel de foco de duas cores (filete preto + anel branco): aparece em fundo claro e escuro */
-  .botao:focus-visible,
-  .anel-foco:focus-visible {
-    outline: 3px solid var(--color-branco);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--color-preto);
-  }
-
-  /* VIDRO ("liquid glass" em CSS): fundo translúcido + desfoque do que passa atrás */
-  .vidro {
-    background-color: var(--transparencia-preto-94);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5);
-    backdrop-filter: blur(18px) saturate(1.5);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-branco) 18%, transparent);
-  }
 }
 
 /* Ao apontar para uma modalidade, as outras esmaecem (a atual fica firme) */
@@ -194,11 +192,6 @@ a {
 button {
   cursor: pointer;
 }
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--color-verde);
-  outline-offset: 5px;
-}
 .skip-link {
   position: fixed;
   top: 12px;
@@ -242,6 +235,10 @@ button:focus-visible {
   pointer-events: auto;
   color: var(--color-branco);
 }
+/*
+  VIDRO (efeito Vidro/Cabeçalho): fundo translúcido + desfoque do que passa atrás.
+  Sem suporte a backdrop-filter, o fundo fica preto sólido.
+*/
 .vidro {
   background: var(--color-preto);
   box-shadow:
@@ -1163,6 +1160,12 @@ html.lenis {
   height: 3.5rem;
   box-shadow: 0 8px 20px color-mix(in srgb, var(--color-preto) 18%, transparent);
 }
+/* A sombra acima ganharia do filete do anel de foco (camada base); aqui os dois somam */
+.whatsapp-flutuante:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-preto),
+    0 8px 20px color-mix(in srgb, var(--color-preto) 18%, transparent);
+}
 
 @media (max-width: 767px) {
   .nav-shell {
@@ -1263,7 +1266,7 @@ html.lenis {
 .desktop-nav .nav-submenu a:hover,
 .desktop-nav .nav-submenu a[aria-current] {
   color: var(--color-verde);
-  background: color-mix(in srgb, var(--color-branco) 5%, transparent);
+  background: var(--transparencia-branco-15);
 }
 body:has(.mobile-menu[open]) {
   overflow: hidden;
