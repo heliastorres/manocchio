@@ -9,7 +9,7 @@ Execute o próximo grupo da tabela a cada rodada. Ao terminar o grupo 6, volte a
 | 3 | Modalidades, treinamento, locais, planos, inscrição e canais | Atalhos levam à seção correta, preços e adesões conferem, WhatsApp e redes têm destino correto, troca de prévia funciona por foco |
 | 4 | Dicas, busca, filtros, galeria, parceiros e contato | Busca sem acentos, limpeza, estado vazio, setas e Escape, diretório, validação de campos, codificação e invalidação do rascunho |
 | 5 | Efeitos e alternativas acessíveis | Revelação do manifesto, rolagem e volta ao topo, imagens, movimento e transparência reduzidos, conteúdo sem JavaScript |
-| 6 | Exportação estática e subcaminho | HTML, imagens, CSS, favicon, links e noindex preservados em /manocchio; repetir as verificações finais |
+| 6 | Prévia da Vercel (homologação) | Páginas, imagens, favicon, imagem de compartilhamento e noindex corretos na prévia do PR; `/api/v1/status` responde 200 com o banco de Preview; repetir as verificações finais |
 
 ## Execução
 
@@ -17,7 +17,7 @@ Execute o próximo grupo da tabela a cada rodada. Ao terminar o grupo 6, volte a
 - Para a base, rode `npm run verificar:conteudo`, `npm test`, `npm run typecheck`, `npm run lint -- --max-warnings=0` e `npm run format:check`.
 - `npm run test:site` executa o build de produção e o Vitest. Depois, `npm run test:e2e -- --workers=2` inicia o servidor na porta 3200 e usa o Chrome instalado. Para focar um grupo, acrescente `teclado`, `canais` ou `navegacao` ao comando. Os projetos de 390 e 1440 px excluem cada um o menu da outra largura.
 - Para verificar links, planos e imagens, use `npm start` depois do build e rode `node scripts/verificar-paginas.mjs` e `node scripts/browser-check.mjs`. Use a porta 3000 para o favicon padrão. Encerre o servidor da rodada antes de recompilar. Varie também 320, 768, 1199 e 1200 px em verificações específicas.
-- Para publicação simulada, rode `GITHUB_PAGES_BUILD=true NEXT_PUBLIC_BASE_PATH=/manocchio NEXT_PUBLIC_SITE_URL=https://heliastorres.github.io/manocchio/ npm run build` e `python3 scripts/verificar-exportacao.py`. Refaça o build normal antes de voltar a usar Next Start.
+- Para a publicação, abra a prévia da Vercel do PR (link no check "Vercel") e teste a API com `npx vercel@69.6.0 curl /api/v1/status --deployment <url-da-prévia>`, porque as prévias pedem login.
 - Faça somente ajustes pequenos e reproduzíveis. Registre o teste que falhou, a mudança mínima e a repetição do teste. Após alterações, repita a base, build e suíte afetada. Preserve a identidade, os dados comerciais e as regras de publicação.
 - Registre grupo, condições, resultados e pendências a cada ciclo. Uma simulação de largura no Chrome não mede desempenho em aparelho físico.
 
