@@ -1,5 +1,3 @@
-// A extensão `.servidor.ts` faz esta rota existir só no servidor Node.
-// O build estático do GitHub Pages a ignora (ver `pageExtensions` em next.config.ts).
 import { lerStatusDoBanco } from '../../../../servidor/banco-de-dados';
 
 // Consulta o banco a cada acesso; nunca gera uma resposta fixa no build.

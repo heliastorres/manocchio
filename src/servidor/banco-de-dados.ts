@@ -1,7 +1,6 @@
 import { Client, type ClientConfig } from 'pg';
 
-// Só roda no servidor Node (npm run dev / npm start). O build estático do
-// GitHub Pages não inclui as rotas que usam este módulo.
+// Só roda no servidor Node (npm run dev / npm start e na Vercel).
 
 export type StatusDoBanco = {
   versao: string;
