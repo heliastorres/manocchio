@@ -90,10 +90,18 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - CLI da Vercel: use `npx vercel@<versão>` (a pasta global do npm em `/usr/local` exige administrador; não use `sudo`). O `vercel login` precisa ser autorizado pelo usuário no navegador. Com a pasta ligada (`vercel link`), `vercel ls`, `vercel inspect --logs`, `vercel env ls` (só nomes) e `vercel curl <rota> --deployment <url>` (acessa prévias protegidas) servem para diagnosticar. Não altere variáveis, não apague recursos nem faça deploy pela CLI sem confirmação do usuário.
 - O `vercel link` cria `.vercel/` (ignorada pelo Git) e um `.env.local` com um token temporário (também ignorado). Não copie esses valores para outro lugar.
 
+## Identidade visual e Figma
+
+- `docs/identidade-visual.md` é a referência da identidade para agentes: cores da marca, cores de apoio, cores de uso, tipografia (1440 e 390 px), raios, efeitos, regras de uso e pendências do CSS. O código continua sendo a fonte da verdade; se o documento divergir do código, corrija o documento.
+- O arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu) espelha esse documento (página `01 · Fundamentos`, coleções `Primitivos`, `Cores` e `Raios`, estilos de texto `Desktop/…`, `Celular/…`, `Texto/…`, `Botão`, `Marca/…` e o efeito `Vidro/Cabeçalho`).
+- Acesso pelo plugin oficial do Figma no Claude Code (`claude plugin install figma@claude-plugins-official`, login pelo `/plugin`). A conta é Starter com assento View: o arquivo fica nos Drafts, cada coleção de variáveis aceita um modo só, e as ferramentas de leitura do MCP têm limite mensal baixo (as de escrita e a captura de páginas não contam). Leia o documento primeiro e só consulte o Figma quando faltar informação.
+- Antes de usar `use_figma`, carregue a skill `figma:figma-use` (e `figma:figma-generate-library` para variáveis e componentes). Salve uma versão (`save_file_version`) antes de apagar ou substituir algo no arquivo.
+- Mudou a identidade no código? Atualize `docs/identidade-visual.md` e o arquivo Figma na mesma PR.
+
 ## Convenções
 
 - Código, nomes de arquivos, componentes e textos em português do Brasil, seguindo o padrão já existente (ex.: `Cabecalho.tsx`, `comCaminhoBase`).
-- Identidade visual: verde `#80b522`, preto `#141414`, Roboto e Roboto Condensed, arcos da logo e recortes em forma de folha. Não altere a direção visual sem pedido.
+- Identidade visual: 7 cores (verde `#b9ed57`, verde-escuro `#17452d`, preto `#09160f`, branco `#fbfcf7`, cinza-100, cinza-300 e cinza-600) e 3 transparências (`--transparencia-preto-94`, `--transparencia-branco-15`, `--transparencia-preto-15`), Roboto e Roboto Condensed, arcos da logo e recortes em forma de folha. Use sempre `var(--color-*)`, `var(--transparencia-*)` ou as classes do Tailwind; não escreva cores em hexadecimal fora do `@theme` de `globals.css` e não crie tons novos sem atualizar o padrão. Tokens, tipografia, raios e regras de uso ficam em `docs/identidade-visual.md`; leia antes de qualquer mudança visual. Não altere a direção visual sem pedido.
 - Não invente conteúdo: valores, vagas, horários, benefícios, depoimentos e promessas comerciais só entram se vierem do cliente ou do site oficial. Quando houver dúvida, deixe como está e sinalize.
 - Não baixe nem use imagens sem origem conhecida; registre a fonte em `docs/fontes-imagens.json`. Não faça upscaling de fotos.
 - Não adicione analytics, cookies opcionais nem banners de consentimento fictícios.

@@ -1,6 +1,6 @@
 .section[id] {
-  background: #0d1e16;
-  color: #f4f4e9;
+  background: var(--color-preto);
+  color: var(--color-branco);
 }
 .inner {
   max-width: 1392px;
@@ -17,7 +17,7 @@
 .intro,
 .description,
 .duathlon {
-  color: #c0cec3;
+  color: var(--color-cinza-300);
   line-height: 1.6;
 }
 .intro {
@@ -35,7 +35,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: #b9ed57;
+  color: var(--color-verde);
 }
 .eyebrow::before {
   content: '';
@@ -56,10 +56,10 @@
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid #405348;
+  border: 1px solid var(--transparencia-branco-15);
 }
 .cards li + li {
-  border-left: 1px solid #405348;
+  border-left: 1px solid var(--transparencia-branco-15);
 }
 .card {
   height: 100%;
@@ -70,10 +70,10 @@
   transition: background 0.18s ease;
 }
 .cards li:first-child {
-  background: #173e2a;
+  background: var(--color-verde-escuro);
 }
 .card > svg {
-  color: #b9ed57;
+  color: var(--color-verde);
   width: 48px;
   height: 48px;
   margin-bottom: 2rem;
@@ -84,7 +84,7 @@
 }
 .focus {
   margin-top: 0.8rem;
-  color: #b9ed57;
+  color: var(--color-verde);
   font-size: 0.67rem;
 }
 .description {
@@ -98,11 +98,11 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 1.15rem;
-  border-top: 1px solid #51675a;
+  border-top: 1px solid var(--transparencia-branco-15);
 }
 .card:hover,
 .card:focus-visible {
-  background: #224b34;
+  background: var(--color-verde-escuro);
 }
 .card:focus-visible {
   outline-offset: -3px;
@@ -112,7 +112,7 @@
   margin-top: 1.5rem;
 }
 .duathlon a {
-  color: #b9ed57;
+  color: var(--color-verde);
   display: inline-block;
   font-weight: 700;
   padding: 0.4rem;
@@ -127,7 +127,7 @@
     border-left: 0;
   }
   .cards li:nth-child(n + 3) {
-    border-top: 1px solid #405348;
+    border-top: 1px solid var(--transparencia-branco-15);
   }
 }
 @media (max-width: 620px) {
@@ -141,7 +141,7 @@
   }
   .cards li + li {
     border-left: 0;
-    border-top: 1px solid #405348;
+    border-top: 1px solid var(--transparencia-branco-15);
   }
   .card {
     display: grid;

@@ -93,6 +93,7 @@ Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar
 - `src/app/page.tsx`: ordem das seções.
 - `src/components/`: seções React, imagem otimizada pelo Next e navegação.
 - `src/app/globals.css`: identidade e movimentos.
+- `docs/identidade-visual.md`: cores, tipografia, raios e regras de uso da identidade visual, espelhados no arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu). Ao mudar a identidade no código, atualize os dois.
 - `src/components/MotionEnhancements.tsx`: entradas WAAPI e troca de fotos dos locais.
 - `plans/README.md`: análise e decisões de animação.
 

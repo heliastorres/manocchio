@@ -1,17 +1,21 @@
 .abertura {
-  --fundo: #09160f;
-  --floresta: #143d26;
-  --lima: #b9ed57;
-  --texto: #f6f7ef;
-  --texto-suave: #c3cfc5;
-  --divisor: #f6f7ef28;
+  --fundo: var(--color-preto);
+  --floresta: var(--color-verde-escuro);
+  --lima: var(--color-verde);
+  --texto: var(--color-branco);
+  --texto-suave: var(--color-cinza-300);
+  --divisor: var(--transparencia-branco-15);
   --margem: clamp(18px, 4.2vw, 64px);
 
   color: var(--texto);
   background-color: var(--fundo);
   background-image:
-    radial-gradient(ellipse at 83% 28%, #1b3a23 0%, transparent 58%),
-    repeating-linear-gradient(90deg, #d1f8d206 0 1px, transparent 1px 72px);
+    radial-gradient(ellipse at 83% 28%, var(--color-verde-escuro) 0%, transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-branco) 2%, transparent) 0 1px,
+      transparent 1px 72px
+    );
 }
 
 .intro {
@@ -56,7 +60,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--lima);
-  box-shadow: 0 0 0 4px #b9ed5720;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-verde) 13%, transparent);
 }
 
 .intro .headline {
@@ -114,7 +118,7 @@
 }
 
 .secundario {
-  border: 1px solid #f6f7ef63;
+  border: 1px solid var(--color-cinza-600);
   color: var(--texto);
   transition:
     background-color 200ms var(--ease-out),
@@ -123,7 +127,7 @@
 
 .secundario:hover {
   border-color: var(--lima);
-  background-color: #b9ed5714;
+  background-color: color-mix(in srgb, var(--color-verde) 8%, transparent);
 }
 
 .retrato {
@@ -161,7 +165,7 @@
 .foto::after {
   position: absolute;
   inset: 52% 0 0;
-  background: linear-gradient(transparent, #09160fe8);
+  background: linear-gradient(transparent, var(--transparencia-preto-94));
   content: '';
   pointer-events: none;
 }
@@ -208,7 +212,7 @@
   width: 40px;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid #f6f7ef65;
+  border: 1px solid var(--color-cinza-600);
   border-radius: 50%;
   color: var(--texto);
   font-size: 1.2rem;
