@@ -1,6 +1,8 @@
 # Rebranding editorial — 2026-11-12
 
 ## Direção
+> Nota: a paleta oficial é a implementada no site (verde #b9ed57, preto #09160f), conforme `docs/identidade-visual.md`. O verde #80b522 citado abaixo é histórico.
+
 Identidade preservada: verde #80b522, preto, Roboto Condensed, arcos da logo e formas de folha. Nova abertura com atleta em fotografia ampla, CTA único prioritário, assinatura de marca horizontal maior, manifesto e dupla de fotografias. Seções numeradas organizam a leitura, e a inscrição ganhou passos destacados. A logo é uma releitura vetorial para este conceito, não um arquivo oficial fornecido pelo cliente.
 
 ## Imagens reais

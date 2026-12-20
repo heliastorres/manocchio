@@ -1,6 +1,6 @@
 # Páginas internas — 16/11/2026
 
-Extensão do projeto Next.js existente. Preservar Roboto/Roboto Condensed, verde #80b522, preto #141414, fotos originais, recortes orgânicos, GSAP e Lenis. Não criar outro site nem alterar a direção visual da home.
+Extensão do projeto Next.js existente. Preservar Roboto/Roboto Condensed, as cores de `docs/identidade-visual.md` (verde #b9ed57, preto #09160f), fotos originais, recortes orgânicos, GSAP e Lenis. Não criar outro site nem alterar a direção visual da home.
 
 1. Mapear páginas públicas do menu e modalidades; usar os mesmos caminhos.
 2. Criar conteúdo tipado e composição compartilhada para páginas editoriais, modalidades e locais; criar índice de artigos, páginas de leitura, parceiros e contato.
