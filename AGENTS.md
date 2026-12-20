@@ -2,6 +2,8 @@
 
 Guia permanente para qualquer agente ou sessão. Não registre aqui status, datas, resultados de testes nem tarefas em andamento (isso vai nos documentos de `docs/`).
 
+**Regra de documentação:** toda mudança importante para o escopo do projeto atualiza este `AGENTS.md` e o `README.md` **na mesma PR, antes do merge** (ver "Documentação sempre atualizada"). As sessões podem ser trocadas a qualquer momento, e esses dois arquivos são o que o próximo agente lê primeiro.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
@@ -67,6 +69,8 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - Erros: registre o detalhe no log do servidor e responda com mensagem genérica (ex.: 503), sem expor host, usuário ou senha.
 - Acesso ao banco só por `src/servidor/`, nunca importado por componentes de página.
 - Em produção e nas prévias (Vercel), a conexão vem de `DATABASE_URL`, configurada no painel da Vercel e nunca no código. Se ela existir, tem prioridade sobre as variáveis `POSTGRES_*` do banco local.
+- Cada ambiente da Vercel tem o seu banco PostgreSQL 19 no Neon (região AWS US East 1, a mesma das funções da Vercel): `DATABASE_URL` de **Production** aponta para o banco de produção e o de **Preview** para o de homologação. Os bancos são criados direto no site do Neon (não pela aba Storage) e a connection string, com pooling, é cadastrada à mão em *Settings → Environment Variables*, marcada como sensível.
+- A Vercel só lê variáveis novas num deploy novo: depois de trocar senha ou banco no Neon, atualize o `DATABASE_URL` do ambiente certo e faça **Redeploy**. Sem isso a rota responde 503 e o log mostra `password authentication failed`.
 - Com `DATABASE_URL`, o SSL é sempre ligado com verificação do certificado (`rejectUnauthorized: true`); só `sslmode=disable` o desliga, e apenas para testes com o banco local. Não use `rejectUnauthorized: false` nem `sslmode=no-verify`. Os testes ficam em `tests/banco-de-dados.test.ts`.
 
 ## Banco local (PostgreSQL)
@@ -83,6 +87,8 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - O endereço público usado no favicon e na imagem de compartilhamento vem de `VERCEL_PROJECT_PRODUCTION_URL`, definido pela Vercel no build (ou de `NEXT_PUBLIC_SITE_URL`, se configurado).
 - Links internos escritos à mão e arquivos de `public/` continuam passando por `comCaminhoBase` (`src/data/caminho-base.ts`) ou pelos utilitários de `src/data/link-interno.ts`. Sem `NEXT_PUBLIC_BASE_PATH` eles não alteram o caminho, mas mantêm o site pronto para um subcaminho.
 - A prévia pública usa `noindex`; não remova sem pedido explícito.
+- CLI da Vercel: use `npx vercel@<versão>` (a pasta global do npm em `/usr/local` exige administrador; não use `sudo`). O `vercel login` precisa ser autorizado pelo usuário no navegador. Com a pasta ligada (`vercel link`), `vercel ls`, `vercel inspect --logs`, `vercel env ls` (só nomes) e `vercel curl <rota> --deployment <url>` (acessa prévias protegidas) servem para diagnosticar. Não altere variáveis, não apague recursos nem faça deploy pela CLI sem confirmação do usuário.
+- O `vercel link` cria `.vercel/` (ignorada pelo Git) e um `.env.local` com um token temporário (também ignorado). Não copie esses valores para outro lugar.
 
 ## Convenções
 
@@ -101,7 +107,16 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 - Leia os documentos relevantes em `docs/` antes de começar.
 - Mudanças pequenas e focadas. Reaproveite componentes e dados existentes antes de criar novos.
-- Não versione `node_modules/`, `.next/`, `out/`, `test-results/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
+- Não versione `node_modules/`, `.next/`, `.vercel/`, `out/`, `test-results/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
 - Arquivos com " 2" ou " 3" no nome (ex.: `Cabecalho 2.tsx`) são cópias acidentais do macOS. Não edite nem importe; a versão correta é a sem número.
 - `next-env.d.ts` é gerado pelo Next.js; não edite à mão.
 - Ao terminar, relate o que foi verificado e o que não foi; não declare sucesso sem ter rodado os comandos.
+
+## Documentação sempre atualizada (regra obrigatória)
+
+- Ao começar uma sessão, leia este `AGENTS.md` e o `README.md` antes de qualquer mudança.
+- Toda PR com mudança importante para o escopo do projeto atualiza o `AGENTS.md` e o `README.md` **na própria PR, antes do merge**, para que a `main` nunca fique com a documentação atrasada. Contam como importantes, por exemplo: hospedagem e publicação, banco de dados e variáveis de ambiente, rotas novas ou removidas, comandos e scripts, workflows do CI, dependências relevantes, estrutura de pastas e regras ou convenções novas.
+- `AGENTS.md`: regras e o funcionamento atual, para agentes. `README.md`: como instalar, rodar, testar e publicar, para pessoas. Escreva o estado atual, não um diário: status, datas, resultados de testes e histórico vão para `docs/`.
+- Apague ou corrija o que ficou falso (comandos, arquivos ou serviços que deixaram de existir); não deixe a instrução antiga ao lado da nova. Confira também `.env.example` e os documentos de `docs/` que citam o que mudou.
+- Se a mudança não afetar nenhum dos dois arquivos, diga isso na descrição da PR.
+- Antes do merge, confira com `git diff main -- AGENTS.md README.md` se a documentação acompanha o código da PR.

@@ -61,7 +61,27 @@ As páginas do site não usam esse banco. Ele atende as rotas de API, que rodam 
 ## API
 
 - `GET /api/v1/status`: data e hora atual, versão do PostgreSQL, máximo de conexões e conexões abertas. Com o `npm run dev` ativo, abra http://localhost:3000/api/v1/status. Se o banco estiver fora do ar, responde 503.
-- Na Vercel, a rota precisa de um PostgreSQL gerenciado (aba Storage do projeto), que define a variável `DATABASE_URL`.
+- Na Vercel, a rota usa o `DATABASE_URL` do ambiente: **Production** aponta para o banco de produção e **Preview** (prévias dos PRs, a homologação) para outro banco, ambos PostgreSQL 19 no Neon, região AWS US East 1 (N. Virginia).
+
+### Banco na Vercel (Neon)
+
+1. No [Neon](https://console.neon.tech), crie o projeto com PostgreSQL 19 na região AWS US East 1. Em **Connect**, deixe **Connection pooling** ligado e copie a connection string.
+2. Na Vercel, em **Settings → Environment Variables**, cadastre `DATABASE_URL` com esse valor, marque **Sensitive** e escolha o ambiente (**Production** ou **Preview**; um banco para cada). Não marque **Development**: localmente o projeto usa o banco do `postgres-local.sh`.
+3. Faça **Redeploy** (em **Deployments**). A Vercel só lê variáveis novas num deploy novo.
+
+Se a senha ou o banco mudar no Neon, repita os passos 2 e 3. Sem isso, `/api/v1/status` responde 503 e o log da Vercel mostra `password authentication failed`. Nunca cole a connection string em arquivos do projeto, PRs ou conversas.
+
+### CLI da Vercel
+
+Use pelo `npx`, sem instalar no sistema (a instalação global pede administrador):
+
+```sh
+npx vercel@69.6.0 login      # autorize no navegador
+npx vercel@69.6.0 link       # liga a pasta ao projeto manocchio (cria .vercel/, ignorada pelo Git)
+npx vercel@69.6.0 ls         # deploys
+npx vercel@69.6.0 env ls     # nomes das variáveis (sem valores)
+npx vercel@69.6.0 curl /api/v1/status --deployment <url-da-prévia>   # testa uma prévia protegida
+```
 
 Toda rota tem um teste E2E em `tests/` que acessa o servidor e o banco de verdade (`npm run test:site`).
 
@@ -81,6 +101,10 @@ Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar
 Cabeçalho flutuante com vidro, indicação da seção atual e menu móvel em dialog com teclado/Escape. Hero editorial mantendo fotografia e identidade da marca. Entradas suaves por seção, feedback nos botões e ícones CSS, paralaxe nativo progressivo em Resultados. Movimento e transparência reduzidos têm alternativas estáticas. Textos e fotos são renderizados no servidor; JavaScript melhora a experiência sem esconder o conteúdo na sua ausência.
 
 A referência Expo Liquid Glass foi adaptada para CSS. Não usa Expo, SwiftUI nem o material nativo da Apple. O vidro fica apenas na navegação. O blur progressivo decorativo inferior não foi transportado, evitando cobrir conteúdo e renderizar seis camadas fixas. O banner de cookies demonstrativo foi omitido: esta cópia não adiciona analytics nem cookies opcionais e não deve apresentar um aceite fictício.
+
+## Documentação
+
+O `AGENTS.md` (regras para agentes) e este `README.md` descrevem o estado atual do projeto. Toda PR com mudança importante (hospedagem, banco, rotas, comandos, CI, estrutura ou regras) atualiza os dois antes do merge. Histórico, datas e resultados de testes ficam em `docs/`.
 
 Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
 
