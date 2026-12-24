@@ -23,7 +23,7 @@ Site institucional da Manocchio (assessoria esportiva: corrida, natação, cicli
 - Next.js (App Router), React e TypeScript, com `type: module`.
 - Tailwind CSS (via `@tailwindcss/postcss`) e `src/app/globals.css` para a identidade visual; CSS Modules em componentes pontuais.
 - GSAP + ScrollTrigger para animações de rolagem e Lenis para rolagem suave. Não adicione outra biblioteca de animação nem WebGL sem pedido.
-- Node.js conforme o campo `engines` do `package.json`.
+- Node.js 26, fixado no campo `engines` do `package.json` (`26.x`) e no `.nvmrc` (`26`). Os workflows do CI leem a versão do `package.json` (`node-version-file: package.json`). Para trocar de versão, altere os dois arquivos na mesma PR.
 
 ## Comandos
 
