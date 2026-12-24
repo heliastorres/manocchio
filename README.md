@@ -1,6 +1,6 @@
-# Manocchio · versão Next.js
+# Manocchio
 
-Cópia independente do protótipo Astro, em Next.js App Router, React e TypeScript. Os documentos anteriores estão em `docs/origem/` como histórico; suas instruções de Astro não se aplicam a esta versão.
+Site institucional da Manocchio, assessoria esportiva de corrida, natação, ciclismo e UPX. Feito em Next.js (App Router), React e TypeScript, com Tailwind CSS, GSAP + ScrollTrigger e Lenis. Inscrições, redes sociais e mensagens ficam nos canais externos oficiais da Manocchio; o formulário de contato só abre um rascunho de e-mail.
 
 ## Executar
 
@@ -89,27 +89,21 @@ Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar
 
 ## Onde editar
 
-- `src/data/conteudo.ts`: conteúdo original, contatos e destinos dos links.
+- `src/data/conteudo.ts`: conteúdo, contatos e destinos dos links.
 - `src/app/page.tsx`: ordem das seções.
 - `src/components/`: seções React, imagem otimizada pelo Next e navegação.
 - `src/app/globals.css`: identidade e movimentos.
 - `docs/identidade-visual.md`: cores, tipografia, raios e regras de uso da identidade visual, espelhados no arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu) (páginas `01 · Fundamentos` e `03 · Páginas`). O site usa só 7 cores e 3 transparências, sempre por variável (`var(--color-*)`, `var(--transparencia-*)` ou classes do Tailwind). Ao mudar a identidade no código, atualize o documento e o Figma.
-- `src/components/MotionEnhancements.tsx`: entradas WAAPI e troca de fotos dos locais.
-- `plans/README.md`: análise e decisões de animação.
-
-## O que mudou
-
-Cabeçalho flutuante com vidro, indicação da seção atual e menu móvel em dialog com teclado/Escape. Hero editorial mantendo fotografia e identidade da marca. Entradas suaves por seção, feedback nos botões e ícones CSS, paralaxe nativo progressivo em Resultados. Movimento e transparência reduzidos têm alternativas estáticas. Textos e fotos são renderizados no servidor; JavaScript melhora a experiência sem esconder o conteúdo na sua ausência.
-
-A referência Expo Liquid Glass foi adaptada para CSS. Não usa Expo, SwiftUI nem o material nativo da Apple. O vidro fica apenas na navegação. O blur progressivo decorativo inferior não foi transportado, evitando cobrir conteúdo e renderizar seis camadas fixas. O banner de cookies demonstrativo foi omitido: esta cópia não adiciona analytics nem cookies opcionais e não deve apresentar um aceite fictício.
+- `src/components/MotionEnhancements.tsx`: animações de rolagem (GSAP + ScrollTrigger), rolagem suave (Lenis) e troca de fotos dos locais.
+- `docs/`: decisões, validações, fontes das imagens e histórico. `docs/origem/` e `plans/` guardam o protótipo anterior em Astro, cujas instruções não valem para este projeto.
 
 ## Documentação
 
-O `AGENTS.md` (regras para agentes) e este `README.md` descrevem o estado atual do projeto. Toda PR com mudança importante (hospedagem, banco, rotas, comandos, CI, estrutura ou regras) atualiza os dois antes do merge. Histórico, datas e resultados de testes ficam em `docs/`.
+O `AGENTS.md` traz as regras para agentes. Este `README.md` traz só informações gerais: o que é o projeto e como instalar, rodar, testar e publicar. Toda PR com mudança importante (hospedagem, banco, rotas, comandos, CI, estrutura ou regras) atualiza os dois antes do merge. O que mudou, as decisões, as datas e os resultados de testes ficam na descrição da PR e em `docs/`.
 
 O projeto segue o GitHub Flow: nada é commitado direto na `main`. Atualize a `main` (`git switch main && git pull --ff-only`), crie uma branch a partir dela, abra um PR e faça o merge com o CI passando. Depois do merge, apague a branch remota e a local (`gh pr merge --squash --delete-branch` faz as duas coisas).
 
-Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
+As prévias públicas usam `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
 
 ## Verificação no navegador
 
@@ -119,9 +113,5 @@ node scripts/browser-check.mjs
 ```
 
 Usa Chrome local por Playwright. Os testes verificam navegação móvel, Escape/foco, âncoras, imagens, ausência de rolagem horizontal, modo sem JavaScript e movimento reduzido. Grava capturas em `test-results/`.
-
-## Rebranding de 12/11/2026
-
-A versão atual substitui as animações WAAPI anteriores por GSAP/ScrollTrigger + Lenis, acrescenta fotografias reais de corrida, natação e UPX, uma marca vetorial ampliada e composição editorial. Detalhes e fontes em `docs/REBRANDING.md`. O fluxo anterior em `plans/README.md` é histórico.
 
 Para uma gravação de desempenho pelo protocolo do Chrome DevTools, execute `node scripts/devtools-check.mjs` com o servidor ativo. A gravação fica em `test-results/devtools-trace.json`.
