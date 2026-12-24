@@ -121,6 +121,14 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - `next-env.d.ts` é gerado pelo Next.js; não edite à mão.
 - Ao terminar, relate o que foi verificado e o que não foi; não declare sucesso sem ter rodado os comandos.
 
+## Fluxo de trabalho com Git (GitHub Flow, regra obrigatória)
+
+- Siga o GitHub Flow: a `main` é sempre publicável e nunca recebe commit direto; toda mudança passa por branch e PR.
+- Antes de criar a branch, atualize a `main`: `git switch main && git pull --ff-only origin main`. Só então crie a branch a partir dela (`git switch -c <tipo>/<descricao-curta>`, ex.: `docs/github-flow`, `fix/menu-movel`).
+- Uma branch por assunto, com commits no padrão já usado (`feat:`, `fix:`, `docs:`, `style:`, `chore:`). Abra o PR para a `main` e só faça o merge com os workflows do CI passando.
+- Se a `main` andou enquanto a branch estava aberta, traga as mudanças dela para a branch (`git pull origin main` ou rebase) e rode os testes de novo antes do merge.
+- Depois do merge, apague a branch remota e a local e volte para a `main` atualizada: `git push origin --delete <branch>` (ou `gh pr merge --delete-branch`), `git switch main && git pull --ff-only origin main` e `git branch -d <branch>` (use `-D` só se o merge foi por squash e o Git não reconhecer a branch como mesclada). Confira com `git branch -a` que ela sumiu.
+
 ## Documentação sempre atualizada (regra obrigatória)
 
 - Ao começar uma sessão, leia este `AGENTS.md` e o `README.md` antes de qualquer mudança.

@@ -107,6 +107,8 @@ A referência Expo Liquid Glass foi adaptada para CSS. Não usa Expo, SwiftUI ne
 
 O `AGENTS.md` (regras para agentes) e este `README.md` descrevem o estado atual do projeto. Toda PR com mudança importante (hospedagem, banco, rotas, comandos, CI, estrutura ou regras) atualiza os dois antes do merge. Histórico, datas e resultados de testes ficam em `docs/`.
 
+O projeto segue o GitHub Flow: nada é commitado direto na `main`. Atualize a `main` (`git switch main && git pull --ff-only`), crie uma branch a partir dela, abra um PR e faça o merge com o CI passando. Depois do merge, apague a branch remota e a local (`gh pr merge --squash --delete-branch` faz as duas coisas).
+
 Os links externos originais foram preservados; a disponibilidade das páginas antigas precisa ser confirmada com o cliente. Valores e promessas comerciais não foram inventados. A prévia pública usa `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
 
 ## Verificação no navegador
