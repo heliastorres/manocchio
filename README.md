@@ -4,7 +4,7 @@ Site institucional da Manocchio, assessoria esportiva de corrida, natação, cic
 
 ## Executar
 
-Requer Node.js 22.23.4 ou superior (incluindo Node 24), para executar também o verificador TypeScript nativo.
+Requer Node.js 26. A versão fica fixada no campo `engines` do `package.json` e no `.nvmrc`; com o [nvm](https://github.com/nvm-sh/nvm), rode `nvm install` na pasta do projeto para instalar e usar essa versão.
 
 ```sh
 npm install
