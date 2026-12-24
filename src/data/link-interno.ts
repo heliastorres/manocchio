@@ -7,6 +7,8 @@ export function linkInterno(href: string) {
     const url = new URL(href);
     const path = url.pathname.replace(/\/$/, '');
     if (url.hostname === 'manocchiosports.com' && caminhos.has(path)) return path;
-  } catch {}
+  } catch {
+    // Não é uma URL absoluta (ex.: caminho relativo): mantém o href como veio.
+  }
   return href;
 }

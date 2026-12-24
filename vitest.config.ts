@@ -9,5 +9,7 @@ export default defineConfig({
     // O build de produção demora; o limite padrão (5 s) não é suficiente.
     hookTimeout: 300_000,
     testTimeout: 30_000,
+    // Falha o teste que termina sem nenhum expect() executado.
+    expect: { requireAssertions: true },
   },
 });
