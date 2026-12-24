@@ -133,7 +133,8 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 - Ao começar uma sessão, leia este `AGENTS.md` e o `README.md` antes de qualquer mudança.
 - Toda PR com mudança importante para o escopo do projeto atualiza o `AGENTS.md` e o `README.md` **na própria PR, antes do merge**, para que a `main` nunca fique com a documentação atrasada. Contam como importantes, por exemplo: hospedagem e publicação, banco de dados e variáveis de ambiente, rotas novas ou removidas, comandos e scripts, workflows do CI, dependências relevantes, estrutura de pastas e regras ou convenções novas.
-- `AGENTS.md`: regras e o funcionamento atual, para agentes. `README.md`: como instalar, rodar, testar e publicar, para pessoas. Escreva o estado atual, não um diário: status, datas, resultados de testes e histórico vão para `docs/`.
+- `AGENTS.md`: regras e o funcionamento atual, para agentes. Escreva o estado atual, não um diário: status, datas, resultados de testes e histórico vão para `docs/`.
+- `README.md`: só informações genéricas e duradouras para pessoas: o que é o projeto, como instalar, rodar, testar e publicar, e onde ficam as coisas. Nada sobre o que mudou no projeto: sem notas de atualização, "o que foi feito", decisões de uma PR, comparações com versões anteriores, status ou datas. Ao atualizar o README numa PR, ajuste só as instruções que ficaram diferentes (ex.: um comando novo), escritas como se sempre tivessem sido assim; o registro da mudança vai na descrição da PR e em `docs/`.
 - Apague ou corrija o que ficou falso (comandos, arquivos ou serviços que deixaram de existir); não deixe a instrução antiga ao lado da nova. Confira também `.env.example` e os documentos de `docs/` que citam o que mudou.
 - Se a mudança não afetar nenhum dos dois arquivos, diga isso na descrição da PR.
 - Antes do merge, confira com `git diff main -- AGENTS.md README.md` se a documentação acompanha o código da PR.
