@@ -26,9 +26,9 @@ npm run verificar:conteudo
 ```
 
 - `npm test`: testes de conteúdo em `scripts/` (Node test runner).
-- `npm run test:site`: Vitest em `tests/`; faz o build, sobe o servidor e testa as rotas com o banco real. Deixe o PostgreSQL local rodando (veja abaixo).
+- `npm run test:site`: Vitest em `tests/`; faz o build, sobe o servidor e testa as rotas com o banco real; todo teste precisa executar ao menos um `expect`. Deixe o PostgreSQL local rodando (veja abaixo).
 - `npm run test:e2e`: Playwright em 390 e 1440 px, usando o Chrome instalado; rode `npm run build` antes.
-- `npm run lint` e `npm run format:check`: ESLint e Prettier. O `npm run format` corrige a formatação.
+- `npm run lint` e `npm run format:check`: ESLint (regras recomendadas do JavaScript e do Vitest, sem mocks nos testes) e Prettier. O `npm run format` corrige a formatação.
 
 Um hook do Husky roda ESLint e Prettier nos arquivos de cada commit. O GitHub Actions executa os testes e o lint nos PRs. A Vercel publica uma prévia para cada PR e coloca a `main` no ar em https://manocchio.vercel.app.
 

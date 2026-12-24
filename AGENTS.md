@@ -32,9 +32,9 @@ Rode `npm install` na raiz antes de tudo (e `npm install <pacote>` para adiciona
 - `npm run dev`: servidor local em http://localhost:3000.
 - `npm run build` e `npm start`: build de produção e servidor.
 - `npm run typecheck`: checagem de tipos.
-- `npm run lint` e `npm run format:check`: ESLint e Prettier (o CI roda os dois com `--max-warnings=0`). O ESLint aplica as regras recomendadas do `@vitest/eslint-plugin` só em `tests/**/*.test.ts` (ex.: teste sem `expect` ou `it.only` esquecido viram erro). `npm run format` aplica o Prettier.
+- `npm run lint` e `npm run format:check`: ESLint e Prettier (o CI roda os dois com `--max-warnings=0`). O ESLint aplica as regras recomendadas do JavaScript (`@eslint/js`, `js/recommended`) em todo o código; nos arquivos TypeScript, `no-undef` fica desligada e `no-unused-vars` é trocada por `@typescript-eslint/no-unused-vars`. Em `tests/**/*.test.ts` aplica também as regras recomendadas do `@vitest/eslint-plugin` (ex.: teste sem `expect`, `expect` condicional ou `it.only` esquecido viram erro) e bloqueia mocks: `vitest/no-restricted-vi-methods` proíbe `vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal`, `vi.stubEnv` e afins (a lista fica em `eslint.config.mjs`). `npm run format` aplica o Prettier.
 - `npm test`: testes em `scripts/*.test.mjs` (Node test runner).
-- `npm run test:site`: Vitest em `tests/*.test.ts`; faz um único build, sobe o servidor de produção (`tests/preparar-servidor.ts`) e testa as rotas com o PostgreSQL real (precisa do banco local rodando).
+- `npm run test:site`: Vitest em `tests/*.test.ts`, com `expect.requireAssertions` ligado (teste que termina sem nenhum `expect` executado falha); faz um único build, sobe o servidor de produção (`tests/preparar-servidor.ts`) e testa as rotas com o PostgreSQL real (precisa do banco local rodando).
 - `npm run test:e2e`: Playwright em `tests/*.spec.ts`, em 390 e 1440 px, com o Chrome instalado (sobe o servidor na porta 3200; precisa de `npm run build` feito antes).
 - `npm run verificar:conteudo`: valida os dados de conteúdo.
 - `node scripts/verificar-paginas.mjs`: confere todas as rotas, links internos e o 404 (precisa de servidor ativo; use `TEST_BASE_URL` para outra porta).
@@ -57,7 +57,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 ## Rotas e testes E2E (regra obrigatória)
 
-- **Toda rota precisa de um teste E2E** que acessa o servidor e o banco de verdade, sem mocks: o teste faz requisições HTTP ao `next start` de produção (sobe pelo `globalSetup` do Vitest) e, quando a rota usa o banco, confere a resposta contra o PostgreSQL real (local ou o serviço do CI).
+- **Toda rota precisa de um teste E2E** que acessa o servidor e o banco de verdade, sem mocks (o ESLint barra os métodos de mock do `vi`): o teste faz requisições HTTP ao `next start` de produção (sobe pelo `globalSetup` do Vitest) e, quando a rota usa o banco, confere a resposta contra o PostgreSQL real (local ou o serviço do CI).
 - Rotas de API: um arquivo em `tests/` com o nome da rota (ex.: `tests/api-v1-status.test.ts`), cobrindo o caminho feliz, o formato da resposta e os métodos recusados. Use `tests/servidor-de-teste.ts` para a URL e para a conexão direta ao banco.
 - Páginas: cobertas pelo Vitest (status HTTP) e pelo Playwright (`tests/*.spec.ts`, comportamento no navegador).
 - Uma rota nova não está pronta sem o teste passando em `npm run test:site`. Não crie um build ou servidor próprio dentro de um arquivo de teste: builds em paralelo disputam o mesmo `.next/`.

@@ -103,7 +103,7 @@ export default function MotionEnhancements() {
           ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
         });
-      gsap.utils.toArray<HTMLElement>('[data-photo]').forEach((el, i) => {
+      gsap.utils.toArray<HTMLElement>('[data-photo]').forEach((el) => {
         const inner = el.querySelector('.photo-drift');
         if (!el.hasAttribute('data-priority')) {
           gsap.fromTo(
