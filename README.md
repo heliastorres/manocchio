@@ -103,6 +103,8 @@ O `AGENTS.md` traz as regras para agentes. Este `README.md` traz só informaçõ
 
 O projeto segue o GitHub Flow: nada é commitado direto na `main`. Atualize a `main` (`git switch main && git pull --ff-only`), crie uma branch a partir dela, abra um PR e faça o merge com o CI passando. Depois do merge, apague a branch remota e a local (`gh pr merge --squash --delete-branch` faz as duas coisas).
 
+Para trabalhar em várias branches ao mesmo tempo, dá para usar [worktrees do Git](https://git-scm.com/docs/git-worktree) (uma pasta por branch). Cada worktree recebe só os arquivos versionados: rode `npm install` nele e copie o `.env.development` da pasta principal. O PostgreSQL local e as portas (3000, 3100 e 3200) são os mesmos para todas as pastas, então não rode o mesmo comando em duas delas ao mesmo tempo.
+
 As prévias públicas usam `noindex`. A branch `main` é publicada pela Vercel em https://manocchio.vercel.app.
 
 ## Verificação no navegador
