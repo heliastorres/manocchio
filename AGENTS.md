@@ -121,13 +121,24 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - `next-env.d.ts` é gerado pelo Next.js; não edite à mão.
 - Ao terminar, relate o que foi verificado e o que não foi; não declare sucesso sem ter rodado os comandos.
 
+## Workspaces do cmux e worktrees do Git
+
+- O usuário trabalha no terminal cmux. Cada workspace novo mostra um seletor de projeto (script `~/.zsh/cmux-worktree.zsh`, fora do repositório) e cria um worktree do Git para aquele chat em `~/Developer/Worktrees/manocchio/<mmdd-hhmm>-<id>`, numa branch `chat/<mmdd-hhmm>-<id>` criada a partir do commit atual. Se o cmux restaura um workspace, o mesmo worktree é reaberto. Assim vários chats (Claude ou Codex) trabalham em paralelo sem mexer nos arquivos uns dos outros.
+- O repositório principal fica em `~/Developer/manocchio`, com a `main`. Trabalhe só na pasta do worktree em que a sessão abriu; não faça `cd` para o repositório principal nem para outro worktree, e não apague worktrees de outros chats sem pedido.
+- A branch `chat/...` é só o ponto de partida. Para uma mudança que vai virar PR, crie a branch do assunto a partir da `main` remota atualizada (ver "Fluxo de trabalho com Git").
+- O worktree recebe só os arquivos versionados. Em cada worktree novo: rode `npm install` (o `node_modules/` não vem junto) e copie o `.env.development` do repositório principal (`cp ~/Developer/manocchio/.env.development .`). Não rode o `postgres-local.sh` para gerar um arquivo novo: o volume do banco já existe com a senha original.
+- O PostgreSQL local (container `manocchio-postgres`) é um só para todos os worktrees. As portas também são fixas (3000 no `npm run dev`, 3100 no `test:site`, 3200 no `test:e2e`), então não rode o mesmo comando em dois worktrees ao mesmo tempo. O `.next/` é de cada worktree.
+- O stash do Git é compartilhado entre todos os worktrees: não use `git stash` sem nome; prefira um commit temporário na branch.
+- Limpeza: depois do merge, o worktree pode ser apagado pelo usuário com `wt-remover` (do script do cmux) ou `git worktree remove <pasta>`; `git worktree prune` limpa registros de pastas que já sumiram.
+
 ## Fluxo de trabalho com Git (GitHub Flow, regra obrigatória)
 
 - Siga o GitHub Flow: a `main` é sempre publicável e nunca recebe commit direto; toda mudança passa por branch e PR.
 - Antes de criar a branch, atualize a `main`: `git switch main && git pull --ff-only origin main`. Só então crie a branch a partir dela (`git switch -c <tipo>/<descricao-curta>`, ex.: `docs/github-flow`, `fix/menu-movel`).
+- Num worktree, a `main` já está aberta no repositório principal e o `git switch main` falha. Use `git fetch origin && git switch -c <tipo>/<descricao-curta> origin/main`.
 - Uma branch por assunto, com commits no padrão já usado (`feat:`, `fix:`, `docs:`, `style:`, `chore:`). Abra o PR para a `main` e só faça o merge com os workflows do CI passando.
 - Se a `main` andou enquanto a branch estava aberta, traga as mudanças dela para a branch (`git pull origin main` ou rebase) e rode os testes de novo antes do merge.
-- Depois do merge, apague a branch remota e a local e volte para a `main` atualizada: `git push origin --delete <branch>` (ou `gh pr merge --delete-branch`), `git switch main && git pull --ff-only origin main` e `git branch -d <branch>` (use `-D` só se o merge foi por squash e o Git não reconhecer a branch como mesclada). Confira com `git branch -a` que ela sumiu.
+- Depois do merge, apague a branch remota e a local e volte para a `main` atualizada: `git push origin --delete <branch>` (ou `gh pr merge --delete-branch`), `git switch main && git pull --ff-only origin main` e `git branch -d <branch>` (use `-D` só se o merge foi por squash e o Git não reconhecer a branch como mesclada). Confira com `git branch -a` que ela sumiu. Num worktree, em vez de voltar para a `main`, volte para a branch `chat/...` dele (`git switch chat/<nome>`) antes do `git branch -d`; a próxima branch sai de `origin/main`, como acima. A `main` do repositório principal se atualiza com `git -C ~/Developer/manocchio pull --ff-only origin main`.
 
 ## Documentação sempre atualizada (regra obrigatória)
 
