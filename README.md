@@ -93,7 +93,7 @@ Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar
 - `src/app/page.tsx`: ordem das seções.
 - `src/components/`: seções React, imagem otimizada pelo Next e navegação.
 - `src/app/globals.css`: identidade e movimentos.
-- `docs/identidade-visual.md`: cores, tipografia, raios e regras de uso da identidade visual, espelhados no arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu) (páginas `01 · Fundamentos` e `03 · Páginas`). O site usa só 7 cores e 3 transparências, sempre por variável (`var(--color-*)`, `var(--transparencia-*)` ou classes do Tailwind). Ao mudar a identidade no código, atualize o documento e o Figma.
+- Identidade visual: a referência é o arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9), com as páginas `01 · Fundamentos` (tokens), `02 · Componentes` e `03 · Páginas` (home, uma página interna e 404, em 1440 e 390 px). Para abrir, use o Paper Desktop. O `docs/identidade-visual.md` é a cópia em texto do Paper, versionada no Git: cores, tipografia, raios e regras de uso. O site usa só 7 cores e 3 transparências, sempre por variável (`var(--color-*)`, `var(--transparencia-*)` ou classes do Tailwind). Uma mudança de identidade começa no Paper e chega ao código e ao documento no mesmo PR.
 - `src/components/MotionEnhancements.tsx`: animações de rolagem (GSAP + ScrollTrigger), rolagem suave (Lenis) e troca de fotos dos locais.
 - `docs/`: decisões, validações, fontes das imagens e histórico. `docs/origem/` e `plans/` guardam o protótipo anterior em Astro, cujas instruções não valem para este projeto.
 

@@ -2,14 +2,15 @@
 
 Padrão visual da Manocchio. Leia este documento antes de qualquer mudança visual; ele existe para que nenhuma sessão precise abrir todas as páginas ou pedir prints.
 
-- **Fonte da verdade:** o código (`src/app/globals.css`, `src/components/` e os CSS Modules), que segue este padrão. Se este documento e o código divergirem, investigue e corrija o que estiver errado na mesma PR.
-- **Figma:** [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu), página `01 · Fundamentos`. As variáveis e os estilos do arquivo têm os mesmos nomes usados abaixo.
+- **Referência nº 1:** o arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) (pasta Projects do time no Paper). Se o Paper e o código divergirem, vale o Paper; corrija o código e este documento na mesma PR. As regras de consulta e o passo obrigatório antes de mudar cor ou criar tela estão no `AGENTS.md` ("Identidade visual e Paper").
+- **Este documento:** a cópia em texto do Paper, versionada no Git, para que toda mudança de identidade apareça num PR e para servir de reserva quando o Paper não estiver disponível. Os tokens do Paper têm os mesmos nomes do código (ver cada seção abaixo).
+- **Código:** `src/app/globals.css`, `src/components/` e os CSS Modules seguem o Paper.
 - **Paleta:** 7 cores e 3 transparências. Ela parte das cores que o site já usava (verde `#B9ED57`, preto `#09160F`); os cerca de 35 tons soltos que o CSS tinha foram unificados nelas (ver "De → para"). A paleta antiga dos documentos anteriores (`#80B522` e `#141414`) foi descartada.
 - Tipografia e raios foram medidos no navegador (estilos calculados) em todas as rotas, em 1440 e 390 px.
 
 ## Cores
 
-Coleção `Primitivos` no Figma. No código são as variáveis `--color-*` do bloco `@theme` de `globals.css` (e as classes do Tailwind `bg-verde`, `text-preto` etc.). **Não escreva cores em hexadecimal fora do `@theme`.**
+No Paper são os tokens `--color-*` com os mesmos nomes (`--color-verde`, `--color-cinza-600` etc.). No código são as variáveis `--color-*` do bloco `@theme` de `globals.css` (e as classes do Tailwind `bg-verde`, `text-preto` etc.). **Não escreva cores em hexadecimal fora do `@theme`.**
 
 | Nome        | Valor     | Código                     | Uso                                                          |
 | ----------- | --------- | -------------------------- | ------------------------------------------------------------ |
@@ -23,7 +24,7 @@ Coleção `Primitivos` no Figma. No código são as variáveis `--color-*` do bl
 
 ## Transparências
 
-Variações com opacidade das cores acima, definidas no `:root` logo depois do `@theme`.
+Variações com opacidade das cores acima, definidas no `:root` logo depois do `@theme`. No Paper são os tokens `--transparencia-*` com os mesmos nomes; lá o valor fica literal (`rgba(9, 22, 15, 0.94)` etc.), porque o Paper não aceita `color-mix` em token.
 
 | Nome       | Código                            | Uso                                          |
 | ---------- | --------------------------------- | -------------------------------------------- |
@@ -35,7 +36,7 @@ Sombras, brilhos, véus sobre fotos e a textura de linhas da chamada (branco a 2
 
 ## Cores de uso
 
-Coleção `Cores` no Figma: cada nome aponta para uma cor ou transparência. Componentes e layouts no Figma usam estes nomes.
+Cada nome aponta para uma cor ou transparência. No Paper são tokens que apontam para os da paleta, com a barra trocada por hífen e o prefixo `--color-`: `fundo/escuro` é `--color-fundo-escuro`, `texto/marcador` é `--color-texto-marcador`, `borda/foco` é `--color-borda-foco`. No código, use as cores da paleta (`var(--color-preto)` etc.); os nomes de uso dizem qual escolher.
 
 | Nome                      | Aponta para | Uso                                                 |
 | ------------------------- | ----------- | --------------------------------------------------- |
@@ -97,7 +98,7 @@ As seções editoriais das páginas internas alternam verde-escuro e preto (ante
 
 ## Tipografia
 
-Títulos e botões em **Roboto Condensed Bold, caixa alta**; texto em **Roboto**. Os títulos são fluidos no site (`clamp`), então o Figma tem um estilo para 1440 px (`Desktop/…`) e outro para 390 px (`Celular/…`).
+Títulos e botões em **Roboto Condensed Bold, caixa alta**; texto em **Roboto**. Os títulos são fluidos no site (`clamp`), então o Paper tem um token para 1440 px (`--text-*-desktop`) e outro para 390 px (`--text-*-celular`). As fontes são os tokens `--font-titulo` (Roboto Condensed) e `--font-texto` (Roboto).
 
 | Estilo                 | Fonte                      | 1440 px  | 390 px | Altura da linha | Espaçamento | Código                     |
 | ---------------------- | -------------------------- | -------- | ------ | --------------- | ----------- | -------------------------- |
@@ -114,7 +115,7 @@ Títulos e botões em **Roboto Condensed Bold, caixa alta**; texto em **Roboto**
 
 ## Formas e raios
 
-A **folha** é o único enfeite: só os cantos superior esquerdo e inferior direito são arredondados. Coleção `Raios` no Figma.
+A **folha** é o único enfeite: só os cantos superior esquerdo e inferior direito são arredondados. No Paper são os tokens `--radius-*` (`raio/folha-botao` é `--radius-folha-botao`, e assim por diante).
 
 | Nome                | Valor    | Forma | Uso                                  |
 | ------------------- | -------- | ----- | ------------------------------------ |
@@ -128,7 +129,7 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 
 ## Efeitos
 
-- **Vidro/Cabeçalho:** fundo `fundo/vidro` (preto-94), `blur(16px) saturate(1.3)`, brilho interno de 1 px (`#FFFFFF` a 19%) e sombra `0 8px 32px` a 7%. Só no cabeçalho fixo; nunca vidro sobre vidro e sem recalcular o blur na rolagem.
+- **Vidro/Cabeçalho:** fundo `fundo/vidro` (preto-94), `blur(16px) saturate(1.3)`, brilho interno de 1 px (branco a 19%) e sombra `0 8px 32px` (preto a 7%). No Paper é o componente `Cabecalho`. Só no cabeçalho fixo; nunca vidro sobre vidro e sem recalcular o blur na rolagem.
 
 ## Regras de uso
 
@@ -137,25 +138,44 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 - Títulos com no máximo duas linhas. Texto corrido em 18 px.
 - Botões (`src/components/Botao.tsx`): cantos em folha, estilo `Botão` e ícone de seta diagonal no fim. Variantes: `primario` (verde, texto preto), `secundario` (branco-15 sobre escuro, texto branco), `escuro` (preto, texto branco) e `claro` (branco, texto preto).
 - Foco visível: contorno branco de 3 px com filete preto de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links de Locais (contorno verde-escuro), links do rodapé (branco de 2 px), campos de formulário (verde-escuro de 2 px), submenu do cabeçalho (verde, sobre escuro) e cards de Treinos (contorno por dentro). Nunca use verde como contorno de foco sobre fundo claro.
-- Movimento (GSAP e Lenis) não está no Figma: ver `AGENTS.md` e `docs/REBRANDING.md`.
+- Movimento (GSAP e Lenis) não está no Paper: ver `AGENTS.md` e `docs/REBRANDING.md`.
 
 ## Pendências conhecidas
 
 - Algumas classes de `globals.css` não são usadas por nenhum componente (por exemplo, `hero-cinematic`, `hero-shade`, `hero-photo-frame`, `photo-caption`). Podem ser removidas numa limpeza futura.
 
-## Próximos passos
+## Componentes no Paper
 
-Estado em 20/12/2026, para a próxima sessão:
+Página `02 · Componentes`. Cada componente está ligado ao arquivo de mesmo nome em `src/components/`, e o link guarda o commit da última sincronização.
 
-- **Feito:** paleta padronizada aplicada no código (PR #41); Fundamentos e capturas das páginas no Figma.
-- **A fazer no Figma:** página `02 · Componentes` com Botão (`primario`, `secundario`, `escuro`, `claro`, com hover e foco), Marca, Cabeçalho (desktop e menu móvel), Rodapé, cards de modalidade e de plano, campo de formulário e WhatsApp flutuante, todos ligados às variáveis de `Cores` e `Raios` e aos estilos de texto. Use as capturas de `03 · Páginas` como referência de medida. Depende do limite do MCP (ver abaixo): planeje poucas chamadas grandes.
-- **A fazer no código:** limpeza das classes sem uso (ver "Pendências").
-- **Como validar cores:** siga o passo a passo da seção "Identidade visual e Figma" do `AGENTS.md`.
+| Componente          | Propriedades no Paper                                   | No código                                                    |
+| ------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
+| `Botao`             | `rotulo`, `variante` (`primario`, `secundario`, `escuro`, `claro`), `seta` | `Botao.tsx` (o rótulo vem em `children`; sempre tem seta) |
+| `Marca`             | `tamanho` (`normal`, `compacta`, `grande`)              | `Marca.tsx` (o tamanho vem do CSS: celular e rodapé)         |
+| `WhatsappFlutuante` | `noCabecalho`                                           | `WhatsappFlutuante.tsx`                                      |
+| `Cabecalho`         | `variante` (`desktop`, `celular`), `ativo` (item do menu marcado) | `Cabecalho.tsx` (a variante vem da largura e o item ativo, da rota) |
+| `Rodape`            | `variante` (`desktop`, `celular`)                       | `Rodape.tsx`                                                 |
 
-## Uso do Figma pelos agentes
+Os submenus abertos, o menu móvel aberto e os estados de hover e foco ainda não estão desenhados.
 
-- O agente conecta ao Figma pelo plugin oficial do Claude Code (MCP remoto). O plano atual é o Starter, com assento View: o arquivo fica nos Drafts e cada coleção de variáveis tem um modo só.
-- **Limite de chamadas:** no Starter, o MCP tem um limite mensal baixo, e na prática ele vale também para o `use_figma` (inclusive para escrever). Só a captura de páginas (`generate_figma_design`) ficou de fora. Em dezembro de 2026, montar os Fundamentos e organizar as capturas esgotou o limite do mês. Planeje poucas chamadas grandes em vez de muitas pequenas, e não gaste chamadas só para conferir.
-- Páginas do arquivo: `01 · Fundamentos` (cores, tipografia, raios, vidro, regras) e `03 · Páginas` (capturas do site em 1440 e 390 px: home, uma página interna de modalidade e o 404). A página `02 · Componentes` ainda não existe.
-- Por isso, **leia este documento primeiro**. Abra o Figma só quando precisar ver algo que não está aqui.
-- Ao mudar a identidade no código, atualize este documento e o arquivo Figma na mesma PR.
+## Páginas no Paper
+
+Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
+
+## Divergências encontradas ao montar o Paper
+
+- O botão do 404 usa a classe `.botao` sem o componente `Botao`, então fica **sem a seta** (no Paper: `seta` desligada). Pela regra de uso, todo botão tem a seta.
+- Os botões da chamada da home ("Comece a treinar", "Conheça as modalidades") e o "Faça parte" do cabeçalho são **pílulas** em Roboto, não botões em folha com Roboto Condensed. No Paper eles ficaram como estão no site, e não como instâncias de `Botao`.
+
+Esses dois casos aguardam uma decisão do usuário: ajustar o código ao padrão ou registrar a exceção aqui e no Paper.
+
+## Uso do Paper pelos agentes
+
+- O agente usa o MCP do Paper, com o Paper Desktop aberto na máquina do usuário. O CI e as sessões na nuvem não acessam o Paper.
+- **Limite de chamadas:** o plano atual tem um limite diário de chamadas do MCP, e todas as ferramentas contam (leitura, escrita e captura de tela). Montar o arquivo inteiro de uma vez esgotou o limite de um dia. Por isso, planeje poucas chamadas grandes e não gaste chamadas só para conferir.
+- **Leia este documento primeiro.** Abra o Paper quando precisar ver algo que não está aqui, e sempre no passo obrigatório do `AGENTS.md`.
+- Mudou a identidade no Paper? Atualize este documento e o código na mesma PR.
+
+## Histórico: Figma
+
+Até dezembro de 2026 a identidade ficava no arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu), no plano Starter, que tinha um limite mensal de chamadas baixo. O arquivo continua lá, sem atualização, e não é mais referência. Use o Paper.
