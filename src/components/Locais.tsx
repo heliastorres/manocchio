@@ -35,7 +35,7 @@ export default function Locais() {
                     />
                   ) : (
                     <div
-                      className="folha-suave mb-5 flex aspect-[4/3] w-full items-center justify-center bg-verde p-4 text-center font-titulo text-3xl font-bold uppercase text-preto"
+                      className="folha-suave mb-5 flex aspect-[4/3] w-full items-center justify-center bg-verde-limao p-4 text-center font-titulo text-3xl font-bold uppercase text-verde-escuro"
                       aria-hidden="true"
                     >
                       {local.nome}
@@ -43,7 +43,7 @@ export default function Locais() {
                   )}
                 </div>
                 <h3 className="locais-nome flex items-center gap-4 font-titulo text-linha font-bold uppercase leading-none transition-opacity duration-200">
-                  <span className="marcador text-verde-escuro"></span>
+                  <span className="marcador text-verde-claro"></span>
                   {local.nome}
                 </h3>
                 <p className="texto-corrido mt-2 pl-[calc(0.7em+1rem)]">{local.complemento}</p>
@@ -51,7 +51,7 @@ export default function Locais() {
                   href={comCaminhoBase(linkInterno(local.href))}
                   target={linkInterno(local.href).startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="mt-1 ml-[calc(0.7em+1rem)] inline-flex min-h-11 items-center gap-2 text-lg font-bold text-verde-escuro hover:text-preto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-verde-escuro"
+                  className="mt-1 ml-[calc(0.7em+1rem)] inline-flex min-h-11 items-center gap-2 text-lg font-bold text-verde-claro hover:text-verde-escuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-verde-claro"
                 >
                   <IconeAnimado nome="pino" size={22} />
                   <span className="underline underline-offset-4">
@@ -66,7 +66,7 @@ export default function Locais() {
           <div className="hidden md:col-span-5 md:block" data-revelar>
             <div className="sticky top-28">
               <div
-                className="folha relative aspect-[4/5] w-full overflow-hidden bg-preto"
+                className="folha relative aspect-[4/5] w-full overflow-hidden bg-verde-escuro"
                 aria-hidden="true"
               >
                 {locais.itens.map((local, i) => (
@@ -86,7 +86,7 @@ export default function Locais() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-verde p-8 text-center font-titulo text-3xl font-bold uppercase text-preto">
+                      <div className="flex h-full w-full items-center justify-center bg-verde-limao p-8 text-center font-titulo text-3xl font-bold uppercase text-verde-escuro">
                         {local.nome}
                       </div>
                     )}

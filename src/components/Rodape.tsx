@@ -6,7 +6,7 @@ import { conteudo } from '../data/conteudo';
 
 const { contato, rodape } = conteudo;
 const classeLink =
-  'inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-verde focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branco md:min-h-0';
+  'inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-verde-limao focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branco md:min-h-0';
 
 export default function Rodape() {
   return (
@@ -14,7 +14,7 @@ export default function Rodape() {
       <footer
         id={contato.id}
         aria-label={rodape.rotuloAcessibilidade}
-        className="overflow-hidden bg-preto text-branco"
+        className="overflow-hidden bg-verde-escuro text-branco"
       >
         <div className="mx-auto max-w-7xl px-4 pb-[calc(2rem+var(--altura-blur-base))] pt-20 md:px-8 md:pt-28">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
@@ -74,7 +74,7 @@ export default function Rodape() {
 
           <svg
             viewBox="0 0 1000 190"
-            className="mt-20 w-full text-verde md:mt-28"
+            className="mt-20 w-full text-verde-limao md:mt-28"
             aria-hidden="true"
             focusable="false"
           >

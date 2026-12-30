@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 const estilos = {
-  primario: 'bg-verde text-preto hover:bg-branco',
-  secundario: 'bg-branco/15 text-branco hover:bg-branco hover:text-preto',
-  escuro: 'bg-preto text-branco hover:bg-verde hover:text-preto',
-  claro: 'bg-branco text-preto hover:bg-preto hover:text-branco',
+  primario: 'bg-verde-limao text-verde-escuro hover:bg-branco',
+  secundario: 'bg-branco/15 text-branco hover:bg-branco hover:text-verde-escuro',
+  escuro: 'bg-verde-escuro text-branco hover:bg-verde-limao hover:text-verde-escuro',
+  claro: 'bg-branco text-verde-escuro hover:bg-verde-escuro hover:text-branco',
 };
 export default function Botao({
   href,

@@ -8,7 +8,7 @@ const { apresentacao } = conteudo;
 export default function Apresentacao() {
   return (
     <>
-      <Secao id={apresentacao.id} fundo="preto">
+      <Secao id={apresentacao.id} fundo="verde-escuro">
         <div className="grid items-center gap-12 md:grid-cols-12 md:gap-16">
           <div className="md:col-span-5" data-revelar>
             <Foto

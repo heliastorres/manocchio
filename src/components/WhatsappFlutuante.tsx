@@ -9,7 +9,7 @@ export default function WhatsappFlutuante({ noCabecalho = false }: { noCabecalho
       target="_blank"
       rel="noopener noreferrer"
       aria-label={whatsappFlutuante.rotulo}
-      className={`whatsapp-acao ${noCabecalho ? 'whatsapp-cabecalho' : 'whatsapp-flutuante'} items-center justify-center rounded-full bg-verde text-preto transition-colors hover:bg-verde-escuro hover:text-branco anel-foco`}
+      className={`whatsapp-acao ${noCabecalho ? 'whatsapp-cabecalho' : 'whatsapp-flutuante'} items-center justify-center rounded-full bg-verde-limao text-verde-escuro transition-colors hover:bg-verde-claro hover:text-branco anel-foco`}
     >
       <svg
         width={noCabecalho ? 24 : 30}

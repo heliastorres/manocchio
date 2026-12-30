@@ -199,7 +199,7 @@ export default function Cabecalho() {
           <MenuLinks pathname={pathname} movel aoNavegar={fechar} />
         </nav>
         <div className="mobile-menu-actions">
-          <a className="botao bg-verde text-preto" href={inscricao} onClick={fechar}>
+          <a className="botao bg-verde-limao text-verde-escuro" href={inscricao} onClick={fechar}>
             Faça parte <span aria-hidden="true">↗</span>
           </a>
           <Botao href={conteudo.contato.whatsapp.href} variante="secundario">

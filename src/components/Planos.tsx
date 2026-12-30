@@ -28,8 +28,8 @@ export default function Planos() {
                 className={[
                   'folha-suave flex flex-col p-8',
                   plano.destaque
-                    ? 'bg-verde text-preto sm:min-h-[27rem]'
-                    : 'bg-preto text-branco sm:min-h-[21rem]',
+                    ? 'bg-verde-limao text-verde-escuro sm:min-h-[27rem]'
+                    : 'bg-verde-escuro text-branco sm:min-h-[21rem]',
                 ].join(' ')}
               >
                 <h3 className="font-titulo text-linha font-bold uppercase leading-none">

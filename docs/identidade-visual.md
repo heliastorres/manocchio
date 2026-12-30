@@ -5,18 +5,20 @@ Padrão visual da Manocchio. Leia este documento antes de qualquer mudança visu
 - **Referência nº 1:** o arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) (pasta Projects do time no Paper). Se o Paper e o código divergirem, vale o Paper; corrija o código e este documento na mesma PR. As regras de consulta e o passo obrigatório antes de mudar cor ou criar tela estão no `AGENTS.md` ("Identidade visual e Paper").
 - **Este documento:** a cópia em texto do Paper, versionada no Git, para que toda mudança de identidade apareça num PR e para servir de reserva quando o Paper não estiver disponível. Os tokens do Paper têm os mesmos nomes do código (ver cada seção abaixo).
 - **Código:** `src/app/globals.css`, `src/components/` e os CSS Modules seguem o Paper.
-- **Paleta:** 7 cores e 3 transparências. Ela parte das cores que o site já usava (verde `#B9ED57`, preto `#09160F`); os cerca de 35 tons soltos que o CSS tinha foram unificados nelas (ver "De → para"). A paleta antiga dos documentos anteriores (`#80B522` e `#141414`) foi descartada.
+- **Paleta:** 7 cores e 3 transparências. Ela parte das cores que o site já usava (verde-limão `#B9ED57`, verde-escuro `#09160F`); os cerca de 35 tons soltos que o CSS tinha foram unificados nelas (ver "De → para"). A paleta antiga dos documentos anteriores (`#80B522` e `#141414`) foi descartada.
 - Tipografia e raios foram medidos no navegador (estilos calculados) em todas as rotas, em 1440 e 390 px.
 
 ## Cores
 
-No Paper são os tokens `--color-*` com os mesmos nomes (`--color-verde`, `--color-cinza-600` etc.). No código são as variáveis `--color-*` do bloco `@theme` de `globals.css` (e as classes do Tailwind `bg-verde`, `text-preto` etc.). **Não escreva cores em hexadecimal fora do `@theme`.**
+No Paper são os tokens `--color-*` com os mesmos nomes (`--color-verde-limao`, `--color-cinza-600` etc.). No código são as variáveis `--color-*` do bloco `@theme` de `globals.css` (e as classes do Tailwind `bg-verde-limao`, `text-verde-escuro` etc.). **Não escreva cores em hexadecimal fora do `@theme`.**
+
+Os três verdes são nomeados pela claridade entre eles: `verde-limao` é o tom vivo, `verde-claro` é o verde médio das seções de destaque e `verde-escuro` é o quase preto do fundo escuro. Não existe cor `preto`. Os nomes no código não têm acento (`verde-limao`); no texto, escreva "verde-limão". Os valores de `fundo` do componente `Secao` usam os mesmos nomes (`fundo="verde-escuro"`, `fundo="verde-claro"`).
 
 | Nome        | Valor     | Código                     | Uso                                                          |
 | ----------- | --------- | -------------------------- | ------------------------------------------------------------ |
-| verde       | `#B9ED57` | `var(--color-verde)`        | Botões, destaques e texto sobre fundo escuro                 |
-| verde-escuro | `#17452D` | `var(--color-verde-escuro)` | Seções de destaque; marcadores e links sobre fundo claro     |
-| preto       | `#09160F` | `var(--color-preto)`        | Fundo escuro e texto sobre fundo claro                       |
+| verde-limao       | `#B9ED57` | `var(--color-verde-limao)`        | Botões, destaques e texto sobre fundo escuro                 |
+| verde-claro | `#17452D` | `var(--color-verde-claro)` | Seções de destaque; marcadores e links sobre fundo claro     |
+| verde-escuro       | `#09160F` | `var(--color-verde-escuro)`        | Fundo escuro e texto sobre fundo claro                       |
 | branco      | `#FBFCF7` | `var(--color-branco)`       | Fundo claro e texto sobre fundo escuro                       |
 | cinza-100   | `#F0F1E9` | `var(--color-cinza-100)`    | Fundo de cards                                               |
 | cinza-300   | `#C3CFC5` | `var(--color-cinza-300)`    | Texto secundário sobre fundo escuro                          |
@@ -28,34 +30,34 @@ Variações com opacidade das cores acima, definidas no `:root` logo depois do `
 
 | Nome       | Código                            | Uso                                          |
 | ---------- | --------------------------------- | -------------------------------------------- |
-| preto-94   | `var(--transparencia-preto-94)`   | Fundo do cabeçalho de vidro e véus escuros   |
+| verde-escuro-94   | `var(--transparencia-verde-escuro-94)`   | Fundo do cabeçalho de vidro e véus escuros   |
 | branco-15  | `var(--transparencia-branco-15)`  | Bordas sobre escuro, botão secundário (`bg-branco/15`) e hover de itens sobre escuro (submenu, botão contornado da chamada) |
-| preto-15   | `var(--transparencia-preto-15)`   | Bordas e divisórias sobre claro              |
+| verde-escuro-15   | `var(--transparencia-verde-escuro-15)`   | Bordas e divisórias sobre claro              |
 
-Sombras, brilhos, véus sobre fotos e a textura de linhas da chamada (branco a 2%) podem usar outras opacidades das mesmas cores com `color-mix(in srgb, var(--color-preto) 60%, transparent)`. Fundos de hover e de estados usam as transparências acima. Não crie tons novos.
+Sombras, brilhos, véus sobre fotos e a textura de linhas da chamada (branco a 2%) podem usar outras opacidades das mesmas cores com `color-mix(in srgb, var(--color-verde-escuro) 60%, transparent)`. Fundos de hover e de estados usam as transparências acima. Não crie tons novos.
 
 ## Cores de uso
 
-Cada nome aponta para uma cor ou transparência. No Paper são tokens que apontam para os da paleta, com a barra trocada por hífen e o prefixo `--color-`: `fundo/escuro` é `--color-fundo-escuro`, `texto/marcador` é `--color-texto-marcador`, `borda/foco` é `--color-borda-foco`. No código, use as cores da paleta (`var(--color-preto)` etc.); os nomes de uso dizem qual escolher.
+Cada nome aponta para uma cor ou transparência. No Paper são tokens que apontam para os da paleta, com a barra trocada por hífen e o prefixo `--color-`: `fundo/escuro` é `--color-fundo-escuro`, `texto/marcador` é `--color-texto-marcador`, `borda/foco` é `--color-borda-foco`. No código, use as cores da paleta (`var(--color-verde-escuro)` etc.); os nomes de uso dizem qual escolher.
 
 | Nome                      | Aponta para | Uso                                                 |
 | ------------------------- | ----------- | --------------------------------------------------- |
-| `fundo/escuro`            | preto       | Seções escuras, rodapé, submenu, cards de destaque  |
+| `fundo/escuro`            | verde-escuro       | Seções escuras, rodapé, submenu, cards de destaque  |
 | `fundo/claro`             | branco      | Seções claras e corpo das páginas internas          |
-| `fundo/destaque`          | verde       | Botão primário e blocos de destaque                 |
-| `fundo/profundo`          | verde-escuro | Seções de chamada e seções alternadas              |
+| `fundo/destaque`          | verde-limao       | Botão primário e blocos de destaque                 |
+| `fundo/profundo`          | verde-claro | Seções de chamada e seções alternadas              |
 | `fundo/cartao`            | cinza-100   | Cards sobre fundo claro                             |
-| `fundo/vidro`             | preto-94    | Cabeçalho fixo                                      |
+| `fundo/vidro`             | verde-escuro-94    | Cabeçalho fixo                                      |
 | `fundo/secundario-escuro` | branco-15   | Botão secundário sobre escuro                       |
 | `texto/sobre-escuro`      | branco      | Texto principal sobre escuro                        |
-| `texto/sobre-claro`       | preto       | Texto principal sobre claro                         |
-| `texto/sobre-destaque`    | preto       | Texto sobre o verde                                 |
-| `texto/destaque`          | verde       | Destaques, hover e link ativo sobre escuro (nunca sobre claro) |
-| `texto/marcador`          | verde-escuro | Marcadores, rótulos e hover de link sobre claro    |
+| `texto/sobre-claro`       | verde-escuro       | Texto principal sobre claro                         |
+| `texto/sobre-destaque`    | verde-escuro       | Texto sobre o verde-limão                                 |
+| `texto/destaque`          | verde-limao       | Destaques, hover e link ativo sobre escuro (nunca sobre claro) |
+| `texto/marcador`          | verde-claro | Marcadores, rótulos e hover de link sobre claro    |
 | `texto/suave-escuro`      | cinza-300   | Texto secundário sobre escuro                       |
 | `texto/suave-claro`       | cinza-600   | Texto secundário sobre claro                        |
 | `borda/sobre-escuro`      | branco-15   | Bordas e divisórias sobre escuro                    |
-| `borda/sobre-claro`       | preto-15    | Bordas e divisórias sobre claro                     |
+| `borda/sobre-claro`       | verde-escuro-15    | Bordas e divisórias sobre claro                     |
 | `borda/foco`              | branco      | Anel de foco                                        |
 
 ## Combinações de texto e fundo
@@ -64,18 +66,18 @@ Contraste pela fórmula da WCAG (texto normal precisa de 4,5:1).
 
 | Texto        | Fundo        | Contraste | Situação     |
 | ------------ | ------------ | --------- | ------------ |
-| branco       | preto        | 18,0:1    | aprovado     |
-| verde        | preto        | 13,5:1    | aprovado     |
-| cinza-300    | preto        | 11,5:1    | aprovado     |
-| preto        | verde        | 13,5:1    | aprovado     |
-| branco       | verde-escuro | 10,6:1    | aprovado     |
-| verde        | verde-escuro | 8,0:1     | aprovado     |
-| preto        | branco       | 18,0:1    | aprovado     |
-| verde-escuro | branco       | 10,6:1    | aprovado     |
+| branco       | verde-escuro        | 18,0:1    | aprovado     |
+| verde-limao        | verde-escuro        | 13,5:1    | aprovado     |
+| cinza-300    | verde-escuro        | 11,5:1    | aprovado     |
+| verde-escuro        | verde-limao        | 13,5:1    | aprovado     |
+| branco       | verde-claro | 10,6:1    | aprovado     |
+| verde-limao        | verde-claro | 8,0:1     | aprovado     |
+| verde-escuro        | branco       | 18,0:1    | aprovado     |
+| verde-claro | branco       | 10,6:1    | aprovado     |
 | cinza-600    | branco       | 5,6:1     | aprovado     |
-| preto        | cinza-100    | 16,3:1    | aprovado     |
+| verde-escuro        | cinza-100    | 16,3:1    | aprovado     |
 | cinza-600    | cinza-100    | 5,1:1     | aprovado     |
-| verde        | branco       | 1,3:1     | **não usar** |
+| verde-limao        | branco       | 1,3:1     | **não usar** |
 
 ## De → para
 
@@ -83,18 +85,18 @@ Como cada cor antiga do CSS foi unificada (já aplicado no código; serve de ref
 
 | Padrão       | Cores antigas                                                                 |
 | ------------ | ----------------------------------------------------------------------------- |
-| verde        | `#C6F582` (menu), `#BDED69`, `#A9D266`, `#A6CE63`, `#A8DB52`, `#B2D674`, `#B6D884`, `#80B522` |
-| verde-escuro | `#143D26`, `#173E2A`, `#173C29`, `#183624`, `#1B3A23`, `#224B34`, `#4E8221` (hover de link) |
-| preto        | `#141414`, `#0D1E16`, `#1B2418`, `#202522` (submenu), `#202020`, `#0A110D`, `#10261C`, `#10271B` |
+| verde-limao        | `#C6F582` (menu), `#BDED69`, `#A9D266`, `#A6CE63`, `#A8DB52`, `#B2D674`, `#B6D884`, `#80B522` |
+| verde-claro | `#143D26`, `#173E2A`, `#173C29`, `#183624`, `#1B3A23`, `#224B34`, `#4E8221` (hover de link) |
+| verde-escuro        | `#141414`, `#0D1E16`, `#1B2418`, `#202522` (submenu), `#202020`, `#0A110D`, `#10261C`, `#10271B` |
 | branco       | `#FFFFFF`, `#F4F4E9`, `#F6F7EF`, `#F5F5F5`, `#F3F4EF`                          |
 | cinza-100    | `#F4F4F4`, `#E8EBE4`, `#E4EFCF`                                               |
 | cinza-300    | `#C0CEC3`, `#B4B8AD`, `#BCBCBC`, `#D2E5D5`, `#D4D4D4`, `#CDD2CE`, `#D5E0D6`, `#A8AFA9`, `#B5B9B5` |
 | cinza-600    | `#808080`, `#444444`, `#4E5548`, `#555`, `#9CA393` (borda de campos), `#F6F7EF` a ~39% (contornos na chamada) |
-| preto-94     | `#0E2319` a 94% (vidro), `#141414` a 80%, `#0A110D` a 88–90%, `#000` a 87%      |
+| verde-escuro-94     | `#0E2319` a 94% (vidro), `#141414` a 80%, `#0A110D` a 88–90%, `#000` a 87%      |
 | branco-15    | `#405348`, `#51675A`, `#FFFFFF` a 14–26%                                       |
-| preto-15     | `#141414` a 14–20%, `#DDD`, `#CCC`, `#D4D4D4` (bordas sobre claro)              |
+| verde-escuro-15     | `#141414` a 14–20%, `#DDD`, `#CCC`, `#D4D4D4` (bordas sobre claro)              |
 
-As seções editoriais das páginas internas alternam verde-escuro e preto (antes eram dois verdes escuros diferentes), e o bloco final "Vamos juntos?" ganhou uma linha fina no topo para não se fundir com a seção anterior.
+As seções editoriais das páginas internas alternam verde-claro e verde-escuro (antes eram dois verdes escuros diferentes), e o bloco final "Vamos juntos?" ganhou uma linha fina no topo para não se fundir com a seção anterior.
 
 ## Tipografia
 
@@ -129,15 +131,15 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 
 ## Efeitos
 
-- **Vidro/Cabeçalho:** fundo `fundo/vidro` (preto-94), `blur(16px) saturate(1.3)`, brilho interno de 1 px (branco a 19%) e sombra `0 8px 32px` (preto a 7%). No Paper é o componente `Cabecalho`. Só no cabeçalho fixo; nunca vidro sobre vidro e sem recalcular o blur na rolagem.
+- **Vidro/Cabeçalho:** fundo `fundo/vidro` (verde-escuro-94), `blur(16px) saturate(1.3)`, brilho interno de 1 px (branco a 19%) e sombra `0 8px 32px` (verde-escuro a 7%). No Paper é o componente `Cabecalho`. Só no cabeçalho fixo; nunca vidro sobre vidro e sem recalcular o blur na rolagem.
 
 ## Regras de uso
 
-- O verde é para fundos de destaque e texto sobre fundo escuro. **Nunca** use verde como cor de texto sobre fundo claro (contraste baixo); sobre claro, use o verde-escuro.
-- Texto sobre o verde é sempre preto.
+- O verde-limão é para fundos de destaque e texto sobre fundo escuro. **Nunca** use verde-limão como cor de texto sobre fundo claro (contraste baixo); sobre claro, use o verde-claro.
+- Texto sobre o verde-limão é sempre verde-escuro.
 - Títulos com no máximo duas linhas. Texto corrido em 18 px.
-- Botões (`src/components/Botao.tsx`): cantos em folha, estilo `Botão` e ícone de seta diagonal no fim. Variantes: `primario` (verde, texto preto), `secundario` (branco-15 sobre escuro, texto branco), `escuro` (preto, texto branco) e `claro` (branco, texto preto).
-- Foco visível: contorno branco de 3 px com filete preto de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links de Locais (contorno verde-escuro), links do rodapé (branco de 2 px), campos de formulário (verde-escuro de 2 px), submenu do cabeçalho (verde, sobre escuro) e cards de Treinos (contorno por dentro). Nunca use verde como contorno de foco sobre fundo claro.
+- Botões (`src/components/Botao.tsx`): cantos em folha, estilo `Botão` e ícone de seta diagonal no fim. Variantes: `primario` (verde-limão, texto verde-escuro), `secundario` (branco-15 sobre escuro, texto branco), `escuro` (verde-escuro, texto branco) e `claro` (branco, texto verde-escuro).
+- Foco visível: contorno branco de 3 px com filete verde-escuro de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links de Locais (contorno verde-claro), links do rodapé (branco de 2 px), campos de formulário (verde-claro de 2 px), submenu do cabeçalho (verde-limão, sobre escuro) e cards de Treinos (contorno por dentro). Nunca use verde-limão como contorno de foco sobre fundo claro.
 - Movimento (GSAP e Lenis) não está no Paper: ver `AGENTS.md` e `docs/REBRANDING.md`.
 
 ## Pendências conhecidas

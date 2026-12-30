@@ -1,5 +1,5 @@
 .section[id] {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
 }
 .inner {
@@ -35,7 +35,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .eyebrow::before {
   content: '';
@@ -70,10 +70,10 @@
   transition: background 0.18s ease;
 }
 .cards li:first-child {
-  background: var(--color-verde-escuro);
+  background: var(--color-verde-claro);
 }
 .card > svg {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   width: 48px;
   height: 48px;
   margin-bottom: 2rem;
@@ -84,7 +84,7 @@
 }
 .focus {
   margin-top: 0.8rem;
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   font-size: 0.67rem;
 }
 .description {
@@ -102,7 +102,7 @@
 }
 .card:hover,
 .card:focus-visible {
-  background: var(--color-verde-escuro);
+  background: var(--color-verde-claro);
 }
 .card:focus-visible {
   outline-offset: -3px;
@@ -112,7 +112,7 @@
   margin-top: 1.5rem;
 }
 .duathlon a {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   display: inline-block;
   font-weight: 700;
   padding: 0.4rem;

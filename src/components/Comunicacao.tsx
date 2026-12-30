@@ -6,7 +6,7 @@ const { comunicacao } = conteudo;
 export default function Comunicacao() {
   return (
     <>
-      <Secao id={comunicacao.id} fundo="preto">
+      <Secao id={comunicacao.id} fundo="verde-escuro">
         <h2 id="comunicacao-titulo" data-revelar className="titulo-secao">
           {comunicacao.titulo}
         </h2>

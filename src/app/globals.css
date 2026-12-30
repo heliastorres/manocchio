@@ -7,13 +7,13 @@
 
 /*
   Identidade visual: único lugar onde cores e fontes são definidas.
-  Cada variável vira classes do Tailwind, ex.: bg-verde, text-preto, font-titulo.
+  Cada variável vira classes do Tailwind, ex.: bg-verde-limao, text-verde-escuro, font-titulo.
 */
 @theme {
   /* Cores da marca (do site atual) */
-  --color-verde: #b9ed57;
-  --color-verde-escuro: #17452d;
-  --color-preto: #09160f;
+  --color-verde-limao: #b9ed57;
+  --color-verde-claro: #17452d;
+  --color-verde-escuro: #09160f;
   --color-branco: #fbfcf7;
 
   /* Neutros */
@@ -36,15 +36,19 @@
   sombras e véus sobre fotos podem usar color-mix com as mesmas cores.
 */
 :root {
-  --transparencia-preto-94: color-mix(in srgb, var(--color-preto) 94%, transparent); /* vidro */
+  --transparencia-verde-escuro-94: color-mix(
+    in srgb,
+    var(--color-verde-escuro) 94%,
+    transparent
+  ); /* vidro */
   --transparencia-branco-15: color-mix(
     in srgb,
     var(--color-branco) 15%,
     transparent
   ); /* bordas sobre escuro */
-  --transparencia-preto-15: color-mix(
+  --transparencia-verde-escuro-15: color-mix(
     in srgb,
-    var(--color-preto) 15%,
+    var(--color-verde-escuro) 15%,
     transparent
   ); /* bordas sobre claro */
 }
@@ -52,11 +56,11 @@
 @layer base {
   html {
     font-family: var(--font-texto);
-    color: var(--color-preto);
+    color: var(--color-verde-escuro);
   }
 
   /*
-    Anel de foco de duas cores (filete preto de 2px + anel branco de 3px): aparece em fundo
+    Anel de foco de duas cores (filete verde-escuro de 2px + anel branco de 3px): aparece em fundo
     claro e escuro. Fica na camada base para que ajustes de componentes e as classes
     focus-visible:outline-* do Tailwind possam trocar a cor ou o recuo quando precisarem.
   */
@@ -65,7 +69,7 @@
   .anel-foco:focus-visible {
     outline: 3px solid var(--color-branco);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--color-preto);
+    box-shadow: 0 0 0 2px var(--color-verde-escuro);
   }
 }
 
@@ -198,7 +202,7 @@ button {
   left: 12px;
   z-index: 100;
   background: var(--color-branco);
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
   padding: 16px;
   transform: translateY(-160%);
 }
@@ -237,17 +241,17 @@ button {
 }
 /*
   VIDRO (efeito Vidro/Cabeçalho): fundo translúcido + desfoque do que passa atrás.
-  Sem suporte a backdrop-filter, o fundo fica preto sólido.
+  Sem suporte a backdrop-filter, o fundo fica verde-escuro sólido.
 */
 .vidro {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--color-branco) 19%, transparent),
-    0 8px 32px color-mix(in srgb, var(--color-preto) 7%, transparent);
+    0 8px 32px color-mix(in srgb, var(--color-verde-escuro) 7%, transparent);
 }
 @supports (backdrop-filter: blur(1px)) {
   .vidro {
-    background: var(--transparencia-preto-94);
+    background: var(--transparencia-verde-escuro-94);
     backdrop-filter: blur(16px) saturate(1.3);
     -webkit-backdrop-filter: blur(16px) saturate(1.3);
   }
@@ -269,7 +273,7 @@ button {
   gap: 16px;
   align-items: center;
   background: var(--color-branco);
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
   border-radius: 16px;
   padding: 12px 16px;
   font-size: 14px;
@@ -308,14 +312,14 @@ button {
   max-height: 100dvh;
   max-width: 100%;
   color: var(--color-branco);
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   overflow: auto;
 }
 .mobile-menu[open] {
   animation: menu-enter 280ms var(--ease-out);
 }
 .mobile-menu::backdrop {
-  background: color-mix(in srgb, var(--color-preto) 60%, transparent);
+  background: color-mix(in srgb, var(--color-verde-escuro) 60%, transparent);
 }
 .mobile-menu-top {
   display: flex;
@@ -345,7 +349,7 @@ button {
   z-index: 2;
 }
 .hero-title > span {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .eyebrow {
   display: flex;
@@ -395,7 +399,7 @@ button {
   content: '';
   position: absolute;
   inset: -16px -24px 16px 24px;
-  background: var(--color-verde);
+  background: var(--color-verde-limao);
   border-radius: 35% 0 35% 0;
   z-index: -1;
 }
@@ -413,7 +417,7 @@ button {
   font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--color-branco);
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   padding: 8px 12px;
 }
 .hero-foot {
@@ -455,7 +459,7 @@ a:focus-visible .icone-pino {
   transform: translateY(-3px);
 }
 .lista-modalidades li > a {
-  border-bottom: 1px solid var(--transparencia-preto-15);
+  border-bottom: 1px solid var(--transparencia-verde-escuro-15);
   min-height: 64px;
   transition:
     opacity 250ms var(--ease-out),
@@ -575,7 +579,7 @@ a:focus-visible .icone-pino {
 }
 @media (prefers-reduced-transparency: reduce) {
   .vidro {
-    background: var(--color-preto);
+    background: var(--color-verde-escuro);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -618,7 +622,7 @@ html.lenis {
   position: fixed;
   inset: 0 0 auto;
   height: 3px;
-  background: var(--color-verde);
+  background: var(--color-verde-limao);
   z-index: 90;
   transform-origin: left;
   pointer-events: none;
@@ -633,7 +637,7 @@ html.lenis {
 .marca-simbolo {
   width: 66px;
   height: 48px;
-  fill: var(--color-verde);
+  fill: var(--color-verde-limao);
   flex: none;
 }
 .marca-type {
@@ -659,7 +663,7 @@ html.lenis {
   max-width: 1392px;
 }
 .nav-cta {
-  background: var(--color-verde);
+  background: var(--color-verde-limao);
   border-radius: 999px;
 }
 .nav-shell .brand {
@@ -675,7 +679,7 @@ html.lenis {
   isolation: isolate;
   overflow: clip;
   color: var(--color-branco);
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
 }
 .hero-visual {
   position: absolute;
@@ -714,11 +718,15 @@ html.lenis {
   background:
     linear-gradient(
       90deg,
-      var(--transparencia-preto-94),
-      color-mix(in srgb, var(--color-preto) 58%, transparent) 38%,
-      color-mix(in srgb, var(--color-preto) 5%, transparent) 75%
+      var(--transparencia-verde-escuro-94),
+      color-mix(in srgb, var(--color-verde-escuro) 58%, transparent) 38%,
+      color-mix(in srgb, var(--color-verde-escuro) 5%, transparent) 75%
     ),
-    linear-gradient(0deg, color-mix(in srgb, var(--color-preto) 70%, transparent), transparent 28%);
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-verde-escuro) 70%, transparent),
+      transparent 28%
+    );
 }
 .hero-content {
   width: 100%;
@@ -737,7 +745,7 @@ html.lenis {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--color-verde);
+  background: var(--color-verde-limao);
   flex: none;
 }
 .hero-cinematic .hero-title {
@@ -753,7 +761,7 @@ html.lenis {
   color: var(--color-branco) !important;
 }
 .title-outline {
-  color: var(--color-verde) !important;
+  color: var(--color-verde-limao) !important;
 }
 .hero-cinematic .hero-copy {
   padding: 0;
@@ -837,14 +845,14 @@ html.lenis {
   border-radius: 48px 0 48px 0;
 }
 .manifesto {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
   overflow: hidden;
 }
 .sport-strip {
   padding: 24px 0;
-  background: var(--color-verde-escuro);
-  color: var(--color-verde);
+  background: var(--color-verde-claro);
+  color: var(--color-verde-limao);
   overflow: hidden;
 }
 /* No meio do percurso, a animação já deslocou 10% da faixa para a esquerda. */
@@ -862,7 +870,7 @@ html.lenis {
   white-space: nowrap;
 }
 .sport-strip span {
-  -webkit-text-stroke: 1px var(--color-verde);
+  -webkit-text-stroke: 1px var(--color-verde-limao);
   color: transparent;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -920,15 +928,15 @@ html.lenis {
 #planos .folha-suave {
   border-radius: 32px 0 32px 0;
 }
-#planos .bg-verde .botao:hover {
+#planos .bg-verde-limao .botao:hover {
   background-color: var(--color-branco);
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
 }
 #anamnese {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
 }
 #inscricao {
-  background: var(--color-verde-escuro);
+  background: var(--color-verde-claro);
 }
 #inscricao ol {
   counter-reset: step;
@@ -946,7 +954,7 @@ html.lenis {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   font-family: var(--font-titulo);
   font-size: 32px;
   line-height: 1;
@@ -960,7 +968,7 @@ html.lenis {
   margin-bottom: 24px;
 }
 #locais-lista .locais-linha {
-  border-bottom: 1px solid var(--transparencia-preto-15);
+  border-bottom: 1px solid var(--transparencia-verde-escuro-15);
 }
 @media (max-width: 1199px) {
   .hero-cinematic {
@@ -1034,10 +1042,10 @@ html.lenis {
     background:
       linear-gradient(
         90deg,
-        var(--transparencia-preto-94),
-        color-mix(in srgb, var(--color-preto) 42%, transparent)
+        var(--transparencia-verde-escuro-94),
+        color-mix(in srgb, var(--color-verde-escuro) 42%, transparent)
       ),
-      linear-gradient(0deg, var(--color-preto), transparent 50%);
+      linear-gradient(0deg, var(--color-verde-escuro), transparent 50%);
   }
   .hero-side-note {
     display: none;
@@ -1158,13 +1166,13 @@ html.lenis {
   display: flex;
   width: 3.5rem;
   height: 3.5rem;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-preto) 18%, transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-verde-escuro) 18%, transparent);
 }
 /* A sombra acima ganharia do filete do anel de foco (camada base); aqui os dois somam */
 .whatsapp-flutuante:focus-visible {
   box-shadow:
-    0 0 0 2px var(--color-preto),
-    0 8px 20px color-mix(in srgb, var(--color-preto) 18%, transparent);
+    0 0 0 2px var(--color-verde-escuro),
+    0 8px 20px color-mix(in srgb, var(--color-verde-escuro) 18%, transparent);
 }
 
 @media (max-width: 767px) {
@@ -1200,7 +1208,7 @@ html.lenis {
   display: none;
 }
 .nav-group summary:focus-visible {
-  outline: 3px solid var(--color-verde);
+  outline: 3px solid var(--color-verde-limao);
   outline-offset: 4px;
 }
 .nav-chevron {
@@ -1236,7 +1244,7 @@ html.lenis {
 .desktop-nav .nav-links > li > a:hover,
 .desktop-nav summary:hover,
 .desktop-nav [open] > summary {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .nav-links [aria-current],
 .nav-links [data-atual] > summary {
@@ -1249,10 +1257,10 @@ html.lenis {
   inset-inline-start: -16px;
   min-width: 230px;
   padding: 8px;
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   border: 1px solid var(--transparencia-branco-15);
   border-radius: 12px;
-  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-preto) 33%, transparent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-verde-escuro) 33%, transparent);
 }
 .desktop-nav .nav-submenu a {
   display: flex;
@@ -1265,7 +1273,7 @@ html.lenis {
 }
 .desktop-nav .nav-submenu a:hover,
 .desktop-nav .nav-submenu a[aria-current] {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   background: var(--transparencia-branco-15);
 }
 body:has(.mobile-menu[open]) {
@@ -1289,7 +1297,7 @@ body:has(.mobile-menu[open]) {
 .mobile-menu [aria-current],
 .mobile-menu [data-atual] > summary,
 .mobile-menu [open] > summary {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .mobile-menu .nav-chevron {
   margin-inline-end: 8px;
@@ -1321,7 +1329,7 @@ body:has(.mobile-menu[open]) {
   padding-inline: 40px;
 }
 .inner-hero {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
   padding: 172px 0 80px;
   overflow: hidden;
@@ -1342,7 +1350,7 @@ body:has(.mobile-menu[open]) {
   margin-bottom: 40px;
 }
 .breadcrumbs a:hover {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .inner-title {
   font-family: var(--font-titulo);
@@ -1358,7 +1366,7 @@ body:has(.mobile-menu[open]) {
   color: var(--color-branco);
 }
 .inner-hero .eyebrow {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   line-height: 1.6;
 }
 .inner-hero .hero-copy {
@@ -1391,12 +1399,12 @@ body:has(.mobile-menu[open]) {
 }
 .editorial-section {
   padding-block: 100px;
-  background: var(--color-verde-escuro);
+  background: var(--color-verde-claro);
   color: var(--color-branco);
 }
-/* Seções alternadas: verde-escuro e preto (a primeira não se confunde com o topo, que é preto) */
+/* Seções alternadas: verde-claro e verde-escuro (a primeira não se confunde com o topo, que é verde-escuro) */
 .editorial-muted {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
 }
 .editorial-grid {
   display: grid;
@@ -1415,7 +1423,7 @@ body:has(.mobile-menu[open]) {
   padding-block: 88px;
 }
 .inner-section + .inner-section {
-  border-top: 1px solid var(--transparencia-preto-15);
+  border-top: 1px solid var(--transparencia-verde-escuro-15);
 }
 .destination-grid {
   display: grid;
@@ -1463,10 +1471,10 @@ body:has(.mobile-menu[open]) {
   text-underline-offset: 6px;
 }
 .text-link:hover {
-  color: var(--color-verde-escuro);
+  color: var(--color-verde-claro);
 }
 .inner-hero .text-link:hover {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .inline-callout {
   display: flex;
@@ -1474,7 +1482,7 @@ body:has(.mobile-menu[open]) {
   align-items: center;
   gap: 32px;
   padding: 40px 0;
-  border-block: 1px solid var(--transparencia-preto-15);
+  border-block: 1px solid var(--transparencia-verde-escuro-15);
   margin-top: 64px;
 }
 .inline-callout h3 {
@@ -1483,9 +1491,9 @@ body:has(.mobile-menu[open]) {
 }
 .inner-cta {
   padding: 88px 0;
-  background: var(--color-verde-escuro);
+  background: var(--color-verde-claro);
   color: var(--color-branco);
-  /* Linha fina no topo (sem mudar a altura), para separar de uma seção verde-escuro anterior */
+  /* Linha fina no topo (sem mudar a altura), para separar de uma seção verde-claro anterior */
   box-shadow: inset 0 1px 0 var(--transparencia-branco-15);
 }
 .inner-cta h2 {
@@ -1494,16 +1502,16 @@ body:has(.mobile-menu[open]) {
   margin: 32px 0;
 }
 .inner-cta h2 span {
-  -webkit-text-stroke: 1px var(--color-verde);
+  -webkit-text-stroke: 1px var(--color-verde-limao);
   color: transparent;
 }
 .inner-cta .botao {
-  background: var(--color-verde);
-  color: var(--color-preto);
+  background: var(--color-verde-limao);
+  color: var(--color-verde-escuro);
 }
 .inner-next {
   padding: 88px 0;
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
 }
 .next-links {
@@ -1522,7 +1530,7 @@ body:has(.mobile-menu[open]) {
     color 0.2s;
 }
 .next-links > a:hover {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   padding-inline: 12px;
 }
 .contact-grid {
@@ -1536,7 +1544,7 @@ body:has(.mobile-menu[open]) {
 .contact-details > a,
 .contact-details > div {
   display: block;
-  border-top: 1px solid var(--transparencia-preto-15);
+  border-top: 1px solid var(--transparencia-verde-escuro-15);
   padding: 24px 0;
   font-size: 13px;
   text-transform: uppercase;
@@ -1578,13 +1586,13 @@ body:has(.mobile-menu[open]) {
   padding: 14px;
   margin-top: 8px;
   font: 400 16px/1.5 var(--font-texto);
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
 }
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible,
 .contact-form select:focus-visible,
 .search-label input:focus-visible {
-  outline: 2px solid var(--color-verde-escuro);
+  outline: 2px solid var(--color-verde-claro);
   outline-offset: 3px;
 }
 .form-note {
@@ -1613,7 +1621,7 @@ body:has(.mobile-menu[open]) {
 }
 .filter-list button {
   padding: 12px 18px;
-  border: 1px solid var(--transparencia-preto-15);
+  border: 1px solid var(--transparencia-verde-escuro-15);
   border-radius: 24px;
   cursor: pointer;
   transition:
@@ -1621,8 +1629,8 @@ body:has(.mobile-menu[open]) {
     background 0.2s;
 }
 .filter-list button[aria-pressed='true'] {
-  background: var(--color-preto);
-  color: var(--color-verde);
+  background: var(--color-verde-escuro);
+  color: var(--color-verde-limao);
 }
 .search-label {
   width: 320px;
@@ -1642,7 +1650,7 @@ body:has(.mobile-menu[open]) {
   position: relative;
   aspect-ratio: 16/9;
   overflow: hidden;
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
 }
 .journal-image img {
   object-fit: cover;
@@ -1665,13 +1673,13 @@ body:has(.mobile-menu[open]) {
   margin: 16px 0;
 }
 .journal-wordmark {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   font: 700 clamp(28px, 4vw, 52px)/1 var(--font-titulo);
   padding: 32px;
 }
 .empty-state {
   padding: 64px 0;
-  border-block: 1px solid var(--transparencia-preto-15);
+  border-block: 1px solid var(--transparencia-verde-escuro-15);
 }
 .empty-state h3 {
   font-size: 28px;
@@ -1690,7 +1698,7 @@ body:has(.mobile-menu[open]) {
 }
 .partner-directory > a {
   padding: 32px 0;
-  border-block: 1px solid var(--transparencia-preto-15);
+  border-block: 1px solid var(--transparencia-verde-escuro-15);
 }
 .partner-directory h3 {
   display: flex;
@@ -1724,7 +1732,7 @@ body:has(.mobile-menu[open]) {
 }
 .article-page {
   background: var(--color-branco);
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
   padding-top: 170px;
 }
 .article-header {
@@ -1894,7 +1902,7 @@ body:has(.mobile-menu[open]) {
 }
 .footer-pages a:hover {
   text-decoration: underline;
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1923,7 +1931,7 @@ body:has(.mobile-menu[open]) {
   position: absolute;
   right: 12px;
   bottom: 12px;
-  background: var(--color-verde);
+  background: var(--color-verde-limao);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -1938,7 +1946,7 @@ body:has(.mobile-menu[open]) {
 .photo-dialog {
   width: min(1100px, 94vw);
   max-height: 94dvh;
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
   border: 1px solid var(--transparencia-branco-15);
   padding: 56px 24px 16px;
@@ -1946,7 +1954,7 @@ body:has(.mobile-menu[open]) {
   overflow: auto;
 }
 .photo-dialog::backdrop {
-  background: var(--transparencia-preto-94);
+  background: var(--transparencia-verde-escuro-94);
   backdrop-filter: blur(8px);
 }
 .photo-dialog[open] {
@@ -2019,7 +2027,7 @@ body:has(.mobile-menu[open]) {
 }
 .support-entry {
   padding: 28px 0;
-  border-top: 1px solid var(--transparencia-preto-15);
+  border-top: 1px solid var(--transparencia-verde-escuro-15);
 }
 .support-entry h3 {
   font: 700 26px/1.15 var(--font-titulo);
@@ -2039,7 +2047,7 @@ body:has(.mobile-menu[open]) {
 }
 /* O seletor de animação é compartilhado; a cor pertence ao contexto. */
 .article-header .title-line {
-  color: var(--color-preto) !important;
+  color: var(--color-verde-escuro) !important;
 }
 
 /* Reportagem de atleta e método de treinamento da página inicial. */
@@ -2065,7 +2073,7 @@ body:has(.mobile-menu[open]) {
 .athlete-result {
   margin-block: 1.2rem 0.75rem;
   font: 700 1.65rem/1.1 var(--font-titulo);
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .athlete-source {
   display: inline-flex;
@@ -2073,7 +2081,7 @@ body:has(.mobile-menu[open]) {
   gap: 0.6rem;
   min-height: 44px;
   margin-top: 1rem;
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
   font-weight: 700;
   text-underline-offset: 0.32em;
   text-decoration: underline;
@@ -2095,7 +2103,7 @@ body:has(.mobile-menu[open]) {
   gap: 4px 24px;
 }
 .inner-hero .inner-pricing-link {
-  color: var(--color-verde);
+  color: var(--color-verde-limao);
 }
 .sport-pricing {
   background: var(--color-branco);
@@ -2116,7 +2124,7 @@ body:has(.mobile-menu[open]) {
 }
 .sport-plan-list {
   margin: 22px 0 6px;
-  border-bottom: 1px solid var(--transparencia-preto-15);
+  border-bottom: 1px solid var(--transparencia-verde-escuro-15);
 }
 .sport-plan {
   display: grid;
@@ -2124,7 +2132,7 @@ body:has(.mobile-menu[open]) {
   align-items: center;
   gap: 16px 32px;
   padding: 18px 0;
-  border-top: 1px solid var(--transparencia-preto-15);
+  border-top: 1px solid var(--transparencia-verde-escuro-15);
 }
 .sport-plan h4 {
   font: 700 clamp(22px, 2.5vw, 30px)/1.2 var(--font-titulo);
@@ -2134,7 +2142,7 @@ body:has(.mobile-menu[open]) {
 }
 .sport-plan p {
   white-space: nowrap;
-  color: var(--color-preto);
+  color: var(--color-verde-escuro);
   font-variant-numeric: tabular-nums;
 }
 .sport-plan p span {
@@ -2152,7 +2160,7 @@ body:has(.mobile-menu[open]) {
 }
 .sport-plan .botao:hover,
 .sport-plan-links .botao:hover {
-  background: var(--color-preto);
+  background: var(--color-verde-escuro);
   color: var(--color-branco);
 }
 @media (max-width: 600px) {
@@ -2179,7 +2187,7 @@ body:has(.mobile-menu[open]) {
   gap: 8px 32px;
 }
 .pricing-index li {
-  border-top: 1px solid var(--transparencia-preto-15);
+  border-top: 1px solid var(--transparencia-verde-escuro-15);
 }
 .pricing-index a {
   display: flex;

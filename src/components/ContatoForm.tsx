@@ -43,7 +43,7 @@ export default function ContatoForm() {
         Mensagem
         <textarea name="mensagem" rows={5} required maxLength={3000} />
       </label>
-      <button className="botao bg-verde text-preto" type="submit">
+      <button className="botao bg-verde-limao text-verde-escuro" type="submit">
         Preparar e-mail <span aria-hidden="true">↗</span>
       </button>
       <p className="form-note">

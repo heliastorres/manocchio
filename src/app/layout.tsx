@@ -28,7 +28,7 @@ export const viewport: Viewport = { themeColor: '#09160f' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className="bg-preto font-texto text-preto antialiased">
+      <body className="bg-verde-escuro font-texto text-verde-escuro antialiased">
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
