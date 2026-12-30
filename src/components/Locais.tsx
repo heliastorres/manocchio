@@ -11,7 +11,7 @@ const { locais } = conteudo;
 export default function Locais() {
   return (
     <>
-      <Secao id={locais.id} fundo="branco">
+      <Secao id={locais.id} fundo="verde-claro">
         <h2 id="locais-titulo" data-revelar className="titulo-secao">
           {locais.titulo}
         </h2>
@@ -43,7 +43,7 @@ export default function Locais() {
                   )}
                 </div>
                 <h3 className="locais-nome flex items-center gap-4 font-titulo text-linha font-bold uppercase leading-none transition-opacity duration-200">
-                  <span className="marcador text-verde-claro"></span>
+                  <span className="marcador text-verde-limao"></span>
                   {local.nome}
                 </h3>
                 <p className="texto-corrido mt-2 pl-[calc(0.7em+1rem)]">{local.complemento}</p>
@@ -51,7 +51,7 @@ export default function Locais() {
                   href={comCaminhoBase(linkInterno(local.href))}
                   target={linkInterno(local.href).startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="mt-1 ml-[calc(0.7em+1rem)] inline-flex min-h-11 items-center gap-2 text-lg font-bold text-verde-claro hover:text-verde-escuro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-verde-claro"
+                  className="mt-1 ml-[calc(0.7em+1rem)] inline-flex min-h-11 items-center gap-2 text-lg font-bold text-verde-limao hover:text-branco"
                 >
                   <IconeAnimado nome="pino" size={22} />
                   <span className="underline underline-offset-4">
@@ -66,7 +66,7 @@ export default function Locais() {
           <div className="hidden md:col-span-5 md:block" data-revelar>
             <div className="sticky top-28">
               <div
-                className="folha relative aspect-[4/5] w-full overflow-hidden bg-verde-escuro"
+                className="folha relative aspect-[4/5] w-full overflow-hidden bg-branco"
                 aria-hidden="true"
               >
                 {locais.itens.map((local, i) => (
