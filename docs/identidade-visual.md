@@ -154,7 +154,6 @@ As telas de `03 · Páginas` e os componentes de `02 · Componentes` mostram o s
 ## Pendências conhecidas
 
 - Algumas classes de `globals.css` não são usadas por nenhum componente (por exemplo, `hero-cinematic`, `hero-shade`, `hero-photo-frame`, `photo-caption`). Podem ser removidas numa limpeza futura.
-- Em `02 · Componentes`, `Planos` e `Treinos` ainda estão no desenho do commit `b81042a`: Planos sobre `cinza-100` com o Prime destacado em verde-limão, e o card Triathlon destacado em `verde-claro`. O site e a tela Home de `03 · Páginas` já usam os cards-link iguais sobre `verde-escuro`. Atualize os dois componentes com `write_jsx_component` e depois o `commit` do link (`set_component_link`).
 
 ## Componentes no Paper
 
