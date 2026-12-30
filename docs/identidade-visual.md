@@ -145,7 +145,7 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 
 ## Estados de hover e foco
 
-As telas do Paper mostram o site em repouso; os estados de hover e foco ficam descritos aqui.
+As telas de `03 · Páginas` e os componentes de `02 · Componentes` mostram o site em repouso; os estados de hover e foco ficam descritos aqui. `05 · Estados interativos` tem capturas de alguns deles, só como referência visual.
 
 - **Cards-link (Modalidades e Planos da home):** os cards ficam sobre `verde-escuro`, todos iguais em repouso (nenhum vem destacado). Cada card inteiro é um link. No hover (só em aparelhos com mouse, `@media (hover: hover)`) e no foco pelo teclado, uma camada `verde-claro` aparece por trás do conteúdo, animando só a opacidade (0,18 s; sem animação com movimento reduzido). Texto, ícone e bordas não mudam. O código fica em `src/components/Cartoes.module.css`, compartilhado por `Treinos.tsx` e `Planos.tsx`.
 - **Planos da home:** a seção é `verde-escuro`, entre Manifesto e Anamnese, que também são; por isso ela tem uma linha fina `branco-15` no topo e no pé. Os cards Básico e Prime têm sempre a mesma altura e levam a `#treinos`.
@@ -157,7 +157,7 @@ As telas do Paper mostram o site em repouso; os estados de hover e foco ficam de
 
 ## Componentes no Paper
 
-Página `02 · Componentes`. Cada componente está ligado ao arquivo de mesmo nome em `src/components/`, e o link guarda o commit da última sincronização.
+A página `02 · Componentes` agrupa 11 componentes por responsabilidade. Cada componente está ligado ao arquivo de mesmo nome em `src/components/`, e o link guarda o commit da última sincronização.
 
 | Componente          | Propriedades no Paper                                   | No código                                                    |
 | ------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
@@ -167,13 +167,19 @@ Página `02 · Componentes`. Cada componente está ligado ao arquivo de mesmo no
 | `Cabecalho`         | `variante` (`desktop`, `celular`), `ativo` (item do menu marcado) | `Cabecalho.tsx` (a variante vem da largura e o item ativo, da rota) |
 | `Rodape`            | `variante` (`desktop`, `celular`)                       | `Rodape.tsx`                                                 |
 
-Os submenus abertos e o menu móvel aberto não estão desenhados. Os estados de hover e foco não são desenhados no Paper; ficam em "Estados de hover e foco".
+Os seis componentes abaixo têm a propriedade `variante` no Paper (`desktop` ou `celular`). No site, a largura da janela determina a apresentação.
+
+- **Formulários** reúne `ContatoForm`, usado em `src/components/PaginaInterna.tsx`.
+- **Conteúdo** reúne `Treinos`, `Comunicacao` e `Parceiros`, usados em `src/app/page.tsx`.
+- **Comercial** reúne `Planos` e `Anamnese`, usados em `src/app/page.tsx`.
+
+Os componentes mostram o estado em repouso. O menu móvel aberto, os submenus, o foco pelo teclado e o cursor em cima aparecem só como capturas estáticas em `05 · Estados interativos`; a regra de cada estado fica em "Estados de hover e foco".
 
 ## Páginas no Paper
 
-Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. As telas foram comparadas com o site pixel a pixel e só diferem no contorno das letras (cada programa suaviza as bordas de um jeito). O desfoque fixo no pé da janela (`.scroll-blur`) não entra no Paper, porque é um efeito de rolagem e não do desenho da página.
+A página `03 · Páginas` organiza 62 telas em sete faixas de categorias, em pares de 1440 e 390 px. São a home, as 19 páginas de `src/data/paginas.json`, os 10 artigos de `src/data/artigos.json` e a tela 404. A captura usa movimento reduzido para mostrar o estado final das animações. O desfoque fixo no pé da janela (`.scroll-blur`) é um efeito de rolagem e fica fora da montagem.
 
-As telas são geradas pelos scripts de `scripts/paper/` (`npm run paper -- capturar`, `montar` e `comparar`; ver o README). Detalhes de como elas são montadas, para quem for editar ou recapturar:
+Os scripts versionados em `scripts/paper/` capturam, montam e comparam apenas os seis artboards definidos por `TELAS` e `LARGURAS` em `configuracao.mjs`. São a home, `/corrida` e o 404 nas duas larguras. Para recapturar os demais, use o MCP do Paper e confira o resultado com o site em cada largura. Consulte os comandos no [README](../README.md#paper-identidade-visual-e-telas).
 
 - **Quebras de linha fixas:** cada texto tem as quebras exatas que o navegador fez, porque a largura das letras no Paper difere um pouco da do site. Ao mudar um texto no Paper, ajuste as quebras à mão.
 - **Parágrafos por linha:** o Paper arredonda a altura da linha para pixel inteiro (31,5 px vira 32 px). Por isso, os parágrafos com altura de linha fracionada são um grupo `Parágrafo · …` com uma camada por linha.
@@ -181,6 +187,12 @@ As telas são geradas pelos scripts de `scripts/paper/` (`npm run paper -- captu
 - **Pseudo-elementos:** filetes dos rótulos (`::before`) e números dos passos da inscrição (`counter()`) são camadas normais.
 
 Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
+
+## Navegação, estados e melhorias
+
+- `04 · Mapa do site` (`Pa5`) mostra as 30 URLs, o retorno do 404 para a home, as seções acessadas por âncoras e as saídas para canais externos.
+- `05 · Estados interativos` (`Pa6`) reúne 21 capturas estáticas, 10 de celular e 11 de desktop. Inclui menu aberto, submenus, foco pelo teclado, passagem do cursor, filtros e busca de artigos, galeria ampliada e rascunho de contato.
+- `06 · Oportunidades de melhoria` (`Pa7`) reúne hipóteses por prioridade e tela de origem. Valide cada proposta antes de incorporá-la ao desenho de `03 · Páginas`. Para comparar as cores, consulte também os quatro quadros anteriores da home e de `/corrida` preservados nessa página. As cores desses quadros diferem das capturas de `03 · Páginas`.
 
 ## Exceções atuais (iguais no site e no Paper)
 
