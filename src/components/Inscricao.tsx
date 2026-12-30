@@ -8,7 +8,7 @@ const { inscricao } = conteudo;
 export default function Inscricao() {
   return (
     <>
-      <Secao id={inscricao.id} fundo="verde-escuro">
+      <Secao id={inscricao.id} fundo="verde-claro">
         <h2 id="inscricao-titulo" data-revelar className="titulo-secao">
           {inscricao.titulo}
         </h2>

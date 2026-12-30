@@ -7,7 +7,7 @@ const { resultados } = conteudo;
 
 export default function Resultados() {
   return (
-    <Secao id={resultados.id} fundo="verde-escuro">
+    <Secao id={resultados.id} fundo="verde-claro">
       <article className="athlete-story">
         <Foto
           imagem={resultados.imagem}

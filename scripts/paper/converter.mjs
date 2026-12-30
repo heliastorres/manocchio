@@ -11,9 +11,9 @@ export function carregarTelas() {
 }
 
 const PALETA = {
-  verde: [185, 237, 87],
-  'verde-escuro': [23, 69, 45],
-  preto: [9, 22, 15],
+  'verde-limao': [185, 237, 87],
+  'verde-claro': [23, 69, 45],
+  'verde-escuro': [9, 22, 15],
   branco: [251, 252, 247],
   'cinza-100': [240, 241, 233],
   'cinza-300': [195, 207, 197],
@@ -47,9 +47,9 @@ export function cor(s) {
   }
   const pct = Math.round(a * 100);
   if (pct >= 100) return `var(--color-${nome})`;
-  if (nome === 'preto' && pct === 94) return 'var(--transparencia-preto-94)';
+  if (nome === 'verde-escuro' && pct === 94) return 'var(--transparencia-verde-escuro-94)';
   if (nome === 'branco' && pct === 15) return 'var(--transparencia-branco-15)';
-  if (nome === 'preto' && pct === 15) return 'var(--transparencia-preto-15)';
+  if (nome === 'verde-escuro' && pct === 15) return 'var(--transparencia-verde-escuro-15)';
   return `color-mix(in srgb, var(--color-${nome}) ${pct}%, transparent)`;
 }
 const RE_COR = /(rgba?\([^)]*\)|color\(srgb [^)]*\))/g;
@@ -232,9 +232,9 @@ function imgJsx(n, modo, opcoes) {
 }
 
 const VARIANTES = {
-  'var(--color-verde)': 'primario',
+  'var(--color-verde-limao)': 'primario',
   'var(--transparencia-branco-15)': 'secundario',
-  'var(--color-preto)': 'escuro',
+  'var(--color-verde-escuro)': 'escuro',
   'var(--color-branco)': 'claro',
 };
 

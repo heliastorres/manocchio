@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 const fundos = {
-  branco: 'bg-branco text-preto',
-  cinza: 'bg-cinza-100 text-preto',
-  preto: 'bg-preto text-branco',
-  verde: 'bg-verde text-preto',
+  branco: 'bg-branco text-verde-escuro',
+  cinza: 'bg-cinza-100 text-verde-escuro',
   'verde-escuro': 'bg-verde-escuro text-branco',
+  'verde-limao': 'bg-verde-limao text-verde-escuro',
+  'verde-claro': 'bg-verde-claro text-branco',
 };
 export default function Secao({
   id,

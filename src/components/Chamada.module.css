@@ -1,7 +1,7 @@
 .abertura {
-  --fundo: var(--color-preto);
-  --floresta: var(--color-verde-escuro);
-  --lima: var(--color-verde);
+  --fundo: var(--color-verde-escuro);
+  --floresta: var(--color-verde-claro);
+  --lima: var(--color-verde-limao);
   --texto: var(--color-branco);
   --texto-suave: var(--color-cinza-300);
   --divisor: var(--transparencia-branco-15);
@@ -10,7 +10,7 @@
   color: var(--texto);
   background-color: var(--fundo);
   background-image:
-    radial-gradient(ellipse at 83% 28%, var(--color-verde-escuro) 0%, transparent 58%),
+    radial-gradient(ellipse at 83% 28%, var(--color-verde-claro) 0%, transparent 58%),
     repeating-linear-gradient(
       90deg,
       color-mix(in srgb, var(--color-branco) 2%, transparent) 0 1px,
@@ -60,7 +60,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--lima);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-verde) 13%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-verde-limao) 13%, transparent);
 }
 
 .intro .headline {
@@ -165,7 +165,7 @@
 .foto::after {
   position: absolute;
   inset: 52% 0 0;
-  background: linear-gradient(transparent, var(--transparencia-preto-94));
+  background: linear-gradient(transparent, var(--transparencia-verde-escuro-94));
   content: '';
   pointer-events: none;
 }
