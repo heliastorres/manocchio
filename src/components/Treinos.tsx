@@ -2,6 +2,7 @@ import { conteudo } from '../data/conteudo';
 import { comCaminhoBase } from '../data/caminho-base';
 import { linkInterno } from '../data/link-interno';
 import IconeAnimado from './IconeAnimado';
+import cartoes from './Cartoes.module.css';
 import styles from './Treinos.module.css';
 
 const { treinos } = conteudo;
@@ -48,11 +49,11 @@ export default function Treinos() {
             ))}
           </div>
         </header>
-        <ul className={styles.cards}>
+        <ul className={`${cartoes.grade} ${styles.cards}`}>
           {treinos.modalidades.map(({ rotulo, href, foco, descricao }) => (
             <li key={rotulo}>
               <a
-                className={styles.card}
+                className={cartoes.cartao}
                 href={comCaminhoBase(linkInterno(href))}
                 aria-labelledby={`planos-de-${rotulo}`}
                 aria-describedby={`resumo-${rotulo}`}
@@ -69,11 +70,11 @@ export default function Treinos() {
                   {simbolos[rotulo as keyof typeof simbolos]}
                 </svg>
                 <h3>{rotulo}</h3>
-                <p className={styles.focus}>{foco}</p>
-                <p className={styles.description} id={`resumo-${rotulo}`}>
+                <p className={cartoes.rotulo}>{foco}</p>
+                <p className={cartoes.descricao} id={`resumo-${rotulo}`}>
                   {descricao}
                 </p>
-                <span className={styles.action} id={`planos-de-${rotulo}`}>
+                <span className={cartoes.acao} id={`planos-de-${rotulo}`}>
                   Conhecer planos<span className="sr-only"> de {rotulo}</span>{' '}
                   <IconeAnimado nome="seta" size={17} />
                 </span>

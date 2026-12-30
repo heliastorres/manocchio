@@ -72,6 +72,7 @@ Contraste pela fórmula da WCAG (texto normal precisa de 4,5:1).
 | verde-escuro        | verde-limao        | 13,5:1    | aprovado     |
 | branco       | verde-claro | 10,6:1    | aprovado     |
 | verde-limao        | verde-claro | 8,0:1     | aprovado     |
+| cinza-300    | verde-claro | 6,8:1     | aprovado     |
 | verde-escuro        | branco       | 18,0:1    | aprovado     |
 | verde-claro | branco       | 10,6:1    | aprovado     |
 | cinza-600    | branco       | 5,6:1     | aprovado     |
@@ -139,8 +140,16 @@ A **folha** é o único enfeite: só os cantos superior esquerdo e inferior dire
 - Texto sobre o verde-limão é sempre verde-escuro.
 - Títulos com no máximo duas linhas. Texto corrido em 18 px.
 - Botões (`src/components/Botao.tsx`): cantos em folha, estilo `Botão` e ícone de seta diagonal no fim. Variantes: `primario` (verde-limão, texto verde-escuro), `secundario` (branco-15 sobre escuro, texto branco), `escuro` (verde-escuro, texto branco) e `claro` (branco, texto verde-escuro).
-- Foco visível: contorno branco de 3 px com filete verde-escuro de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links de Locais (contorno verde-claro), links do rodapé (branco de 2 px), campos de formulário (verde-claro de 2 px), submenu do cabeçalho (verde-limão, sobre escuro) e cards de Treinos (contorno por dentro). Nunca use verde-limão como contorno de foco sobre fundo claro.
+- Foco visível: contorno branco de 3 px com filete verde-escuro de 2 px, para aparecer em fundo claro e escuro. A regra vale para todo `a`, `button` e `.anel-foco` e fica no `@layer base` de `globals.css`, para que componentes e as classes `focus-visible:outline-*` do Tailwind possam ajustá-la. Ajustes atuais: links do rodapé (branco de 2 px), campos de formulário (verde-claro de 2 px), submenu do cabeçalho (verde-limão, sobre escuro) e cards de Modalidades e Planos (contorno por dentro). Nunca use verde-limão como contorno de foco sobre fundo claro.
 - Movimento (GSAP e Lenis) não está no Paper: ver `AGENTS.md` e `docs/REBRANDING.md`.
+
+## Estados de hover e foco
+
+As telas do Paper mostram o site em repouso; os estados de hover e foco ficam descritos aqui.
+
+- **Cards-link (Modalidades e Planos da home):** os cards ficam sobre `verde-escuro`, todos iguais em repouso (nenhum vem destacado). Cada card inteiro é um link. No hover (só em aparelhos com mouse, `@media (hover: hover)`) e no foco pelo teclado, uma camada `verde-claro` aparece por trás do conteúdo, animando só a opacidade (0,18 s; sem animação com movimento reduzido). Texto, ícone e bordas não mudam. O código fica em `src/components/Cartoes.module.css`, compartilhado por `Treinos.tsx` e `Planos.tsx`.
+- **Planos da home:** a seção é `verde-escuro`, entre Manifesto e Anamnese, que também são; por isso ela tem uma linha fina `branco-15` no topo e no pé. Os cards Básico e Prime têm sempre a mesma altura e levam a `#treinos`.
+- **Links de texto sobre `verde-claro`:** em Locais, o link é `verde-limão` e fica branco no hover. Em "Planos e valores" das páginas de modalidade, o link é branco e fica `verde-limão` no hover; o botão "Contratar" fica `verde-escuro` com texto branco.
 
 ## Pendências conhecidas
 
@@ -158,7 +167,7 @@ Página `02 · Componentes`. Cada componente está ligado ao arquivo de mesmo no
 | `Cabecalho`         | `variante` (`desktop`, `celular`), `ativo` (item do menu marcado) | `Cabecalho.tsx` (a variante vem da largura e o item ativo, da rota) |
 | `Rodape`            | `variante` (`desktop`, `celular`)                       | `Rodape.tsx`                                                 |
 
-Os submenus abertos, o menu móvel aberto e os estados de hover e foco ainda não estão desenhados.
+Os submenus abertos e o menu móvel aberto não estão desenhados. Os estados de hover e foco não são desenhados no Paper; ficam em "Estados de hover e foco".
 
 ## Páginas no Paper
 

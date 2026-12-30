@@ -1,0 +1,105 @@
+/*
+  Grade de cards-link sobre fundo verde-escuro, usada em Treinos (modalidades) e Planos.
+  Cada card inteiro é um link. No hover (só em aparelhos com mouse) e no foco pelo teclado,
+  uma camada verde-claro aparece por trás do conteúdo, animando só a opacidade.
+  No Paper, o estado de hover aparece nas camadas "… · estado hover".
+*/
+.grade {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--transparencia-branco-15);
+  /* As linhas entre os cards são o fundo da grade aparecendo no espaço de 1px. */
+  background: var(--transparencia-branco-15);
+}
+.grade > li {
+  background: var(--color-verde-escuro);
+}
+.cartao {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2vw, 36px);
+}
+.cartao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-verde-claro);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+@media (hover: hover) {
+  .cartao:hover::before {
+    opacity: 1;
+  }
+}
+.cartao:focus-visible::before {
+  opacity: 1;
+}
+.cartao:focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartao::before {
+    transition: none;
+  }
+}
+.cartao > svg {
+  color: var(--color-verde-limao);
+  width: 48px;
+  height: 48px;
+  margin-bottom: 2rem;
+}
+.cartao h3 {
+  font: 700 clamp(1.75rem, 2.5vw, 2.5rem)/1 var(--font-titulo);
+  text-transform: uppercase;
+}
+.rotulo,
+.acao {
+  font: 700 0.73rem/1.45 var(--font-texto);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.rotulo {
+  margin-top: 0.8rem;
+  color: var(--color-verde-limao);
+  font-size: 0.67rem;
+}
+.descricao {
+  margin-block: 1rem 1.8rem;
+  color: var(--color-cinza-300);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+.acao {
+  margin-top: auto;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--transparencia-branco-15);
+}
+/* O número de colunas fica no módulo de cada seção (Treinos e Planos). */
+@media (max-width: 620px) {
+  .cartao {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 0.5rem;
+  }
+  .cartao > svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    width: 39px;
+    height: 39px;
+  }
+  .descricao,
+  .acao {
+    grid-column: 1 / -1;
+  }
+}
