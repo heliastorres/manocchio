@@ -1,0 +1,16 @@
+/* Os cards em si ficam em Cartoes.module.css (compartilhado com Treinos). */
+.cards {
+  grid-template-columns: repeat(2, 1fr);
+  /* Os dois cards têm sempre a mesma altura, também empilhados no celular (como no Paper). */
+  grid-auto-rows: 1fr;
+}
+@media (min-width: 621px) {
+  .cards > li > a {
+    min-height: 23.75rem; /* 380px: a caixa tem 382px com a borda, como no Paper */
+  }
+}
+@media (max-width: 620px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

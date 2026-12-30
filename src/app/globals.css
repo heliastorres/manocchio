@@ -925,13 +925,6 @@ html.lenis {
   padding-top: 22px;
   padding-bottom: 22px;
 }
-#planos .folha-suave {
-  border-radius: 32px 0 32px 0;
-}
-#planos .bg-verde-limao .botao:hover {
-  background-color: var(--color-branco);
-  color: var(--color-verde-escuro);
-}
 #anamnese {
   background: var(--color-verde-escuro);
 }
@@ -968,7 +961,7 @@ html.lenis {
   margin-bottom: 24px;
 }
 #locais-lista .locais-linha {
-  border-bottom: 1px solid var(--transparencia-verde-escuro-15);
+  border-bottom: 1px solid var(--transparencia-branco-15);
 }
 @media (max-width: 1199px) {
   .hero-cinematic {
@@ -2106,7 +2099,11 @@ body:has(.mobile-menu[open]) {
   color: var(--color-verde-limao);
 }
 .sport-pricing {
-  background: var(--color-branco);
+  background: var(--color-verde-claro);
+  color: var(--color-branco);
+}
+.sport-pricing .text-link:hover {
+  color: var(--color-verde-limao);
 }
 .sport-plan-group {
   margin-top: 36px;
@@ -2119,12 +2116,12 @@ body:has(.mobile-menu[open]) {
 }
 .sport-plan-group > p {
   margin-top: 12px;
-  color: var(--color-cinza-600);
+  color: var(--color-cinza-300);
   line-height: 1.6;
 }
 .sport-plan-list {
   margin: 22px 0 6px;
-  border-bottom: 1px solid var(--transparencia-verde-escuro-15);
+  border-bottom: 1px solid var(--transparencia-branco-15);
 }
 .sport-plan {
   display: grid;
@@ -2132,7 +2129,7 @@ body:has(.mobile-menu[open]) {
   align-items: center;
   gap: 16px 32px;
   padding: 18px 0;
-  border-top: 1px solid var(--transparencia-verde-escuro-15);
+  border-top: 1px solid var(--transparencia-branco-15);
 }
 .sport-plan h4 {
   font: 700 clamp(22px, 2.5vw, 30px)/1.2 var(--font-titulo);
@@ -2142,12 +2139,12 @@ body:has(.mobile-menu[open]) {
 }
 .sport-plan p {
   white-space: nowrap;
-  color: var(--color-verde-escuro);
+  color: var(--color-branco);
   font-variant-numeric: tabular-nums;
 }
 .sport-plan p span {
   font-size: 14px;
-  color: var(--color-cinza-600);
+  color: var(--color-cinza-300);
 }
 .sport-plan-join {
   display: block;

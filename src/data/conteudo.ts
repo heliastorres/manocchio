@@ -37,10 +37,11 @@ export interface Imagem {
 export interface Plano {
   nome: string;
   descricao: string;
-  /** Plano em destaque (o recomendado). */
-  destaque: boolean;
-  /** Etiqueta opcional, ex.: "Recomendado". */
-  selo?: string;
+  /** Etiqueta curta abaixo do nome, ex.: "Recomendado". */
+  rotulo: string;
+  /** Ícone do card, desenhado em Planos.tsx. */
+  icone: 'montanhas' | 'triangulo';
+  /** O card inteiro é um link para este destino. */
   botao: Link;
 }
 
@@ -213,7 +214,8 @@ export const conteudo = {
       {
         nome: 'Básico',
         descricao: 'Atende a necessidade essencial do atleta.',
-        destaque: false,
+        rotulo: 'Essencial',
+        icone: 'montanhas',
         // Os valores aparecem na página de inscrição de cada modalidade, por isso o botão
         // leva à escolha da modalidade (e não promete preços aqui).
         botao: { rotulo: 'Escolher modalidade', href: '#treinos' },
@@ -222,8 +224,8 @@ export const conteudo = {
         nome: 'Prime',
         descricao:
           'Atenção diferenciada, indicada para quem está começando na modalidade ou tem um objetivo definido.',
-        destaque: true,
-        selo: 'Recomendado',
+        rotulo: 'Recomendado',
+        icone: 'triangulo',
         botao: { rotulo: 'Escolher modalidade', href: '#treinos' },
       },
     ] satisfies Plano[],
