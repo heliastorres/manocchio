@@ -117,3 +117,21 @@ node scripts/browser-check.mjs
 Usa Chrome local por Playwright. Os testes verificam navegação móvel, Escape/foco, âncoras, imagens, ausência de rolagem horizontal, modo sem JavaScript e movimento reduzido. Grava capturas em `test-results/`.
 
 Para uma gravação de desempenho pelo protocolo do Chrome DevTools, execute `node scripts/devtools-check.mjs` com o servidor ativo. A gravação fica em `test-results/devtools-trace.json`.
+
+## Paper (identidade visual e telas)
+
+O arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) tem os tokens, os componentes e as telas do site (home, `/corrida` e 404, em 1440 e 390 px). Os comandos abaixo precisam do [Paper Desktop](https://paper.design) aberto na máquina, com login numa conta que tenha acesso ao arquivo. A captura e a comparação precisam também do site rodando.
+
+```sh
+npm run paper -- info              # lista as telas do Paper
+npm run paper -- tokens            # tokens do Paper no formato do @theme, para comparar com globals.css
+npm run paper -- ver home 390      # salva a tela do Paper em .paper-captura/paper-home-390.png
+
+# Recapturar o site e atualizar o Paper (com npm run build && npm start em outro terminal):
+npm run paper -- capturar          # lê as 6 telas do site
+npm run paper -- montar-todas      # remonta as telas no Paper (ou: montar home 1440)
+npm run paper -- rodape            # atualiza o componente Rodape
+npm run paper -- comparar-todas    # compara o Paper com o site (ou: comparar corrida 390)
+```
+
+As telas são `home`, `corrida` e `404`, e as larguras são `1440` e `390`. Para usar outro endereço do site, passe `--base http://localhost:3200`. Os arquivos gerados ficam em `.paper-captura/`, que o Git ignora. A comparação gera uma imagem com o site, o Paper e as diferenças marcadas em vermelho. O contorno das letras sempre aparece em vermelho; o que importa são blocos e deslocamentos. Os scripts ficam em `scripts/paper/`, e os IDs do arquivo e dos componentes ficam em `scripts/paper/configuracao.mjs`.

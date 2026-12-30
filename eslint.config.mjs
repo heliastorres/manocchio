@@ -73,6 +73,7 @@ const eslintConfig = defineConfig([
     'test-results/**',
     'playwright-report/**',
     'coverage/**',
+    '.paper-captura/**',
   ]),
 ]);
 

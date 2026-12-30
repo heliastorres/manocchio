@@ -162,7 +162,7 @@ Os submenus abertos, o menu móvel aberto e os estados de hover e foco ainda nã
 
 Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. As telas foram comparadas com o site pixel a pixel e só diferem no contorno das letras (cada programa suaviza as bordas de um jeito). O desfoque fixo no pé da janela (`.scroll-blur`) não entra no Paper, porque é um efeito de rolagem e não do desenho da página.
 
-Detalhes de como as telas foram montadas, para quem for editar ou recapturar:
+As telas são geradas pelos scripts de `scripts/paper/` (`npm run paper -- capturar`, `montar` e `comparar`; ver o README). Detalhes de como elas são montadas, para quem for editar ou recapturar:
 
 - **Quebras de linha fixas:** cada texto tem as quebras exatas que o navegador fez, porque a largura das letras no Paper difere um pouco da do site. Ao mudar um texto no Paper, ajuste as quebras à mão.
 - **Parágrafos por linha:** o Paper arredonda a altura da linha para pixel inteiro (31,5 px vira 32 px). Por isso, os parágrafos com altura de linha fracionada são um grupo `Parágrafo · …` com uma camada por linha.

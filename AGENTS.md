@@ -39,6 +39,7 @@ Rode `npm install` na raiz antes de tudo (e `npm install <pacote>` para adiciona
 - `npm run verificar:conteudo`: valida os dados de conteúdo.
 - `node scripts/verificar-paginas.mjs`: confere todas as rotas, links internos e o 404 (precisa de servidor ativo; use `TEST_BASE_URL` para outra porta).
 - `node scripts/browser-check.mjs` e `node scripts/devtools-check.mjs`: verificações no Chrome via Playwright/CDP (precisam de servidor ativo).
+- `npm run paper -- <comando>`: espelho do site no Paper (`info`, `tokens`, `ver`, `capturar`, `montar`, `montar-todas`, `rodape`, `comparar`, `comparar-todas`). Precisa do Paper Desktop aberto; `capturar` e `comparar` também precisam do servidor ativo. Detalhes no README e em "Identidade visual e Paper".
 
 Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `test`, `test:site` e `build`. Para mudanças visuais ou de movimento, confira também no navegador (celular e desktop).
 
@@ -49,7 +50,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - `src/app/api/`: rotas de API (`route.ts`); `src/servidor/`: código só de servidor, como o acesso ao banco (`banco-de-dados.ts`).
 - `src/data/`: fonte de verdade do conteúdo (`conteudo.ts`, `paginas.json`, `artigos.json`, `parceiros-oficiais.json`, `navegacao.ts`). Para mudar textos, links ou menus, edite aqui, não os componentes.
 - `src/assets/fotos/` e `public/`: imagens. Fontes e créditos das imagens ficam em `docs/fontes-imagens.json`.
-- `scripts/`: verificações, testes e o `postgres-local.sh`.
+- `scripts/`: verificações, testes e o `postgres-local.sh`. `scripts/paper/` captura o site e monta as telas no Paper (`npm run paper`).
 - `tests/`: testes do Vitest (`*.test.ts`) e do Playwright (`*.spec.ts`).
 - `docs/`: decisões, validações e histórico. `docs/origem/` e `plans/` são histórico do protótipo anterior em Astro; instruções de Astro não se aplicam.
 - `.github/workflows/`: `testes.yml` (`npm test`, `test:site` e `test:e2e`, com um PostgreSQL 19.0 descartável como serviço) e `lint.yml` (ESLint e Prettier).
@@ -100,7 +101,8 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - `docs/identidade-visual.md` é a **cópia em texto do Paper**, versionada no Git. Ela existe para que toda mudança de identidade apareça num PR, e serve de reserva quando o Paper não está disponível. Toda mudança no Paper atualiza esse documento na mesma PR.
 - Acesso: o Paper Desktop precisa estar aberto na máquina do usuário, e o agente usa o MCP do Paper. Antes da primeira chamada da sessão, carregue `get_guide({ topic: "paper-mcp-instructions" })`. O CI e as sessões na nuvem não acessam o Paper.
 - A conta está no plano Pro do Paper, que tem um limite alto de chamadas do MCP por semana. Mesmo assim, prefira poucas chamadas grandes: `get_tokens` com `format: "tailwind"` devolve todos os tokens de uma vez. Se o limite acabar, siga o `docs/identidade-visual.md` e avise o usuário.
-- As telas de `03 · Páginas` têm as quebras de linha fixas e os parágrafos com altura de linha fracionada divididos em uma camada por linha (o motivo está em `docs/identidade-visual.md`). Ao mudar o site, recapture a tela inteira em vez de editar camada por camada.
+- As telas de `03 · Páginas` têm as quebras de linha fixas e os parágrafos com altura de linha fracionada divididos em uma camada por linha (o motivo está em `docs/identidade-visual.md`). Ao mudar o site, recapture a tela inteira em vez de editar camada por camada: com `npm run build && npm start` ativo, rode `npm run paper -- capturar`, depois `montar <tela> <largura>` (ou `montar-todas`; `rodape` se o rodapé mudou) e `comparar` para conferir. Se o cabeçalho, o botão, a marca ou o WhatsApp mudarem, atualize o componente no Paper à mão (`get_jsx_component` e `write_jsx_component`), porque eles não são gerados pela captura.
+- Agentes sem as ferramentas do MCP do Paper (outros editores, sessões sem o plugin) consultam o Paper pelos mesmos comandos: `npm run paper -- info`, `tokens` e `ver <tela> <largura>`. Os scripts falam com o Paper Desktop pelo `~/.paper/bin/paper mcp`.
 - Consulte o Paper sempre que tiver dúvida sobre cor ou identidade visual.
 
 ### Passo obrigatório antes de mudar cor ou criar tela
@@ -140,7 +142,7 @@ O Paper guarda valores literais em alguns lugares em que não aceita tokens: as 
 
 - Leia os documentos relevantes em `docs/` antes de começar.
 - Mudanças pequenas e focadas. Reaproveite componentes e dados existentes antes de criar novos.
-- Não versione `node_modules/`, `.next/`, `.vercel/`, `out/`, `test-results/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
+- Não versione `node_modules/`, `.next/`, `.vercel/`, `out/`, `test-results/`, `.paper-captura/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
 - Arquivos com " 2" ou " 3" no nome (ex.: `Cabecalho 2.tsx`) são cópias acidentais do macOS. Não edite nem importe; a versão correta é a sem número.
 - `next-env.d.ts` é gerado pelo Next.js; não edite à mão.
 - Ao terminar, relate o que foi verificado e o que não foi; não declare sucesso sem ter rodado os comandos.
