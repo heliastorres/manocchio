@@ -130,6 +130,14 @@ async function montar(paper, telas, chave, largura) {
     jsx: comImports(`<>${blocos.join('\n')}</>`),
   });
   if (anteriores.length) {
+    // A tela nova nasce na posição padrão do Paper: herda o lugar da antiga na sua faixa.
+    const { worldX, worldY } = anteriores[0];
+    if (worldX != null && worldY != null) {
+      await paper.chamar('update_styles', {
+        fileId: ARQUIVO_PAPER,
+        updates: [{ nodeIds: [ab.id], styles: { left: `${worldX}px`, top: `${worldY}px` } }],
+      });
+    }
     await paper.chamar('delete_nodes', {
       fileId: ARQUIVO_PAPER,
       nodeIds: anteriores.map((a) => a.id),
