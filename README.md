@@ -93,7 +93,7 @@ Para parar o banco, use `container stop manocchio-postgres`. Para voltar a rodar
 - `src/app/page.tsx`: ordem das seções.
 - `src/components/`: seções React, imagem otimizada pelo Next e navegação.
 - `src/app/globals.css`: identidade e movimentos.
-- Identidade visual: a referência é o arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9), com as páginas `01 · Fundamentos` (tokens), `02 · Componentes` e `03 · Páginas` (home, uma página interna e 404, em 1440 e 390 px). Para abrir, use o Paper Desktop. O `docs/identidade-visual.md` é a cópia em texto do Paper, versionada no Git: cores, tipografia, raios e regras de uso. O site usa só 7 cores e 3 transparências, sempre por variável (`var(--color-*)`, `var(--transparencia-*)` ou classes do Tailwind). Uma mudança de identidade começa no Paper e chega ao código e ao documento no mesmo PR.
+- A referência de identidade visual é o arquivo [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) no Paper Desktop. O `docs/identidade-visual.md` é a cópia em texto do Paper, versionada no Git: cores, tipografia, raios e regras de uso. O site usa só 7 cores e 3 transparências, sempre por variável (`var(--color-*)`, `var(--transparencia-*)` ou classes do Tailwind). Uma mudança de identidade começa no Paper e chega ao código e ao documento no mesmo PR.
 - `src/components/MotionEnhancements.tsx`: animações de rolagem (GSAP + ScrollTrigger), rolagem suave (Lenis) e troca de fotos dos locais.
 - `docs/`: decisões, validações, fontes das imagens e histórico. `docs/origem/` e `plans/` guardam o protótipo anterior em Astro, cujas instruções não valem para este projeto.
 
@@ -120,18 +120,26 @@ Para uma gravação de desempenho pelo protocolo do Chrome DevTools, execute `no
 
 ## Paper (identidade visual e telas)
 
-O arquivo Paper [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) tem os tokens, os componentes e as telas do site (home, `/corrida` e 404, em 1440 e 390 px). Os comandos abaixo precisam do [Paper Desktop](https://paper.design) aberto na máquina, com login numa conta que tenha acesso ao arquivo. A captura e a comparação precisam também do site rodando.
+O arquivo [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) reúne a identidade visual e a navegação do site.
+
+- `01 · Fundamentos` e `02 · Componentes` mostram os tokens e os 11 componentes vinculados ao código.
+- `03 · Páginas` reúne 62 telas por categoria. As 30 páginas do site, incluindo os 10 artigos, e a tela 404 têm versões de 1440 e 390 px lado a lado.
+- `04 · Mapa do site` mostra os caminhos entre páginas, seções e canais externos.
+- `05 · Estados interativos` reúne 21 capturas estáticas de ações como abrir o menu, filtrar artigos e preparar um e-mail.
+- `06 · Oportunidades de melhoria` registra hipóteses para avaliar.
+
+Os comandos abaixo precisam do [Paper Desktop](https://paper.design) aberto na máquina, com login numa conta que tenha acesso ao arquivo. A captura e a comparação precisam também do site rodando. O comando `info` lista todas as telas de `03 · Páginas`. **A captura, a montagem e a comparação cobrem seis telas** da home, de `/corrida` e do erro 404 nas duas larguras.
 
 ```sh
 npm run paper -- info              # lista as telas do Paper
 npm run paper -- tokens            # tokens do Paper no formato do @theme, para comparar com globals.css
 npm run paper -- ver home 390      # salva a tela do Paper em .paper-captura/paper-home-390.png
 
-# Recapturar o site e atualizar o Paper (com npm run build && npm start em outro terminal):
+# Recapturar as seis telas configuradas (com npm run build && npm start em outro terminal):
 npm run paper -- capturar          # lê as 6 telas do site
 npm run paper -- montar-todas      # remonta as telas no Paper (ou: montar home 1440)
 npm run paper -- rodape            # atualiza o componente Rodape
 npm run paper -- comparar-todas    # compara o Paper com o site (ou: comparar corrida 390)
 ```
 
-As telas são `home`, `corrida` e `404`, e as larguras são `1440` e `390`. Para usar outro endereço do site, passe `--base http://localhost:3200`. Os arquivos gerados ficam em `.paper-captura/`, que o Git ignora. A comparação gera uma imagem com o site, o Paper e as diferenças marcadas em vermelho. O contorno das letras sempre aparece em vermelho; o que importa são blocos e deslocamentos. Os scripts ficam em `scripts/paper/`, e os IDs do arquivo e dos componentes ficam em `scripts/paper/configuracao.mjs`.
+Use `home`, `corrida` ou `404` como nome da tela e `1440` ou `390` como largura. Para usar outro endereço do site, passe `--base http://localhost:3200`. Os arquivos gerados ficam em `.paper-captura/`, que o Git ignora. A comparação gera uma imagem com o site, o Paper e as diferenças marcadas em vermelho. O contorno das letras sempre aparece em vermelho; o que importa são blocos e deslocamentos. Os scripts ficam em `scripts/paper/`. O arquivo `scripts/paper/configuracao.mjs` define as telas, as larguras e os IDs usados pelos comandos.
