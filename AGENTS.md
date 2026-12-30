@@ -99,7 +99,8 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
   - `03 · Páginas`: os modelos de página em 1440 e 390 px. São a home, `/corrida` (modelo das páginas internas de modalidade) e o 404. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`).
 - `docs/identidade-visual.md` é a **cópia em texto do Paper**, versionada no Git. Ela existe para que toda mudança de identidade apareça num PR, e serve de reserva quando o Paper não está disponível. Toda mudança no Paper atualiza esse documento na mesma PR.
 - Acesso: o Paper Desktop precisa estar aberto na máquina do usuário, e o agente usa o MCP do Paper. Antes da primeira chamada da sessão, carregue `get_guide({ topic: "paper-mcp-instructions" })`. O CI e as sessões na nuvem não acessam o Paper.
-- O plano atual do Paper tem um **limite diário de chamadas do MCP**, e todas as ferramentas contam, inclusive leitura e captura de tela. Prefira poucas chamadas grandes: `get_tokens` com `format: "tailwind"` devolve todos os tokens de uma vez, e `get_screenshot` só deve ser usado quando você precisar ver a tela. Se o limite acabar, siga o `docs/identidade-visual.md` e avise o usuário.
+- A conta está no plano Pro do Paper, que tem um limite alto de chamadas do MCP por semana. Mesmo assim, prefira poucas chamadas grandes: `get_tokens` com `format: "tailwind"` devolve todos os tokens de uma vez. Se o limite acabar, siga o `docs/identidade-visual.md` e avise o usuário.
+- As telas de `03 · Páginas` têm as quebras de linha fixas e os parágrafos com altura de linha fracionada divididos em uma camada por linha (o motivo está em `docs/identidade-visual.md`). Ao mudar o site, recapture a tela inteira em vez de editar camada por camada.
 - Consulte o Paper sempre que tiver dúvida sobre cor ou identidade visual.
 
 ### Passo obrigatório antes de mudar cor ou criar tela

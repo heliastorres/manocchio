@@ -160,19 +160,28 @@ Os submenus abertos, o menu móvel aberto e os estados de hover e foco ainda nã
 
 ## Páginas no Paper
 
-Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. Diferenças pequenas que sobraram da captura: alguns títulos quebram a linha num ponto um pouco diferente (a fonte do Paper mede um pouco diferente da do navegador), e os filetes decorativos ao lado dos rótulos de seção (feitos com `::before` em linha) não foram desenhados. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
+Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. As telas foram comparadas com o site pixel a pixel e só diferem no contorno das letras (cada programa suaviza as bordas de um jeito). O desfoque fixo no pé da janela (`.scroll-blur`) não entra no Paper, porque é um efeito de rolagem e não do desenho da página.
 
-## Divergências encontradas ao montar o Paper
+Detalhes de como as telas foram montadas, para quem for editar ou recapturar:
 
-- O botão do 404 usa a classe `.botao` sem o componente `Botao`, então fica **sem a seta** (no Paper: `seta` desligada). Pela regra de uso, todo botão tem a seta.
-- Os botões da chamada da home ("Comece a treinar", "Conheça as modalidades") e o "Faça parte" do cabeçalho são **pílulas** em Roboto, não botões em folha com Roboto Condensed. No Paper eles ficaram como estão no site, e não como instâncias de `Botao`.
+- **Quebras de linha fixas:** cada texto tem as quebras exatas que o navegador fez, porque a largura das letras no Paper difere um pouco da do site. Ao mudar um texto no Paper, ajuste as quebras à mão.
+- **Parágrafos por linha:** o Paper arredonda a altura da linha para pixel inteiro (31,5 px vira 32 px). Por isso, os parágrafos com altura de linha fracionada são um grupo `Parágrafo · …` com uma camada por linha.
+- **Fotos em moldura:** o Paper não aplica `object-position`. Cada foto fica numa `Moldura · …` com a imagem posicionada no recorte do site.
+- **Pseudo-elementos:** filetes dos rótulos (`::before`) e números dos passos da inscrição (`counter()`) são camadas normais.
 
-Esses dois casos aguardam uma decisão do usuário: ajustar o código ao padrão ou registrar a exceção aqui e no Paper.
+Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
+
+## Exceções atuais (iguais no site e no Paper)
+
+Por decisão do usuário, o site e o Paper ficam exatamente iguais, inclusive nos pontos abaixo, que fogem da regra geral dos botões. Mudar qualquer um deles é uma mudança de design: começa no Paper e chega ao código no mesmo PR.
+
+- O botão do 404 ("Voltar ao início") usa a classe `.botao` sem o componente `Botao`, por isso fica **sem a seta**. No Paper, é uma instância de `Botao` com `seta` desligada.
+- Os botões da chamada da home ("Comece a treinar" e "Conheça as modalidades") e o "Faça parte" do cabeçalho são **pílulas** em Roboto, e não botões em folha com Roboto Condensed. No Paper eles aparecem como no site: os da home são camadas da seção `Chamada`, e o "Faça parte" faz parte do componente `Cabecalho`.
 
 ## Uso do Paper pelos agentes
 
 - O agente usa o MCP do Paper, com o Paper Desktop aberto na máquina do usuário. O CI e as sessões na nuvem não acessam o Paper.
-- **Limite de chamadas:** o plano atual tem um limite diário de chamadas do MCP, e todas as ferramentas contam (leitura, escrita e captura de tela). Montar o arquivo inteiro de uma vez esgotou o limite de um dia. Pelo que se observou, o limite volta por volta das 21h de Brasília (meia-noite UTC). Por isso, planeje poucas chamadas grandes e não gaste chamadas só para conferir.
+- **Plano:** a conta está no Paper Pro, com 1 milhão de chamadas do MCP por semana, o que cobre recapturas e conferências. No plano gratuito, o limite era de cerca de 100 chamadas e acabava no meio de uma única montagem.
 - **Leia este documento primeiro.** Abra o Paper quando precisar ver algo que não está aqui, e sempre no passo obrigatório do `AGENTS.md`.
 - Mudou a identidade no Paper? Atualize este documento e o código na mesma PR.
 
