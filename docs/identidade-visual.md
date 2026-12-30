@@ -185,6 +185,7 @@ Os scripts versionados em `scripts/paper/` capturam, montam e comparam apenas os
 - **Parágrafos por linha:** o Paper arredonda a altura da linha para pixel inteiro (31,5 px vira 32 px). Por isso, os parágrafos com altura de linha fracionada são um grupo `Parágrafo · …` com uma camada por linha.
 - **Fotos em moldura:** o Paper não aplica `object-position`. Cada foto fica numa `Moldura · …` com a imagem posicionada no recorte do site.
 - **Pseudo-elementos:** filetes dos rótulos (`::before`) e números dos passos da inscrição (`counter()`) são camadas normais.
+- **Emendas entre seções:** o navegador arredonda o começo e o fim de cada fundo para o pixel inteiro; o Paper não, e na borda de cima de cada seção deixa aparecer um pouco da camada de baixo. Para não surgir um filete que o site não tem, o grupo `Corpo · PaginaInterna.tsx` fica sem fundo e cada seção com fundo tem 1 px a mais de altura, escondido sob a seção seguinte (ou sob a `Chamada final`). Onde o site mostra o branco do `.inner-body` sem seção por cima, uma camada `Fundo branco · .inner-body`, em largura total e atrás de tudo, começa 1 px antes da área branca.
 
 Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
 
