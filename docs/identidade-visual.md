@@ -160,7 +160,7 @@ Os submenus abertos, o menu móvel aberto e os estados de hover e foco ainda nã
 
 ## Páginas no Paper
 
-Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
+Página `03 · Páginas`: home, `/corrida` (modelo das páginas internas de modalidade) e 404, cada uma em 1440 e 390 px. As telas foram capturadas do site com o movimento reduzido ligado, para mostrar o estado final das animações. Diferenças pequenas que sobraram da captura: alguns títulos quebram a linha num ponto um pouco diferente (a fonte do Paper mede um pouco diferente da do navegador), e os filetes decorativos ao lado dos rótulos de seção (feitos com `::before` em linha) não foram desenhados. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`, `Topo · PaginaInterna.tsx`). Os botões do padrão são instâncias de `Botao`, e o cabeçalho, o rodapé e o WhatsApp são instâncias dos seus componentes.
 
 ## Divergências encontradas ao montar o Paper
 
@@ -172,7 +172,7 @@ Esses dois casos aguardam uma decisão do usuário: ajustar o código ao padrão
 ## Uso do Paper pelos agentes
 
 - O agente usa o MCP do Paper, com o Paper Desktop aberto na máquina do usuário. O CI e as sessões na nuvem não acessam o Paper.
-- **Limite de chamadas:** o plano atual tem um limite diário de chamadas do MCP, e todas as ferramentas contam (leitura, escrita e captura de tela). Montar o arquivo inteiro de uma vez esgotou o limite de um dia. Por isso, planeje poucas chamadas grandes e não gaste chamadas só para conferir.
+- **Limite de chamadas:** o plano atual tem um limite diário de chamadas do MCP, e todas as ferramentas contam (leitura, escrita e captura de tela). Montar o arquivo inteiro de uma vez esgotou o limite de um dia. Pelo que se observou, o limite volta por volta das 21h de Brasília (meia-noite UTC). Por isso, planeje poucas chamadas grandes e não gaste chamadas só para conferir.
 - **Leia este documento primeiro.** Abra o Paper quando precisar ver algo que não está aqui, e sempre no passo obrigatório do `AGENTS.md`.
 - Mudou a identidade no Paper? Atualize este documento e o código na mesma PR.
 
