@@ -39,6 +39,7 @@ Rode `npm install` na raiz antes de tudo (e `npm install <pacote>` para adiciona
 - `npm run verificar:conteudo`: valida os dados de conteúdo.
 - `node scripts/verificar-paginas.mjs`: confere todas as rotas, links internos e o 404 (precisa de servidor ativo; use `TEST_BASE_URL` para outra porta).
 - `node scripts/browser-check.mjs` e `node scripts/devtools-check.mjs`: verificações no Chrome via Playwright/CDP (precisam de servidor ativo).
+- `npm run paper -- <comando>`: espelho do site no Paper (`info`, `tokens`, `ver`, `capturar`, `montar`, `montar-todas`, `rodape`, `comparar`, `comparar-todas`). Precisa do Paper Desktop aberto; `capturar` e `comparar` também precisam do servidor ativo. Detalhes no README e em "Identidade visual e Paper".
 
 Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `test`, `test:site` e `build`. Para mudanças visuais ou de movimento, confira também no navegador (celular e desktop).
 
@@ -49,7 +50,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - `src/app/api/`: rotas de API (`route.ts`); `src/servidor/`: código só de servidor, como o acesso ao banco (`banco-de-dados.ts`).
 - `src/data/`: fonte de verdade do conteúdo (`conteudo.ts`, `paginas.json`, `artigos.json`, `parceiros-oficiais.json`, `navegacao.ts`). Para mudar textos, links ou menus, edite aqui, não os componentes.
 - `src/assets/fotos/` e `public/`: imagens. Fontes e créditos das imagens ficam em `docs/fontes-imagens.json`.
-- `scripts/`: verificações, testes e o `postgres-local.sh`.
+- `scripts/`: verificações, testes e o `postgres-local.sh`. `scripts/paper/` captura o site e monta as telas no Paper (`npm run paper`).
 - `tests/`: testes do Vitest (`*.test.ts`) e do Playwright (`*.spec.ts`).
 - `docs/`: decisões, validações e histórico. `docs/origem/` e `plans/` são histórico do protótipo anterior em Astro; instruções de Astro não se aplicam.
 - `.github/workflows/`: `testes.yml` (`npm test`, `test:site` e `test:e2e`, com um PostgreSQL 19.0 descartável como serviço) e `lint.yml` (ESLint e Prettier).
@@ -90,19 +91,44 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 - CLI da Vercel: use `npx vercel@<versão>` (a pasta global do npm em `/usr/local` exige administrador; não use `sudo`). O `vercel login` precisa ser autorizado pelo usuário no navegador. Com a pasta ligada (`vercel link`), `vercel ls`, `vercel inspect --logs`, `vercel env ls` (só nomes) e `vercel curl <rota> --deployment <url>` (acessa prévias protegidas) servem para diagnosticar. Não altere variáveis, não apague recursos nem faça deploy pela CLI sem confirmação do usuário.
 - O `vercel link` cria `.vercel/` (ignorada pelo Git) e um `.env.local` com um token temporário (também ignorado). Não copie esses valores para outro lugar.
 
-## Identidade visual e Figma
+## Identidade visual e Paper (regra obrigatória)
 
-- `docs/identidade-visual.md` é a referência da identidade para agentes: as 7 cores e 3 transparências, cores de uso, combinações de contraste, tabela de-para, tipografia (1440 e 390 px), raios, efeitos, regras de uso e pendências. O código segue esse padrão; se o documento, o Figma e o código divergirem, descubra qual está errado e corrija na mesma PR.
-- O arquivo Figma [Manocchio · Identidade visual](https://www.figma.com/design/MMfyfnN3k6yvuS9DdlA5tu) espelha esse documento: página `01 · Fundamentos` (coleções `Primitivos`, `Cores` e `Raios`, estilos de texto `Desktop/…`, `Celular/…`, `Texto/…`, `Botão`, `Marca/…` e o efeito `Vidro/Cabeçalho`) e página `03 · Páginas` (capturas da home, de uma página interna e do 404 em 1440 e 390 px). A página `02 · Componentes` ainda não existe.
-- Acesso pelo plugin oficial do Figma no Claude Code (`claude plugin install figma@claude-plugins-official`, login pelo `/plugin`). A conta é Starter com assento View: o arquivo fica nos Drafts, cada coleção de variáveis aceita um modo só, e o MCP tem limite mensal baixo de chamadas, que inclui o `use_figma` (só a captura de páginas fica de fora). Leia o documento primeiro e só consulte o Figma quando faltar informação.
-- Antes de usar `use_figma`, carregue a skill `figma:figma-use` (e `figma:figma-generate-library` para variáveis e componentes). Salve uma versão (`save_file_version`) antes de apagar ou substituir algo no arquivo.
-- Para conferir se uma mudança respeita as cores: (1) compare com `docs/identidade-visual.md`; (2) rode `grep -rnoiE '#[0-9a-f]{3,8}\b' src --include='*.css' --include='*.tsx'`, que só pode mostrar as linhas do `@theme` de `globals.css` e o `themeColor` de `layout.tsx`; (3) se precisar do Figma, faça **uma** chamada `use_figma` só de leitura que devolva todas as variáveis de uma vez (nomes e valores resolvidos), em vez de várias consultas pequenas. Se o limite do MCP estiver esgotado, siga só o documento e avise o usuário.
-- Mudou a identidade no código? Atualize `docs/identidade-visual.md` e o arquivo Figma na mesma PR.
+- **O Paper é a referência nº 1 da identidade visual.** O arquivo [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9), na pasta Projects do time no Paper, define cores, tipografia, raios, componentes e o desenho das páginas. Se o Paper e o código divergirem, vale o Paper: corrija o código e o `docs/identidade-visual.md` na mesma PR. Se a divergência parecer um erro no próprio Paper, pergunte ao usuário antes de mudar qualquer lado.
+- Páginas do arquivo:
+  - `01 · Fundamentos`: os tokens do arquivo, com os mesmos nomes do código. São as 7 cores (`--color-verde`…), as 3 transparências (`--transparencia-*`), as cores de uso (`--color-fundo-*`, `--color-texto-*`, `--color-borda-*`, que apontam para as cores), as fontes (`--font-texto`, `--font-titulo`), os pesos, os tamanhos de texto (`--text-*`), os raios (`--radius-*`) e as larguras de referência (`--breakpoint-*`).
+  - `02 · Componentes`: `Botao`, `Marca`, `WhatsappFlutuante`, `Cabecalho` e `Rodape`, cada um ligado ao arquivo de mesmo nome em `src/components/`. O link guarda o commit da última sincronização.
+  - `03 · Páginas`: os modelos de página em 1440 e 390 px. São a home, `/corrida` (modelo das páginas internas de modalidade) e o 404. Cada seção tem o nome do componente que a desenha no código (ex.: `Planos · Planos.tsx`).
+- `docs/identidade-visual.md` é a **cópia em texto do Paper**, versionada no Git. Ela existe para que toda mudança de identidade apareça num PR, e serve de reserva quando o Paper não está disponível. Toda mudança no Paper atualiza esse documento na mesma PR.
+- Acesso: o Paper Desktop precisa estar aberto na máquina do usuário, e o agente usa o MCP do Paper. Antes da primeira chamada da sessão, carregue `get_guide({ topic: "paper-mcp-instructions" })`. O CI e as sessões na nuvem não acessam o Paper.
+- A conta está no plano Pro do Paper, que tem um limite alto de chamadas do MCP por semana. Mesmo assim, prefira poucas chamadas grandes: `get_tokens` com `format: "tailwind"` devolve todos os tokens de uma vez. Se o limite acabar, siga o `docs/identidade-visual.md` e avise o usuário.
+- As telas de `03 · Páginas` têm as quebras de linha fixas e os parágrafos com altura de linha fracionada divididos em uma camada por linha (o motivo está em `docs/identidade-visual.md`). Ao mudar o site, recapture a tela inteira em vez de editar camada por camada: com `npm run build && npm start` ativo, rode `npm run paper -- capturar`, depois `montar <tela> <largura>` (ou `montar-todas`; `rodape` se o rodapé mudou) e `comparar` para conferir. Se o cabeçalho, o botão, a marca ou o WhatsApp mudarem, atualize o componente no Paper à mão (`get_jsx_component` e `write_jsx_component`), porque eles não são gerados pela captura.
+- Agentes sem as ferramentas do MCP do Paper (outros editores, sessões sem o plugin) consultam o Paper pelos mesmos comandos: `npm run paper -- info`, `tokens` e `ver <tela> <largura>`. Os scripts falam com o Paper Desktop pelo `~/.paper/bin/paper mcp`.
+- Consulte o Paper sempre que tiver dúvida sobre cor ou identidade visual.
+
+### Passo obrigatório antes de mudar cor ou criar tela
+
+1. **Paper disponível?** Na máquina do usuário, se o Paper Desktop estiver fechado, pare e peça para ele abrir. Em sessão na nuvem, siga o `docs/identidade-visual.md` e escreva em destaque na descrição do PR: **"Não conferido no Paper"**. Esse PR só entra depois que alguém conferir com o Paper aberto.
+2. **Paper e código batem?** Leia os tokens com `get_tokens` (`format: "tailwind"`) e compare nomes e valores com o `@theme` e o `:root` de `src/app/globals.css`. Se houver diferença, avise o usuário antes de continuar.
+3. **A mudança respeita o Paper?** Use só as cores e transparências que existem, as combinações aprovadas e as regras de uso. Por exemplo: verde nunca como texto sobre fundo claro, e texto sobre verde sempre preto.
+4. **Layout novo?** Uma tela que é um modelo novo (um layout que ainda não existe em `03 · Páginas`) ganha os artboards em 1440 e 390 px no mesmo PR. Uma página que só reaproveita um modelo existente, como uma nova modalidade igual a `/corrida`, não precisa de artboard.
+5. **Hexadecimal fora do lugar?** Rode `grep -rnoiE '#[0-9a-f]{3,8}\b' src --include='*.css' --include='*.tsx'`. Ele só pode mostrar as linhas do `@theme` de `globals.css` e o `themeColor` de `layout.tsx`.
+
+### Sincronizar com o Paper
+
+Quando o usuário mudar algo no Paper e pedir para sincronizar, ou quando o passo 2 encontrar diferença:
+
+1. Compare os tokens do Paper com o `globals.css`.
+2. Compare os componentes do Paper com `src/components/`. O código de cada um sai em `get_jsx_component`, e o commit da última sincronização fica no link: rode `git diff <commit> -- <arquivo>`.
+3. Compare as telas de `03 · Páginas` com o site rodando.
+4. Abra um PR com as mudanças no código e no `docs/identidade-visual.md`.
+5. Depois do merge, atualize o `commit` do link dos componentes alterados (`set_component_link`).
+
+O Paper guarda valores literais em alguns lugares em que não aceita tokens: as transparências (`rgba(...)`), as sombras e o contorno de texto. O código continua usando só `var(--color-*)` e `var(--transparencia-*)`.
 
 ## Convenções
 
 - Código, nomes de arquivos, componentes e textos em português do Brasil, seguindo o padrão já existente (ex.: `Cabecalho.tsx`, `comCaminhoBase`).
-- Identidade visual: 7 cores (verde `#b9ed57`, verde-escuro `#17452d`, preto `#09160f`, branco `#fbfcf7`, cinza-100, cinza-300 e cinza-600) e 3 transparências (`--transparencia-preto-94`, `--transparencia-branco-15`, `--transparencia-preto-15`), Roboto e Roboto Condensed, arcos da logo e recortes em forma de folha. Use sempre `var(--color-*)`, `var(--transparencia-*)` ou as classes do Tailwind; não escreva cores em hexadecimal fora do `@theme` de `globals.css` e não crie tons novos sem atualizar o padrão. Tokens, tipografia, raios e regras de uso ficam em `docs/identidade-visual.md`; leia antes de qualquer mudança visual. Não altere a direção visual sem pedido.
+- Identidade visual: 7 cores (verde `#b9ed57`, verde-escuro `#17452d`, preto `#09160f`, branco `#fbfcf7`, cinza-100, cinza-300 e cinza-600) e 3 transparências (`--transparencia-preto-94`, `--transparencia-branco-15`, `--transparencia-preto-15`), Roboto e Roboto Condensed, arcos da logo e recortes em forma de folha. Use sempre `var(--color-*)`, `var(--transparencia-*)` ou as classes do Tailwind; não escreva cores em hexadecimal fora do `@theme` de `globals.css` e não crie tons novos sem atualizar o padrão. Tokens, tipografia, raios e regras de uso ficam no Paper (referência) e em `docs/identidade-visual.md` (cópia versionada); leia antes de qualquer mudança visual e siga o passo obrigatório de "Identidade visual e Paper". Não altere a direção visual sem pedido.
 - Não invente conteúdo: valores, vagas, horários, benefícios, depoimentos e promessas comerciais só entram se vierem do cliente ou do site oficial. Quando houver dúvida, deixe como está e sinalize.
 - Não baixe nem use imagens sem origem conhecida; registre a fonte em `docs/fontes-imagens.json`. Não faça upscaling de fotos.
 - Não adicione analytics, cookies opcionais nem banners de consentimento fictícios.
@@ -116,7 +142,7 @@ Antes de considerar uma mudança pronta, rode no mínimo `typecheck`, `lint`, `t
 
 - Leia os documentos relevantes em `docs/` antes de começar.
 - Mudanças pequenas e focadas. Reaproveite componentes e dados existentes antes de criar novos.
-- Não versione `node_modules/`, `.next/`, `.vercel/`, `out/`, `test-results/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
+- Não versione `node_modules/`, `.next/`, `.vercel/`, `out/`, `test-results/`, `.paper-captura/`, `.env*` (exceto `.env.example`) nem `*.tsbuildinfo`. Nunca coloque senhas ou chaves no código.
 - Arquivos com " 2" ou " 3" no nome (ex.: `Cabecalho 2.tsx`) são cópias acidentais do macOS. Não edite nem importe; a versão correta é a sem número.
 - `next-env.d.ts` é gerado pelo Next.js; não edite à mão.
 - Ao terminar, relate o que foi verificado e o que não foi; não declare sucesso sem ter rodado os comandos.

@@ -11,6 +11,7 @@
     "test:site": "vitest run",
     "test:e2e": "playwright test",
     "verificar:conteudo": "node scripts/verificar-conteudo.mjs",
+    "paper": "node scripts/paper/paper.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
