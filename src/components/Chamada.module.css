@@ -250,55 +250,112 @@
   font-size: 1.25rem;
 }
 
+/* Faixa de números: desenho "03B · Pódio noturno" do Paper (02 · Componentes). */
 .faixa {
-  border-top: 1px solid var(--divisor);
-  background: var(--floresta);
+  background: var(--fundo);
 }
 
 .numeros {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns:
+    minmax(0, 280fr) minmax(0, 362fr)
+    minmax(0, 362fr) minmax(0, 280fr);
+  gap: 12px;
+  align-items: end;
   width: min(100%, 1520px);
   margin-inline: auto;
-  padding-inline: var(--margem);
+  padding: 36px var(--margem);
 }
 
 .numeros li {
-  padding: clamp(24px, 3.4vw, 48px) clamp(12px, 2.6vw, 38px);
-  border-inline-start: 1px solid var(--divisor);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: clip;
+  padding: 18px clamp(16px, 1.8vw, 26px) 24px;
+  border-radius: 32px 0;
 }
 
-.numeros li:first-child {
-  border-inline-start: 0;
-  padding-inline-start: 0;
+/* Fundação e locais: cards menores em branco a 15% para se separarem do fundo. */
+.equipe {
+  min-height: clamp(150px, 12.2vw, 176px);
+  border: 1px solid var(--divisor);
+  background: var(--divisor);
+}
+
+/* Conquistas: cards maiores em verde-claro, com o símbolo grande ao fundo. */
+.conquista {
+  min-height: clamp(196px, 16.25vw, 234px);
+  background: var(--floresta);
+}
+
+.indicador {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .numeros strong {
   display: block;
-  color: var(--lima);
-  font: 700 clamp(2.7rem, 5.1vw, 4.8rem)/0.94 var(--font-titulo);
+  color: var(--texto);
+  font: 700 clamp(2.4rem, 4.86vw, 4.375rem) / 1.03 var(--font-titulo);
   font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
 }
 
-.numeros li > span {
-  display: block;
-  margin-top: 12px;
-  color: var(--texto);
-  font-size: clamp(0.7rem, 1.05vw, 0.9rem);
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  text-wrap: pretty;
+.conquista strong {
+  color: var(--lima);
+  font-size: clamp(3.6rem, 7.36vw, 6.625rem);
+  line-height: 0.98;
+}
+
+.textoNumero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rotulo {
+  /* Quebra como no Paper: "Fundação / da equipe", "Títulos de Ironman / de Guilherme". */
+  max-width: 7.7em;
+  font: 700 clamp(1rem, 1.6vw, 1.4375rem) / 1.09 var(--font-titulo);
+  text-wrap: balance;
 }
 
 .numeros small {
-  display: block;
-  margin-top: 5px;
   color: var(--texto-suave);
-  font-size: 0.73rem;
-  line-height: 1.45;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.icone {
+  flex: none;
+  width: clamp(24px, 2.2vw, 32px);
+  height: auto;
+  fill: none;
+  stroke: var(--lima);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.simbolo {
+  position: absolute;
+  top: calc(var(--tamanho-simbolo) * -0.13);
+  right: calc(var(--tamanho-simbolo) * -0.185);
+  --tamanho-simbolo: clamp(120px, 12.8vw, 184px);
+  width: var(--tamanho-simbolo);
+  height: var(--tamanho-simbolo);
+  fill: none;
+  stroke: var(--divisor);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 @media (min-width: 1100px) and (700px <= height <= 980px) {
@@ -322,18 +379,6 @@
 
   .foto {
     --proporcao-retrato: 1.04;
-  }
-
-  .numeros li {
-    padding-block: clamp(15px, 1.8svh, 19px);
-  }
-
-  .numeros strong {
-    font-size: clamp(3rem, 7.4svh, 4.2rem);
-  }
-
-  .numeros li > span {
-    margin-top: 8px;
   }
 }
 
@@ -370,17 +415,57 @@
     --proporcao-retrato: 1.035;
   }
 
+  /* No celular, as conquistas vêm primeiro e fundação e locais ficam embaixo. */
   .numeros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+    padding-block: 22px;
   }
 
-  .numeros li:nth-child(odd) {
-    border-inline-start: 0;
-    padding-inline-start: 0;
+  .numeros li {
+    gap: 8px;
+    padding: 14px 15px 16px;
   }
 
-  .numeros li:nth-child(n + 3) {
-    border-top: 1px solid var(--divisor);
+  .equipe {
+    min-height: 127px;
+  }
+
+  .conquista {
+    order: -1;
+    min-height: 183px;
+  }
+
+  .numeros strong {
+    font-size: 2.875rem;
+  }
+
+  .conquista strong {
+    font-size: 4.25rem;
+    line-height: 1;
+  }
+
+  .textoNumero {
+    gap: 5px;
+  }
+
+  .rotulo {
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .numeros small {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .icone {
+    width: 22px;
+  }
+
+  .simbolo {
+    --tamanho-simbolo: 100px;
   }
 }
 

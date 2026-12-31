@@ -27,6 +27,18 @@ export interface Link {
   href: string;
 }
 
+export type IconeNumero = 'bandeira' | 'trofeu' | 'medalha' | 'localizacao';
+
+export interface Numero {
+  valor: string;
+  rotulo: string;
+  /** Linha menor abaixo do rótulo, ex.: onde e quando foi a conquista. */
+  detalhe?: string;
+  icone: IconeNumero;
+  /** Card de conquista: maior, em verde-claro, com o símbolo grande ao fundo. */
+  conquista?: boolean;
+}
+
 export interface Imagem {
   /** Nome do arquivo em src/assets/fotos, sem a extensão. */
   arquivo: string;
@@ -132,19 +144,27 @@ export const conteudo = {
       arquivo: 'atleta-capacete-verde',
       alt: 'Guilherme Manocchio pedalando com capacete verde em posição aerodinâmica',
     } satisfies Imagem,
+    /**
+     * Faixa de números abaixo da chamada. `conquista: true` desenha o card
+     * maior, em verde-claro; `icone` escolhe o símbolo do card.
+     */
     numeros: [
-      { valor: '2004', rotulo: 'Fundação da equipe' },
+      { valor: '2004', rotulo: 'Fundação da equipe', icone: 'bandeira' },
       {
         valor: '2×',
         rotulo: 'Títulos de Ironman de Guilherme',
         detalhe: 'Fortaleza 2014 · Copenhague 2015',
+        icone: 'trofeu',
+        conquista: true,
       },
       {
         valor: '5×',
         rotulo: 'Títulos brasileiros de longa distância',
         detalhe: 'Guilherme Manocchio',
+        icone: 'medalha',
+        conquista: true,
       },
-    ],
+    ] satisfies Numero[],
     locais: 'Locais de treino em Curitiba',
   },
 

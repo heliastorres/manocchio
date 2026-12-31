@@ -157,7 +157,15 @@ As telas de `03 · Páginas` e os componentes de `02 · Componentes` mostram o s
 
 ## Componentes no Paper
 
-A página `02 · Componentes` agrupa 11 componentes por responsabilidade. Cada componente está ligado ao arquivo de mesmo nome em `src/components/`, e o link guarda o commit da última sincronização.
+A página `02 · Componentes` agrupa 12 componentes por responsabilidade. Cada vínculo aponta para a implementação em `src/components/` e guarda o commit da última sincronização.
+
+Em **Conteúdo**, [`FaixaNumeros`](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aDYA) mostra a faixa de números de `Chamada.tsx`. A propriedade `variante` alterna entre quatro colunas no desktop e duas no celular. As propriedades `fundacao`, `ironman`, `brasileiros` e `locais` permitem editar os quatro valores no Paper. No site, os três primeiros vêm de `chamada.numeros` e o último é a quantidade de itens de `locais.itens`.
+
+À direita do original ficam estudos editáveis em 1440 e 390 px. [Faixa compacta](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aDYE) aproxima os números das legendas. [Ano de fundação](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aDZH) destaca 2004 com os arcos da marca. [Pódio de conquistas](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aE0S) dá mais espaço aos títulos. Os estudos são independentes do componente vinculado à home.
+
+Abaixo do quadro 03, [03A · Pódio claro](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aE9J) mantém o desenho sobre fundo branco. [03B · Pódio noturno](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aECS) amplia os símbolos das conquistas e usa `--color-fundo-secundario-escuro` (branco a 15%) nos cartões de fundação e locais para distingui-los do fundo. [03C · Pódio integrado](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aEG0) reúne os dois títulos em um bloco sobre fundo verde-limão.
+
+O site usa o desenho do **03B · Pódio noturno**. Em `Chamada.tsx`, cada item de `chamada.numeros` tem um `icone` (`bandeira`, `trofeu`, `medalha`; os locais usam `localizacao`), e os itens com `conquista: true` viram os cards maiores em verde-claro, com o número em verde-limão e o símbolo grande em branco a 15% ao fundo. Fundação e locais ficam em cards menores com fundo e borda em `--transparencia-branco-15`, número em branco e ícone pequeno em verde-limão. Todos usam o recorte de folha de 32 px (`raio/folha-card`). No desktop os cards ficam alinhados pela base, em quatro colunas (280, 362, 362 e 280 px a 1440 px); no celular as duas conquistas vêm na primeira linha e fundação e locais na segunda. O código ainda não tem os tokens de uso (`--color-fundo-secundario-escuro`, `--radius-folha-card`), então usa `--transparencia-branco-15` e o valor de 32 px diretamente. O componente vinculado `FaixaNumeros` no Paper ainda mostra o desenho anterior e precisa ser atualizado para o 03B.
 
 | Componente          | Propriedades no Paper                                   | No código                                                    |
 | ------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
