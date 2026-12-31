@@ -122,7 +122,7 @@ Para uma gravação de desempenho pelo protocolo do Chrome DevTools, execute `no
 
 O arquivo [Manocchio · Identidade visual](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9) reúne a identidade visual e a navegação do site.
 
-- `01 · Fundamentos` e `02 · Componentes` mostram os tokens e os 11 componentes vinculados ao código.
+- `01 · Fundamentos` e `02 · Componentes` mostram os tokens e os 12 componentes vinculados ao código.
 - `03 · Páginas` reúne 62 telas por categoria. As 30 páginas do site, incluindo os 10 artigos, e a tela 404 têm versões de 1440 e 390 px lado a lado.
 - `04 · Mapa do site` mostra os caminhos entre páginas, seções e canais externos.
 - `05 · Estados interativos` reúne 21 capturas estáticas de ações como abrir o menu, filtrar artigos e preparar um e-mail.

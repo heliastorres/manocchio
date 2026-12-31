@@ -157,7 +157,16 @@ As telas de `03 · Páginas` e os componentes de `02 · Componentes` mostram o s
 
 ## Componentes no Paper
 
-A página `02 · Componentes` agrupa 11 componentes por responsabilidade. Cada componente está ligado ao arquivo de mesmo nome em `src/components/`, e o link guarda o commit da última sincronização.
+A página `02 · Componentes` agrupa 12 componentes por responsabilidade. Cada vínculo aponta para a implementação em `src/components/` e guarda o commit da última sincronização.
+
+Em **Conteúdo**, [`FaixaNumeros`](https://app.paper.design/file/01MB1SX4TGR4M62G0KDXQA4TP9/Pa2/aDYA) mostra a faixa de números de `Chamada.tsx`. A propriedade `variante` alterna entre o desktop e o celular. As propriedades `fundacao`, `ironman`, `brasileiros` e `locais` permitem editar os quatro valores no Paper. No site, os três primeiros vêm de `chamada.numeros` e o último é a quantidade de itens de `locais.itens`.
+
+A faixa fica sobre `verde-escuro` e tem dois tipos de card, todos com o recorte de folha de 32 px (`raio/folha-card`):
+
+- **Conquistas** (títulos de Ironman e brasileiros): cards maiores em `verde-claro`, com o número em `verde-limão`, o título em branco, o detalhe em `cinza-300` e o troféu ou a medalha em tamanho grande, com traço branco a 15%, saindo pelo canto superior direito.
+- **Equipe** (fundação e locais): cards menores com fundo e borda em branco a 15% (`--color-fundo-secundario-escuro` e `--color-borda-sobre-escuro` no Paper), número e título em branco e a bandeira ou a localização em ícone pequeno `verde-limão`.
+
+No desktop os quatro cards ficam numa linha, alinhados pela base (280, 362, 362 e 280 px a 1440 px, com 12 px entre eles). No celular as duas conquistas vêm na primeira linha e fundação e locais na segunda, com 8 px entre os cards. No código, cada item de `chamada.numeros` tem um `icone` (`bandeira`, `trofeu`, `medalha`; os locais usam `localizacao`), e os itens com `conquista: true` viram os cards maiores. O código ainda não tem os tokens de uso `--color-fundo-secundario-escuro` e `--radius-folha-card`, por isso usa `--transparencia-branco-15` e o valor de 32 px diretamente.
 
 | Componente          | Propriedades no Paper                                   | No código                                                    |
 | ------------------- | ------------------------------------------------------- | ------------------------------------------------------------ |
